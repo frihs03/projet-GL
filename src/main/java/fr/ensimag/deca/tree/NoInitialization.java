@@ -12,8 +12,8 @@ import java.io.PrintStream;
  * Absence of initialization (e.g. "int x;" as opposed to "int x =
  * 42;").
  *
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl17
+ * @date 01/01/2026
  */
 public class NoInitialization extends AbstractInitialization {
 

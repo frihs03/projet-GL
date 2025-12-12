@@ -7,8 +7,8 @@ import org.apache.log4j.Logger;
 
 /**
  *
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl17
+ * @date 01/01/2026
  */
 public class ListDeclClass extends TreeList<AbstractDeclClass> {
     private static final Logger LOG = Logger.getLogger(ListDeclClass.class);

@@ -5,8 +5,8 @@ package fr.ensimag.deca.tree;
  * 
  * @see fr.ensimag.deca.tree.Tree#iter(TreeFunction)
  * 
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl17
+ * @date 01/01/2026
  */
 public interface TreeFunction {
     void apply(Tree t);

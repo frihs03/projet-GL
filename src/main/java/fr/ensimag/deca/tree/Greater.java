@@ -3,8 +3,8 @@ package fr.ensimag.deca.tree;
 
 /**
  *
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl17
+ * @date 01/01/2026
  */
 public class Greater extends AbstractOpIneq {
 

@@ -12,8 +12,8 @@ import org.apache.commons.lang.Validate;
 
 /**
  *
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl17
+ * @date 01/01/2026
  */
 public class While extends AbstractInst {
     private AbstractExpr condition;

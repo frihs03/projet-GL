@@ -11,8 +11,8 @@ import java.io.PrintStream;
 /**
  * Integer literal
  *
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl17
+ * @date 01/01/2026
  */
 public class IntLiteral extends AbstractExpr {
     public int getValue() {

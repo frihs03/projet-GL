@@ -14,8 +14,8 @@ import org.apache.commons.lang.Validate;
 /**
  * String literal
  *
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl17
+ * @date 01/01/2026
  */
 public class StringLiteral extends AbstractStringLiteral {
 
