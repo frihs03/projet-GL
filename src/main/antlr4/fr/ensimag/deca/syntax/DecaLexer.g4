@@ -39,7 +39,7 @@ WHILE: 'while';
 //Identificateurs
 fragment LETTER : [a-zA-Z];
 fragment DIGIT: [0-9];
-IDENT: (LETTER | '$' | '_') (LETTER | DIGIT | '$'|'_')*
+IDENT: (LETTER | '$' | '_') (LETTER | DIGIT | '$'|'_')*;
 
 
 //Symboles
@@ -76,13 +76,13 @@ INT:'0'| POSITIVE_DIGIT*;
 //Littéraux flottants
 
 fragment NUM: DIGIT+;
-fragment SIGN: '+'|'-'|'';
+fragment SIGN: ('+'|'-')?;
 fragment EXP: ('E'|'e') SIGN NUM;
 fragment DEC: NUM '.' NUM;
 fragment FLOATDEC: (DEC|DEC EXP) [Ff]?;
 fragment DIGITHEX: [0-9a-fA-F];
 fragment NUMHEX: DIGITHEX+;
-fragment FLOATHEX: ('0x'|'0X') NUMHEX '.' NUMHEX ('P'|'p') SIGN NUM ('F'|'f'|'');
+fragment FLOATHEX: ('0x'|'0X') NUMHEX '.' NUMHEX ('P'|'p') SIGN NUM ('F'|'f')?;
 FLOAT: FLOATDEC | FLOATHEX;
 
 //Chaîne de caractères
