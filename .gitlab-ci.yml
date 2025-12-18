@@ -1,0 +1,52 @@
+# Image Java 17
+image: maven:3-eclipse-temurin-21
+
+variables:
+  # On demande à Maven de ne pas polluer la sortie avec les logs de téléchargement
+  MAVEN_OPTS: "-Dhttps.protocols=TLSv1.2 -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=WARN -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
+
+# Cache pour les dépendances Maven (gain de temps important)
+cache:
+  paths:
+    - .m2/repository
+
+stages:
+  - build
+  - test
+
+compilation:
+  stage: build
+  script:
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    # On sauvegarde tout le dossier target pour les jobs suivants
+    paths:
+      - target/
+    expire_in: 1 hour
+
+test_unitaire:
+  stage: test
+  dependencies:
+    - compilation # Récupère le dossier target/ automatiquement
+  script:
+    # Pas besoin de re-compiler, Maven verra que c'est déjà fait
+    - mvn $MAVEN_CLI_OPTS test -P test-unitaires
+  rules:
+    - when: always # On veut toujours savoir si nos tests unitaires passent
+
+# JOB DE VALIDATION : Plus strict, on le garde pour les moments clés
+test_validation_finale:
+    stage: test
+    dependencies:
+      - compilation
+    script:
+      - chmod -R +x src/test/script/
+      - mvn $MAVEN_CLI_OPTS test # Mode par défaut (Prof)
+    allow_failure: true
+    rules:
+      - if: $CI_COMMIT_BRANCH == "master"
+      - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      - if: $CI_COMMIT_BRANCH =~ /^feature\/.*/
+        when: manual
+        allow_failure: true
