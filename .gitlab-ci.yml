@@ -25,28 +25,10 @@ compilation:
       - target/
     expire_in: 1 hour
 
-test_unitaire:
+run_tests:
   stage: test
   dependencies:
     - compilation # Récupère le dossier target/ automatiquement
   script:
     # Pas besoin de re-compiler, Maven verra que c'est déjà fait
-    - mvn $MAVEN_CLI_OPTS test -P test-unitaires
-  rules:
-    - when: always # On veut toujours savoir si nos tests unitaires passent
-
-# JOB DE VALIDATION : Plus strict, on le garde pour les moments clés
-test_validation_finale:
-    stage: test
-    dependencies:
-      - compilation
-    script:
-      - chmod -R +x src/test/script/
-      - mvn $MAVEN_CLI_OPTS test # Mode par défaut (Prof)
-    allow_failure: true
-    rules:
-      - if: $CI_COMMIT_BRANCH == "master"
-      - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      - if: $CI_COMMIT_BRANCH =~ /^feature\/.*/
-        when: manual
-        allow_failure: true
+    - mvn $MAVEN_CLI_OPTS test

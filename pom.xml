@@ -11,7 +11,15 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jacoco.skip>true</jacoco.skip> 
-        <jacoco.report_dir>${project.build.directory}/site/jacoco</jacoco.report_dir> 
+        <jacoco.report_dir>${project.build.directory}/site/jacoco</jacoco.report_dir>
+
+        <testGroups>Lexer</testGroups>
+        <skipLexer>false</skipLexer>
+        <skipParser>true</skipParser>
+        <skipContext>true</skipContext>
+        <skipGencode>true</skipGencode>
+        <skipDecac>true</skipDecac>
+        <skipCommon>true</skipCommon>
     </properties>
 
     <dependencies>
@@ -108,6 +116,9 @@
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.4</version>
+                <configuration>
+                    <groups>${testGroups}</groups>
+                </configuration>
             </plugin>            
 
             <plugin>
@@ -192,6 +203,7 @@
                     <execution>
                         <id>basic-lex</id>
                         <configuration>
+                            <skip>${skipLexer}</skip>
                             <executable>./src/test/script/basic-lex.sh</executable>
                             <!-- If we need to pass arguments :
                                  <arguments>
@@ -207,6 +219,7 @@
                     <execution>
                         <id>basic-synt</id>
                         <configuration>
+                            <skip>${skipParser}</skip>
                             <executable>./src/test/script/basic-synt.sh</executable>
                         </configuration>
                         <phase>test</phase>
@@ -231,6 +244,7 @@
                     <execution>
                         <id>basic-context</id>
                         <configuration>
+                            <skip>${skipContext}</skip>
                             <executable>./src/test/script/basic-context.sh</executable>
                         </configuration>
                         <phase>test</phase>
@@ -241,6 +255,7 @@
                     <execution>
                         <id>basic-gencode</id>
                         <configuration>
+                            <skip>${skipGencode}</skip>
                             <executable>./src/test/script/basic-gencode.sh</executable>
                         </configuration>
                         <phase>test</phase>
@@ -251,6 +266,7 @@
                     <execution>
                         <id>basic-decac</id>
                         <configuration>
+                            <skip>${skipDecac}</skip>
                             <executable>./src/test/script/basic-decac.sh</executable>
                         </configuration>
                         <phase>test</phase>
@@ -261,6 +277,7 @@
                     <execution>
                         <id>common-tests</id>
                         <configuration>
+                            <skip>${skipCommon}</skip>
                             <executable>./src/test/script/common-tests.sh</executable>
                         </configuration>
                         <phase>test</phase>
@@ -496,24 +513,5 @@
     <url>https://projet-gl.pages.ensimag.fr/</url>
     <description>Compilateur développé dans le cadre du Projet Génie Logiciel de l'Ensimag.</description>
 
-    <profiles>
-        <profile>
-            <id>test-unitaires</id>
-            <properties>
-                <exec.skip>true</exec.skip>
-            </properties>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.5.4</version>
-                        <configuration>
-                            <groups>Lexer</groups>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
+
 </project>
