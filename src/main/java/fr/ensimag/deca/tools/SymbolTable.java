@@ -25,7 +25,7 @@ public class SymbolTable {
      * this Symbol. Otherwise, create a new Symbol and add it to the table.
      */
     public Symbol create(String name) {
-        throw new UnsupportedOperationException("Symbol creation");
+        return map.computeIfAbsent(name, Symbol::new);
     }
 
     public static class Symbol {

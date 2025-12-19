@@ -1,0 +1,6 @@
+""
+"Chaine simple"
+"Chaine avec \"guillemets\" echappes"
+"Chaine avec \\ backslash"
+// Note : Les caractères accentués sont valides DANS une string
+"Héllo World"

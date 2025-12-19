@@ -1,42 +1,21 @@
 #! /bin/sh
 
-# Auteur : gl17
-# Version initiale : 01/01/2026
+# On charge la librairie (le . est équivalent à 'source')
+. "$(dirname "$0")"/test_lib.sh
 
-# Base pour un script de test de la lexicographie.
-# On teste un fichier valide et un fichier invalide.
-# Il est conseillé de garder ce fichier tel quel, et de créer de
-# nouveaux scripts (en s'inspirant si besoin de ceux fournis).
+echo "=== LANCEMENT DES TESTS DU LEXER ==="
 
-# Il faudrait améliorer ce script pour qu'il puisse lancer test_lex
-# sur un grand nombre de fichiers à la suite.
+PROGRAMME="test_lex"
 
-# On se place dans le répertoire du projet (quel que soit le
-# répertoire d'où est lancé le script) :
-cd "$(dirname "$0")"/../../.. || exit 1
+run_test_suite "$PROGRAMME" "src/test/deca/lexer/valid" "valid"
 
-PATH=./src/test/script/launchers:"$PATH"
+run_test_suite "$PROGRAMME" "src/test/deca/lexer/invalid" "invalid"
 
-# /!\ test valide lexicalement, mais invalide pour l'étape A.
-# test_lex peut au choix afficher les messages sur la sortie standard
-# (1) ou sortie d'erreur (2). On redirige la sortie d'erreur sur la
-# sortie standard pour accepter les deux (2>&1)
-if test_lex src/test/deca/syntax/invalid/provided/simple_lex.deca 2>&1 \
-    | head -n 1 | grep -q 'simple_lex.deca:[0-9]'
-then
-    echo "Echec inattendu de test_lex"
-    exit 1
-else
-    echo "OK"
-fi
+run_test_suite "$PROGRAMME" "src/test/deca/syntax/valid" "valid"
 
-# Ligne 10 codée en dur. Il faudrait stocker ça quelque part ...
-if test_lex src/test/deca/syntax/invalid/provided/chaine_incomplete.deca 2>&1 \
-    | grep -q -e 'chaine_incomplete.deca:10:'
-then
-    echo "Echec attendu pour test_lex"
-else
-    echo "Erreur non detectee par test_lex pour chaine_incomplete.deca"
-    exit 1
-fi
+echo ""
+echo "TESTS SUR D'AUTRES FICHIERS:"
 
+run_test_file "$PROGRAMME" "src/test/deca/syntax/invalid/chaine_incomplete.deca" "invalid"
+
+echo "=== FIN DES TESTS DU LEXER ==="
