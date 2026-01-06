@@ -1,0 +1,8 @@
+IDENT: [@0,0:0='x',<22>,1:0]
+IDENT: [@1,2:12='uneVariable',<22>,2:0]
+IDENT: [@2,14:37='variable_avec_underscore',<22>,3:0]
+IDENT: [@3,39:53='$variableDollar',<22>,4:0]
+IDENT: [@4,55:72='VarAvecChiffres123',<22>,5:0]
+IDENT: [@5,74:95='_commenceParUnderscore',<22>,6:0]
+IDENT: [@6,97:114='$commenceParDollar',<22>,7:0]
+IDENT: [@7,116:121='$$__$$',<22>,8:0]

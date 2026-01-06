@@ -49,15 +49,16 @@ public class TestLexer {
 
     @Test
     void testOperators() {
+        assertSingleToken("!", DecaLexer.NOT);
         assertSingleToken("+", DecaLexer.PLUS);
         assertSingleToken("-", DecaLexer.MINUS);
-        assertSingleToken("*", DecaLexer.STAR);
+        assertSingleToken("*", DecaLexer.TIMES);
         assertSingleToken("/", DecaLexer.SLASH);
         assertSingleToken("%", DecaLexer.PERCENT);
-        assertSingleToken("==", DecaLexer.EQ);
+        assertSingleToken("==", DecaLexer.EQUALS);
         assertSingleToken("!=", DecaLexer.NEQ);
         assertSingleToken("<", DecaLexer.LT);
-        assertSingleToken("<=", DecaLexer.LE);
+        assertSingleToken("<=", DecaLexer.LEQ);
         assertSingleToken("&&", DecaLexer.AND);
         assertSingleToken("||", DecaLexer.OR);
     }
@@ -86,17 +87,17 @@ public class TestLexer {
     @Test
     void testStringLiteral() {
         List<Token> tokens = getTokens("\"Ceci est une string\"");
-        assertEquals(DecaLexer.STRING, tokens.get(0).getType());
-        assertEquals("\"Ceci est une string\"", tokens.get(0).getText());
+        assertEquals(DecaLexer.STRING, tokens.getFirst().getType());
+        assertEquals("\"Ceci est une string\"", tokens.getFirst().getText());
     }
 
     @Test
     void testComments() {
         List<Token> tokensLine = getTokens("// Commentaire ligne");
-        assertEquals(DecaLexer.EOF, tokensLine.get(0).getType());
+        assertEquals(DecaLexer.EOF, tokensLine.getFirst().getType());
 
         List<Token> tokensBlock = getTokens("/* Commentaire \n multi-ligne */");
-        assertEquals(DecaLexer.EOF, tokensBlock.get(0).getType());
+        assertEquals(DecaLexer.EOF, tokensBlock.getFirst().getType());
     }
 
     @Test
@@ -106,15 +107,15 @@ public class TestLexer {
         List<Token> tokens = getTokens(input);
 
         assertEquals(DecaLexer.IF, tokens.get(0).getType());
-        assertEquals(DecaLexer.LPAREN, tokens.get(1).getType());
+        assertEquals(DecaLexer.OPARENT, tokens.get(1).getType());
         assertEquals(DecaLexer.IDENT, tokens.get(2).getType());
-        assertEquals(DecaLexer.GE, tokens.get(3).getType());
+        assertEquals(DecaLexer.GEQ, tokens.get(3).getType());
         assertEquals(DecaLexer.INT, tokens.get(4).getType());
-        assertEquals(DecaLexer.RPAREN, tokens.get(5).getType());
-        assertEquals(DecaLexer.LBRACE, tokens.get(6).getType());
+        assertEquals(DecaLexer.CPARENT, tokens.get(5).getType());
+        assertEquals(DecaLexer.OBRACE, tokens.get(6).getType());
         assertEquals(DecaLexer.RETURN, tokens.get(7).getType());
         assertEquals(DecaLexer.INT, tokens.get(8).getType());
         assertEquals(DecaLexer.SEMI, tokens.get(9).getType());
-        assertEquals(DecaLexer.RBRACE, tokens.get(10).getType());
+        assertEquals(DecaLexer.CBRACE, tokens.get(10).getType());
     }
 }

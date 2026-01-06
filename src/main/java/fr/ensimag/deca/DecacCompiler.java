@@ -122,14 +122,16 @@ public class DecacCompiler {
  
 
     /** The global environment for types (and the symbolTable) */
-    public final EnvironmentType environmentType = new EnvironmentType(this);
     public final SymbolTable symbolTable = new SymbolTable();
+    public final EnvironmentType environmentType = new EnvironmentType(this);
 
     public Symbol createSymbol(String name) {
-        return null; // A FAIRE: remplacer par la ligne en commentaire ci-dessous
-        // return symbolTable.create(name);
+        return symbolTable.create(name);
     }
-
+    //ajout de getter 
+    public SymbolTable getSymbolTable(){
+        return symbolTable;
+    }
     /**
      * Run the compiler (parse source file, generate code)
      *
@@ -189,6 +191,11 @@ public class DecacCompiler {
             return true;
         }
         assert(prog.checkAllLocations());
+
+        if (compilerOptions.getParse()){
+            prog.decompile(out);
+            return false;
+        }
 
 
         prog.verifyProgram(this);

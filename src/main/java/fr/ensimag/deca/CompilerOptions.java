@@ -31,6 +31,10 @@ public class CompilerOptions {
     public boolean getPrintBanner() {
         return printBanner;
     }
+
+    public boolean getParse(){
+        return parse;
+    }
     
     public List<File> getSourceFiles() {
         return Collections.unmodifiableList(sourceFiles);
@@ -39,6 +43,7 @@ public class CompilerOptions {
     private int debug = 0;
     private boolean parallel = false;
     private boolean printBanner = false;
+    private boolean parse = false;
     private List<File> sourceFiles = new ArrayList<File>();
 
     
@@ -67,7 +72,19 @@ public class CompilerOptions {
             logger.info("Java assertions disabled");
         }
 
-        throw new UnsupportedOperationException("not yet implemented");
+        for (String arg: args){
+            if (arg.startsWith("-")){
+                switch (arg){
+                    case "-p":
+                        parse = true;
+                        break;
+                }
+            }
+            else{
+                File file = new File(arg);
+                sourceFiles.add(file);
+            }
+        }
     }
 
     protected void displayUsage() {

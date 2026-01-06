@@ -1,21 +1,16 @@
 package fr.ensimag.deca.syntax;
 
 import java.io.IOException;
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
 
-/**
- * 
- * @author Ensimag
- * @date 01/01/2026
- */
 public class ManualTestLex {
-    // This is a test class, we do not try to give user-friendly error messages
-    // but just throw exception to the user if something goes wrong (=> throws
-    // IOException)
     public static void main(String[] args) throws IOException {
-        Logger.getRootLogger().setLevel(Level.DEBUG);
-        DecaLexer lex = AbstractDecaLexer.createLexerFromArgs(args);
-        System.exit(lex.debugTokenStream() ? 1 : 0);
+        // On appelle le driver en lui passant la logique spécifique (Lambda)
+        ManualTestDriver.run(args, (sourcePath) -> {
+
+            // Logique spécifique Lexer
+            DecaLexer lex = AbstractDecaLexer.createLexerFromArgs(new String[]{sourcePath});
+            lex.debugTokenStream();
+
+        });
     }
 }
