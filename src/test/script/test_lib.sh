@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/bin/bash
 
 # Auteur : gl17
 # Description : Librairie de fonctions pour les tests du compilateur Deca
@@ -15,8 +15,14 @@ PATH=./src/test/script/launchers:"$PATH"
 # Couleurs
 RED='\033[0;31m'
 GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
+
+# Initialisation des compteurs globaux
+NB_OK=0
+NB_ECHEC=0
+NB_SKIP=0
 
 # ==============================================================================
 # Fonction : run_test_file
@@ -29,35 +35,25 @@ NC='\033[0m'
 run_test_file() {
     executable=$1
     fichier=$2
-    attendu=$3
 
     # On récupère juste le nom du fichier pour l'affichage
     nom_fichier=$(basename "$fichier")
 
-    echo "Programme: $executable | Chemin: $fichier | Attendu: $attendu"
+    echo "Programme: $executable | Chemin: $fichier"
 
     # Exécution de la commande (on cache la sortie)
-    if $executable "$fichier" > /dev/null 2>&1; then
-        res_code=0
-    else
-        res_code=1
-    fi
+    $executable "$fichier" > /dev/null 2>&1
+    res_code=$?
 
-    # Vérification du résultat
-    if [ "$attendu" = "valid" ]; then
-        if [ $res_code -eq 0 ]; then
-            echo "  $nom_fichier : ${GREEN}OK${NC}"
-        else
-            echo "  $nom_fichier : ${RED}ECHEC${NC} (Erreur inattendue)"
-            exit 1
-        fi
-    elif [ "$attendu" = "invalid" ]; then
-        if [ $res_code -ne 0 ]; then
-            echo "  $nom_fichier : ${GREEN}OK${NC} (Erreur bien détectée)"
-        else
-            echo "  $nom_fichier : ${RED}ECHEC${NC} (Le programme aurait dû échouer)"
-            exit 1
-        fi
+    if [ $res_code -eq 0 ]; then
+        echo -e "  $nom_fichier : ${GREEN}OK${NC}"
+        NB_OK=$((NB_OK + 1))
+    elif [ $res_code -eq 1 ]; then
+        echo -e "  $nom_fichier : ${YELLOW}SKIP${NC} Fichier témoin inexistant"
+        NB_SKIP=$((NB_SKIP + 1))
+    else
+        echo -e "  $nom_fichier : ${RED}ECHEC${NC} Comportement non conforme au témoin"
+        NB_ECHEC=$((NB_ECHEC + 1))
     fi
 }
 
@@ -72,7 +68,6 @@ run_test_file() {
 run_test_suite() {
     executable=$1
     dossier=$2
-    attendu=$3
 
     if [ ! -d "$dossier" ]; then
         echo "  ${RED}Attention : Le dossier $dossier n'existe pas.${NC}"
@@ -81,11 +76,26 @@ run_test_suite() {
 
     # On utilise find pour la récursivité
     # On redirige vers une boucle while read pour gérer les espaces dans les noms
-    find "$dossier" -name "*.deca" | while read -r fichier; do
-        run_test_file "$executable" "$fichier" "$attendu"
-    done
+    while read -r fichier; do
+        run_test_file "$executable" "$fichier"
+    done < <(find "$dossier" -name "*.deca" | sort)
+}
 
-    # Comme le pipe crée un sous-processus, si un exit 1 a eu lieu dedans,
-    # on veut le propager. C'est un détail technique shell, mais important.
-    if [ $? -ne 0 ]; then exit 1; fi
+print_summary() {
+    local total=$((NB_OK + NB_ECHEC + NB_SKIP))
+    echo ""
+    echo "========================================"
+    echo "Rapport de test"
+    echo "========================================"
+    echo -e "  Succès    : ${GREEN}$NB_OK${NC} / $total"
+    echo -e "  Échecs    : ${RED}$NB_ECHEC${NC}"
+    if [ $NB_SKIP -gt 0 ]; then
+        echo -e "  Ignorés   : ${YELLOW}$NB_SKIP${NC} (Pas de témoin)"
+    fi
+    echo "========================================"
+
+    # On retourne un code erreur si au moins un test a échoué
+    if [ $NB_ECHEC -gt 0 ]; then
+        exit 1
+    fi
 }

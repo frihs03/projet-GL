@@ -80,25 +80,39 @@ list_decl_var[ListDeclVar l, AbstractIdentifier t]
     : dv1=decl_var[$t] {
         $l.add($dv1.tree);
         } (COMMA dv2=decl_var[$t] {
+                    $l.add($dv2.tree);
+
         }
       )*
     ;
 
 decl_var[AbstractIdentifier t] returns[AbstractDeclVar tree]
 @init   {
+    AbstractInitialization init = new NoInitialization();
         }
     : i=ident {
         }
-      (EQUALS e=expr {
+      (a=ASSIGN e=expr {
+        assert($e.tree !=null);
+        init = new Initialization ($e.tree);
+        setLocation(init ,$a);
         }
       )? {
+        assert (t!=null);
+        assert($i.tree !=null);
+        $tree = new DeclVar(t , $i.tree , init);
+        setLocation($tree, $i.start);
         }
     ;
 
 list_inst returns[ListInst tree]
 @init {
+    $tree = new ListInst();
 }
-    : (inst {
+    : (i=inst {
+        if ($i.tree != null){
+            $tree.add($i.tree);
+        }
         }
       )*
     ;
@@ -106,30 +120,42 @@ list_inst returns[ListInst tree]
 inst returns[AbstractInst tree]
     : e1=expr SEMI {
             assert($e1.tree != null);
+            $tree= $e1.tree;
+            setLocation($tree,$e1.start);
         }
     | SEMI {
+        $tree = new NoOperation();
+        setLocation($tree, $SEMI);
         }
     | PRINT OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
+            $tree = new Print(false, $list_expr.tree);
         }
-    | PRINTLN OPARENT list_expr CPARENT SEMI {
+    | p=PRINTLN OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
+            $tree = new Println(false, $list_expr.tree);
+            setLocation($tree, $p);
         }
     | PRINTX OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
+            $tree = new Print(true, $list_expr.tree);
         }
     | PRINTLNX OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
+            $tree = new Println(true, $list_expr.tree);
         }
-    | if_then_else {
-            assert($if_then_else.tree != null);
+    | ite=if_then_else {
+            assert($ite.tree != null);
+            $tree=$ite.tree;
         }
     | WHILE OPARENT condition=expr CPARENT OBRACE body=list_inst CBRACE {
             assert($condition.tree != null);
             assert($body.tree != null);
+            $tree= new While ($condition.tree,$body.tree);
+            setLocation($tree,$WHILE);
         }
-    | RETURN expr SEMI {
-            assert($expr.tree != null);
+    | RETURN e=expr SEMI {
+            assert($e.tree != null);
         }
     ;
 
@@ -148,17 +174,21 @@ if_then_else returns[IfThenElse tree]
 
 list_expr returns[ListExpr tree]
 @init   {
+    $tree = new ListExpr();
         }
     : (e1=expr {
+        $tree.add($e1.tree);
         }
        (COMMA e2=expr {
+        $tree.add($e2.tree);
         }
        )* )?
     ;
 
 expr returns[AbstractExpr tree]
-    : assign_expr {
-            assert($assign_expr.tree != null);
+    : a=assign_expr {
+            assert($a.tree != null);
+            $tree = $a.tree;
         }
     ;
 
@@ -168,13 +198,17 @@ assign_expr returns[AbstractExpr tree]
             if (! ($e.tree instanceof AbstractLValue)) {
                 throw new InvalidLValue(this, $ctx);
             }
+            $tree = $e.tree;
         }
-        EQUALS e2=assign_expr {
+        ASSIGN e2=assign_expr {
             assert($e.tree != null);
             assert($e2.tree != null);
+            $tree= new Assign ((AbstractLValue)$e.tree,$e2.tree);
+            setLocation($tree,$e.start);
         }
       | /* epsilon */ {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
       )
     ;
@@ -182,60 +216,81 @@ assign_expr returns[AbstractExpr tree]
 or_expr returns[AbstractExpr tree]
     : e=and_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
     | e1=or_expr OR e2=and_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree= new Or ($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
        }
     ;
 
 and_expr returns[AbstractExpr tree]
     : e=eq_neq_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
     |  e1=and_expr AND e2=eq_neq_expr {
             assert($e1.tree != null);                         
             assert($e2.tree != null);
+            $tree= new And($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     ;
 
 eq_neq_expr returns[AbstractExpr tree]
     : e=inequality_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
-    | e1=eq_neq_expr EQEQ e2=inequality_expr {
+    | e1=eq_neq_expr EQUALS e2=inequality_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree= new Equals ($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     | e1=eq_neq_expr NEQ e2=inequality_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree= new NotEquals($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     ;
 
 inequality_expr returns[AbstractExpr tree]
     : e=sum_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
     | e1=inequality_expr LEQ e2=sum_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree=new LowerOrEqual($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     | e1=inequality_expr GEQ e2=sum_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree=new GreaterOrEqual($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     | e1=inequality_expr GT e2=sum_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree=new Greater($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     | e1=inequality_expr LT e2=sum_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree=new Lower($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
-    | e1=inequality_expr INSTANCEOF type {
+    | e1=inequality_expr INSTANCEOF t=type {
             assert($e1.tree != null);
-            assert($type.tree != null);
+            assert($t.tree != null);
+
         }
     ;
 
@@ -243,50 +298,70 @@ inequality_expr returns[AbstractExpr tree]
 sum_expr returns[AbstractExpr tree]
     : e=mult_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
     | e1=sum_expr PLUS e2=mult_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree=new Plus($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     | e1=sum_expr MINUS e2=mult_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
+            $tree=new Minus($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     ;
 
 mult_expr returns[AbstractExpr tree]
     : e=unary_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
     | e1=mult_expr TIMES e2=unary_expr {
             assert($e1.tree != null);                                         
             assert($e2.tree != null);
+            $tree=new Multiply($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     | e1=mult_expr SLASH e2=unary_expr {
             assert($e1.tree != null);                                         
             assert($e2.tree != null);
+            $tree=new Divide($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     | e1=mult_expr PERCENT e2=unary_expr {
             assert($e1.tree != null);                                                                          
             assert($e2.tree != null);
+            $tree=new Modulo($e1.tree,$e2.tree);
+            setLocation($tree,$e1.start);
         }
     ;
 
 unary_expr returns[AbstractExpr tree]
     : op=MINUS e=unary_expr {
             assert($e.tree != null);
+            $tree= new UnaryMinus($e.tree);
+            setLocation($tree,$op);
         }
     | op=EXCLAM e=unary_expr {
             assert($e.tree != null);
+
+            $tree= new Not($e.tree);
+            setLocation($tree,$op);
+
         }
-    | select_expr {
-            assert($select_expr.tree != null);
+    | s=select_expr {
+            assert($s.tree != null);
+            $tree=$s.tree;
         }
     ;
 
 select_expr returns[AbstractExpr tree]
     : e=primary_expr {
             assert($e.tree != null);
+            $tree = $e.tree;
         }
     | e1=select_expr DOT i=ident {
             assert($e1.tree != null);
@@ -303,64 +378,97 @@ select_expr returns[AbstractExpr tree]
     ;
 
 primary_expr returns[AbstractExpr tree]
-    : ident {
-            assert($ident.tree != null);
+    : i=ident {
+            assert($i.tree != null);
+            $tree=$i.tree;
+            setLocation($tree , $i.start);
+
         }
     | m=ident OPARENT args=list_expr CPARENT {
             assert($args.tree != null);
             assert($m.tree != null);
         }
-    | OPARENT expr CPARENT {
-            assert($expr.tree != null);
+    | OPARENT e=expr CPARENT {
+            assert($e.tree != null);
+            $tree=$e.tree;
+            setLocation($tree,$e.start);
         }
     | READINT OPARENT CPARENT {
+        $tree=new ReadInt();
+        setLocation($tree,$READINT);
         }
     | READFLOAT OPARENT CPARENT {
+        $tree=new ReadFloat();
+        setLocation($tree,$READFLOAT);
         }
-    | NEW ident OPARENT CPARENT {
-            assert($ident.tree != null);
+    | NEW i=ident OPARENT CPARENT {
+            assert($i.tree != null);
+
         }
-    | cast=OPARENT type CPARENT OPARENT expr CPARENT {
-            assert($type.tree != null);
-            assert($expr.tree != null);
+    | cast=OPARENT t=type CPARENT OPARENT e=expr CPARENT {
+            assert($t.tree != null);
+            assert($e.tree != null);
+            $tree=$e.tree;
+            setLocation($tree,$t.start);
         }
-    | literal {
-            assert($literal.tree != null);
+    | lit=literal {
+            assert($lit.tree != null);
+            $tree=$lit.tree;
+            setLocation($tree,$lit.start);
         }
     ;
 
 type returns[AbstractIdentifier tree]
-    : ident {
-            assert($ident.tree != null);
+    :i= ident {
+            assert($i.tree != null);
+            $tree=$i.tree;
+            setLocation($tree ,$i.start);
         }
     ;
 
 literal returns[AbstractExpr tree]
-    : INT {
+    : i=INT {
+        int value = Integer.parseInt($i.text);
+        $tree = new IntLiteral(value);
+        setLocation($tree ,$i);
         }
     | fd=FLOAT {
+        float value = Float.parseFloat($fd.text);
+        $tree = new FloatLiteral(value);
+        setLocation($tree,$fd);
         }
-    | STRING {
+    | str=STRING {
+        $tree = new StringLiteral($str.text);
+        setLocation($tree, $str);
         }
     | TRUE {
+        $tree = new BooleanLiteral(true);
         }
     | FALSE {
+        $tree = new BooleanLiteral(false);
         }
     | THIS {
+        $tree = new BooleanLiteral(false);
         }
     | NULL {
+        $tree = new Null();
         }
     ;
 
 ident returns[AbstractIdentifier tree]
-    : IDENT {
+    : id=IDENT {
+                $tree = new Identifier(getDecacCompiler().getSymbolTable().create($id.getText()));
+                setLocation($tree , $id);
         }
     ;
 
 /****     Class related rules     ****/
 
 list_classes returns[ListDeclClass tree]
-    :
+@init{
+    $tree = new ListDeclClass();
+
+    }  :
       (c1=class_decl {
         }
       )*

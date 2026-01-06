@@ -15,7 +15,7 @@
 
         <testGroups>Lexer</testGroups>
         <skipLexer>false</skipLexer>
-        <skipParser>true</skipParser>
+        <skipParser>false</skipParser>
         <skipContext>true</skipContext>
         <skipGencode>true</skipGencode>
         <skipDecac>true</skipDecac>
@@ -201,10 +201,10 @@
                     <!-- One <execution> per executable to launch. Execution
                     failure (exit status != 0) will stop the tests. -->
                     <execution>
-                        <id>basic-lex</id>
+                        <id>lex</id>
                         <configuration>
                             <skip>${skipLexer}</skip>
-                            <executable>./src/test/script/basic-lex.sh</executable>
+                            <executable>./src/test/script/lex.sh</executable>
                             <!-- If we need to pass arguments :
                                  <arguments>
                                  <argument>...</argument>
