@@ -1,0 +1,6 @@
+// Description: Valide la reconnaissance de la directive #include.
+// Le lexer doit la traiter et ne pas la transformer en jeton.
+#include "Math.decah"
+{
+    println("Le programme continue après l'inclusion.");
+}

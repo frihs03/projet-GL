@@ -1,0 +1,1 @@
+src/test/deca/syntax/invalid/parser/else_without_if.deca:5:4: mismatched input 'else' expecting {'false', 'if', 'new', 'null', 'readInt', 'readFloat', 'print', 'println', 'printlnx', 'printx', 'return', 'this', 'true', 'while', IDENT, '-', '(', '}', '!', ';', INT, FLOAT, STRING}

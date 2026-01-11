@@ -1,0 +1,7 @@
+{
+    // Commentaire ligne
+    /* Commentaire
+       bloc */
+    /** Commentaire Javadoc */
+    int /* commentaire au milieu */ x;
+}

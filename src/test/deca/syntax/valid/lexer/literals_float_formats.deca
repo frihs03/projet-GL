@@ -1,0 +1,10 @@
+// Description: Valide les différents formats de littéraux flottants,
+// y compris avec exposant, suffixe 'f', et en format hexadécimal.
+{
+    float f1 = 1.23;
+    float f2 = 1.0e-5;
+    float f3 = 0.5f;
+    float f4 = 0x1.Ap2;
+    float f5 = 0XCAFE.Bp-10;
+    float f6 = .25;
+}

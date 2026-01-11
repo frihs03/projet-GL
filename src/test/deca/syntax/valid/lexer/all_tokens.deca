@@ -1,0 +1,12 @@
+{
+    int ident = 123;
+    float _f = 1.0e2;
+    boolean $b = true;
+    string s = "mots-clés : if else while";
+
+    // Affiche tous les types de littéraux et identificateurs
+    print(ident, _f, $b, s);
+
+    // Affiche tous les symboles (pour assurer qu'ils ne cassent pas le reste)
+    println("< > = + - * / % . , ( ) { } ! ; == != >= <= && ||");
+}

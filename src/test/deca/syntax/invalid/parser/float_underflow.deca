@@ -1,0 +1,7 @@
+// Description: Teste la détection d'un littéral flottant non-nul trop petit.
+// Resultats:
+//      Erreur de syntaxe à la ligne 3. Le littéral est non nul mais
+//      sa conversion est arrondie à zéro, ce qui est interdit par la spec.
+{
+    float f = 1.0e-46; // Cette valeur est plus petite que la plus petite valeur représentable par un float (~1.4e-45)
+}

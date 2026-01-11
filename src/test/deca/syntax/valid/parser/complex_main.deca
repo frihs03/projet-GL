@@ -1,0 +1,20 @@
+{
+    int x, y = 5;
+    float z = 1.2, w;
+    boolean b = true;
+
+    // Test structures de contrôle
+    if (x == 0 && !b) {
+        print("zero");
+    } else if (x > 0 || (y <= 10 && y != 2)) {
+        while (y > 0) {
+            y = y - 1;
+            println(y);
+        }
+    } else {
+        w = readFloat();
+    }
+
+    // Test priorité arithmétique
+    z = (x + y) * 2 / 3 % 1;
+}

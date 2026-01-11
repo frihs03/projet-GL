@@ -30,7 +30,6 @@ NB_SKIP=0
 # Paramètres :
 #   $1 : L'executable à lancer (ex: test_lex, test_synt, decac)
 #   $2 : Le fichier .deca à tester
-#   $3 : Le résultat attendu ("valid" ou "invalid")
 # ==============================================================================
 run_test_file() {
     executable=$1
@@ -63,7 +62,6 @@ run_test_file() {
 # Paramètres :
 #   $1 : L'executable à lancer (ex: test_lex)
 #   $2 : Le dossier racine à tester
-#   $3 : Le type de test ("valid" ou "invalid")
 # ==============================================================================
 run_test_suite() {
     executable=$1

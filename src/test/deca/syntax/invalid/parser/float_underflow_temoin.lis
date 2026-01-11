@@ -1,0 +1,1 @@
+src/test/deca/syntax/invalid/parser/float_underflow.deca:6:14: float literal is too small (underflow)

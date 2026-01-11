@@ -1,0 +1,8 @@
+// Description: Vérifie la reconnaissance de tous les mots-clés du langage.
+// Le lexer doit les identifier comme des jetons spécifiques et non comme des 'IDENT'.
+{
+    if (true) {
+        println("asm class extends else false if instanceof new null");
+        println("readInt readFloat print println printlnx printx protected return this while");
+    }
+}

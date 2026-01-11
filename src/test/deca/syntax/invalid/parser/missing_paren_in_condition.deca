@@ -1,0 +1,7 @@
+// Description: Teste l'oubli des parenthèses obligatoires autour de la condition d'un 'if'.
+// Resultats: Erreur de syntaxe à la ligne 2.
+{
+    if true {
+        println("ok");
+    }
+}

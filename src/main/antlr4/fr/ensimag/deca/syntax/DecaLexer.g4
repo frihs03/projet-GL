@@ -65,7 +65,7 @@ OPARENT: '(';
 CPARENT: ')';
 OBRACE: '{';
 CBRACE: '}';
-NOT: '!';
+EXCLAM: '!';
 SEMI: ';';
 EQUALS: '==';
 NEQ: '!=';

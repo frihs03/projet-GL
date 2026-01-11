@@ -1,0 +1,6 @@
+{
+    boolean cond = true;
+    if (cond){
+        print("ok");
+    }
+}

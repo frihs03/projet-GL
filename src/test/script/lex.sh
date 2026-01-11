@@ -7,9 +7,9 @@ echo "=== LANCEMENT DES TESTS BASH DU LEXER ==="
 
 PROGRAMME="test_lex"
 
-run_test_suite "$PROGRAMME" "src/test/deca/lexer/valid"
+run_test_suite "$PROGRAMME" "src/test/deca/syntax/valid/lexer"
 
-run_test_suite "$PROGRAMME" "src/test/deca/lexer/invalid"
+run_test_suite "$PROGRAMME" "src/test/deca/syntax/invalid/lexer"
 
 print_summary
 

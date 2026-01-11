@@ -31,7 +31,7 @@ public class MakeWitnessLexer {
 
     private static void generate(Path decaFile) {
         String sourcePath = decaFile.toString();
-        String witnessPath = sourcePath.replace(".deca", "_temoin.res");
+        String witnessPath = sourcePath.replace(".deca", "_temoin.lis");
 
         System.out.println("Génération du témoin : " + witnessPath);
 

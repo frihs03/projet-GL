@@ -1,5 +1,0 @@
-STRING: [@0,0:1='""',<47>,1:0]
-STRING: [@1,3:17='"Chaine simple"',<47>,2:0]
-STRING: [@2,19:55='"Chaine avec \"guillemets\" echappes"',<47>,3:0]
-STRING: [@3,57:82='"Chaine avec \\ backslash"',<47>,4:0]
-STRING: [@4,148:160='"Héllo World"',<47>,6:0]

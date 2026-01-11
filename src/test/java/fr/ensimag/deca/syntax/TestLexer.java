@@ -49,7 +49,7 @@ public class TestLexer {
 
     @Test
     void testOperators() {
-        assertSingleToken("!", DecaLexer.NOT);
+        assertSingleToken("!", DecaLexer.EXCLAM);
         assertSingleToken("+", DecaLexer.PLUS);
         assertSingleToken("-", DecaLexer.MINUS);
         assertSingleToken("*", DecaLexer.TIMES);

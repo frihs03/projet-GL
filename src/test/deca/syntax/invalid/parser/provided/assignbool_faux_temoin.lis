@@ -1,0 +1,1 @@
+src/test/deca/syntax/invalid/parser/provided/assignbool_faux.deca:2:4: left-hand side of assignment is not an lvalue

@@ -1,0 +1,10 @@
+// Description: Valide la reconnaissance de tous les opérateurs et symboles.
+{
+    int x = 1 + 2 - 3 * 4 / 5 % 6;
+    boolean y;
+    y = (x < 1) && (x <= 1) || (x > 1) && (x >= 1);
+    y = (x == 1) || (x != 1);
+    if (!y) {
+        // Juste pour utiliser les accolades
+    }
+}

@@ -32,8 +32,8 @@ public class ManualTestDriver {
         String baseName = inputPath.endsWith(".deca") ?
                 inputPath.substring(0, inputPath.length() - 5) : inputPath;
 
-        Path actualOutputFile = Paths.get(baseName + ".res");
-        Path witnessFile = Paths.get(baseName + "_temoin.res");
+        Path actualOutputFile = Paths.get(baseName + ".lis");
+        Path witnessFile = Paths.get(baseName + "_temoin.lis");
 
         // Code 1 : Fichier témoin manquant
         if (!Files.exists(witnessFile)) {

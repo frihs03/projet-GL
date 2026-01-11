@@ -1,0 +1,14 @@
+// Description: Programme valide avec des structures de contrôle imbriquées.
+{
+    int i = 10;
+    if (i > 5) {
+        while (i > 0) {
+            if (i % 2 == 0) {
+                print("pair");
+            } else {
+                print("impair");
+            }
+            i = i - 1;
+        }
+    }
+}

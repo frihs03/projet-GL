@@ -1,0 +1,1 @@
+src/test/deca/syntax/invalid/parser/trailing_comma_decl.deca:4:14: missing IDENT at ';'
