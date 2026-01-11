@@ -1,0 +1,7 @@
+// Description: Teste la détection d'un littéral flottant trop grand.
+// Resultats:
+//      Erreur de syntaxe à la ligne 3. Le littéral est trop grand et
+//      sa conversion aboutit à l'infini, ce qui est interdit par la spec.
+{
+    float f = 3.5e38; // Cette valeur dépasse la capacité d'un float 32-bits (max ~3.4e38)
+}

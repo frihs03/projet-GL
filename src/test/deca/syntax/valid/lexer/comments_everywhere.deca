@@ -1,0 +1,11 @@
+// Commentaire de début de fichier.
+{ // Commentaire après accolade
+    /* Commentaire
+       sur
+       plusieurs lignes. */
+    int x = 1; // Commentaire en fin de ligne
+    int /* commentaire au milieu d'une déclaration */ y = 2;
+    /* Commentaire contenant un faux commentaire de fin: /* ... */
+    println(x + y);
+}
+// Commentaire de fin de fichier.

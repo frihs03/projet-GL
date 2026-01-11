@@ -1,0 +1,40 @@
+`> [2, 0] Program
+   +> ListDeclClass [List with 0 elements]
+   `> [2, 0] Main
+      +> [3, 4] ListDeclVar [List with 1 elements]
+      |  []> [3, 8] DeclVar
+      |      +> [3, 4] Identifier (int)
+      |      +> [3, 8] Identifier (score)
+      |      `> [3, 14] Initialization
+      |         `> [3, 16] ReadInt
+      `> [4, 4] ListInst [List with 1 elements]
+         []> [4, 4] IfThenElse
+             +> [4, 8] Greater
+             |  +> [4, 8] Identifier (score)
+             |  `> [4, 16] Int (90)
+             +> [5, 8] ListInst [List with 1 elements]
+             |  []> [5, 8] Println
+             |      `> [5, 16] ListExpr [List with 1 elements]
+             |         []> [5, 16] StringLiteral ("A")
+             `> ListInst [List with 1 elements]
+                []> [6, 15] IfThenElse
+                    +> [6, 15] Greater
+                    |  +> [6, 15] Identifier (score)
+                    |  `> [6, 23] Int (80)
+                    +> [7, 8] ListInst [List with 1 elements]
+                    |  []> [7, 8] Println
+                    |      `> [7, 16] ListExpr [List with 1 elements]
+                    |         []> [7, 16] StringLiteral ("B")
+                    `> ListInst [List with 1 elements]
+                       []> [8, 15] IfThenElse
+                           +> [8, 15] Greater
+                           |  +> [8, 15] Identifier (score)
+                           |  `> [8, 23] Int (70)
+                           +> [9, 8] ListInst [List with 1 elements]
+                           |  []> [9, 8] Println
+                           |      `> [9, 16] ListExpr [List with 1 elements]
+                           |         []> [9, 16] StringLiteral ("C")
+                           `> [11, 8] ListInst [List with 1 elements]
+                              []> [11, 8] Println
+                                  `> [11, 16] ListExpr [List with 1 elements]
+                                     []> [11, 16] StringLiteral ("F")

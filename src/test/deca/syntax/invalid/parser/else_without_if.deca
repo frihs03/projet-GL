@@ -1,0 +1,8 @@
+// Description: Teste la présence d'un 'else' sans 'if' correspondant.
+// Resultats:
+//      Erreur de syntaxe à la ligne 2.
+{
+    else {
+        println("ne devrait pas compiler");
+    }
+}

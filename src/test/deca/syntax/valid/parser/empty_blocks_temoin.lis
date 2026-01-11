@@ -1,0 +1,18 @@
+`> [2, 0] Program
+   +> ListDeclClass [List with 0 elements]
+   `> [2, 0] Main
+      +> [3, 4] ListDeclVar [List with 1 elements]
+      |  []> [3, 8] DeclVar
+      |      +> [3, 4] Identifier (int)
+      |      +> [3, 8] Identifier (x)
+      |      `> NoInitialization
+      `> [4, 4] ListInst [List with 4 elements]
+         []> [4, 4] IfThenElse
+         ||  +> [4, 8] BooleanLiteral (true)
+         ||  +> [6, 4] ListInst [List with 0 elements]
+         ||  `> [8, 4] ListInst [List with 0 elements]
+         []> [10, 4] While
+         ||  +> [10, 11] BooleanLiteral (false)
+         ||  `> [12, 4] ListInst [List with 0 elements]
+         []> [14, 4] NoOperation
+         []> [15, 4] NoOperation

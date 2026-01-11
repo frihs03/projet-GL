@@ -1,0 +1,16 @@
+{
+    int x = 5;
+    boolean cond = true;
+
+    if (cond) {
+        println("then branch");
+    } else {
+        println("else branch");
+    }
+
+    if (x > 3) {
+        println("x is greater than 3");
+    } else {
+        println("x is smaller or equal to 3");
+    }
+}

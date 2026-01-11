@@ -1,0 +1,9 @@
+// Description: Valide la reconnaissance d'identificateurs complexes
+// contenant des soulignés, des dollars, et des chiffres.
+{
+    int variable_simple;
+    int _commence_par_underscore;
+    int variableAvecChiffres123;
+    int $variable_dollar$;
+    int variable_avec_tout_$_123;
+}

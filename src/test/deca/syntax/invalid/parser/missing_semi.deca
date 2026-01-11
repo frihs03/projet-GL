@@ -1,0 +1,4 @@
+{
+    int x = 1 // Erreur : point-virgule manquant
+    println(x);
+}

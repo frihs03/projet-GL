@@ -1,0 +1,9 @@
+// Description: Valide les chaînes de caractères, y compris avec échappement
+// et la syntaxe multi-lignes.
+{
+    println("Chaîne simple.");
+    println("Chaîne avec \"guillemets\" échappés.");
+    println("Chaîne avec un antislash \\ échappé.");
+    println("Ceci est une
+chaîne sur plusieurs lignes.");
+}

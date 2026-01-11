@@ -1,6 +1,0 @@
-// Commentaire ligne
-/* Commentaire
-   bloc */
-/** Commentaire Javadoc */
-/* Commentaire avec * et / dedans sans fermer */
-int /* commentaire au milieu */ x;

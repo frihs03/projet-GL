@@ -1,0 +1,5 @@
+{
+    int x = @; // Le compilateur doit lever une erreur ici (caractère illégal)
+    // Une chaîne non terminée lève aussi une erreur lexicale
+    // "ceci est une chaîne
+}

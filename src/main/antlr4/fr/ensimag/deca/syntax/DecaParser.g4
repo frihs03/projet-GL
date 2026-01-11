@@ -47,6 +47,7 @@ prog returns[AbstractProgram tree]
 main returns[AbstractMain tree]
     : /* epsilon */ {
             $tree = new EmptyMain();
+            setLocation($tree, _input.LT(1));
         }
     | block {
             assert($block.decls != null);
@@ -68,6 +69,7 @@ block returns[ListDeclVar decls, ListInst insts]
 list_decl returns[ListDeclVar tree]
 @init   {
             $tree = new ListDeclVar();
+            setLocation($tree, _input.LT(1));
         }
     : decl_var_set[$tree]*
     ;
@@ -108,6 +110,7 @@ decl_var[AbstractIdentifier t] returns[AbstractDeclVar tree]
 list_inst returns[ListInst tree]
 @init {
     $tree = new ListInst();
+    setLocation($tree, _input.LT(1));
 }
     : (i=inst {
         if ($i.tree != null){
@@ -127,22 +130,25 @@ inst returns[AbstractInst tree]
         $tree = new NoOperation();
         setLocation($tree, $SEMI);
         }
-    | PRINT OPARENT list_expr CPARENT SEMI {
+    | p=PRINT OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
             $tree = new Print(false, $list_expr.tree);
+            setLocation($tree, $p);
         }
     | p=PRINTLN OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
             $tree = new Println(false, $list_expr.tree);
             setLocation($tree, $p);
         }
-    | PRINTX OPARENT list_expr CPARENT SEMI {
+    | p=PRINTX OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
             $tree = new Print(true, $list_expr.tree);
+            setLocation($tree, $p);
         }
-    | PRINTLNX OPARENT list_expr CPARENT SEMI {
+    | p=PRINTLNX OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
             $tree = new Println(true, $list_expr.tree);
+            setLocation($tree, $p);
         }
     | ite=if_then_else {
             assert($ite.tree != null);
@@ -161,20 +167,46 @@ inst returns[AbstractInst tree]
 
 if_then_else returns[IfThenElse tree]
 @init {
+    java.util.List<AbstractExpr> conditions = new java.util.ArrayList<>();
+    java.util.List<ListInst> thenBlocks = new java.util.ArrayList<>();
+    ListInst finalElse = new ListInst(); // Par defaut vide
 }
     : if1=IF OPARENT condition=expr CPARENT OBRACE li_if=list_inst CBRACE {
+        assert($condition.tree != null && $li_if.tree != null);
+        conditions.add($condition.tree);
+        thenBlocks.add($li_if.tree);
+    }
+    (ELSE elsif=IF OPARENT elsif_cond=expr CPARENT OBRACE elsif_li=list_inst CBRACE {
+        assert($elsif_cond.tree != null && $elsif_li.tree != null);
+        conditions.add($elsif_cond.tree);
+        thenBlocks.add($elsif_li.tree);
+    })*
+    (ELSE OBRACE li_else=list_inst CBRACE {
+        assert($li_else.tree != null);
+        finalElse = $li_else.tree;
+    })?
+    {
+
+        ListInst currentElse = finalElse;
+
+        for (int i = conditions.size() - 1; i >= 0; i--) {
+            IfThenElse ite = new IfThenElse(conditions.get(i), thenBlocks.get(i), currentElse);
+
+            if (i == 0) setLocation(ite, $if1);
+            else ite.setLocation(conditions.get(i).getLocation());
+
+            currentElse = new ListInst();
+            currentElse.add(ite);
+
+            if (i == 0) $tree = ite;
         }
-      (ELSE elsif=IF OPARENT elsif_cond=expr CPARENT OBRACE elsif_li=list_inst CBRACE {
-        }
-      )*
-      (ELSE OBRACE li_else=list_inst CBRACE {
-        }
-      )?
+    }
     ;
 
 list_expr returns[ListExpr tree]
 @init   {
     $tree = new ListExpr();
+    setLocation($tree, _input.LT(1));
         }
     : (e1=expr {
         $tree.add($e1.tree);
@@ -290,7 +322,8 @@ inequality_expr returns[AbstractExpr tree]
     | e1=inequality_expr INSTANCEOF t=type {
             assert($e1.tree != null);
             assert($t.tree != null);
-
+            $tree = $e1.tree;
+            setLocation($tree, $e1.start);
         }
     ;
 
@@ -428,15 +461,44 @@ type returns[AbstractIdentifier tree]
 
 literal returns[AbstractExpr tree]
     : i=INT {
-        int value = Integer.parseInt($i.text);
-        $tree = new IntLiteral(value);
-        setLocation($tree ,$i);
+        try {
+            int value = Integer.parseInt($i.text);
+            $tree = new IntLiteral(value);
+            setLocation($tree, $i);
+        } catch (NumberFormatException e) {
+            throw new DecaRecognitionException(this, $i) {
+                            @Override
+                            public String getMessage() {
+                                return "int literal is too large for a 32-bit signed integer";
+                            }
+                        };
         }
+    }
+
     | fd=FLOAT {
-        float value = Float.parseFloat($fd.text);
-        $tree = new FloatLiteral(value);
-        setLocation($tree,$fd);
+        try {
+            float val = Float.parseFloat($fd.text);
+            if (Float.isInfinite(val)) {
+                throw new DecaRecognitionException(this, $fd) {
+                                    @Override
+                                    public String getMessage() { return "float literal is too large (overflow)"; }
+                                };
+            }
+            else if (val == 0.0f && !(new java.math.BigDecimal($fd.text).signum() == 0)) {
+                throw new DecaRecognitionException(this, $fd) {
+                                    @Override
+                                    public String getMessage() { return "float literal is too small (underflow)"; }
+                                };
+            }
+            else {
+                $tree = new FloatLiteral(val);
+                setLocation($tree, $fd);
+            }
+        } catch (NumberFormatException e) {
+            $tree = null;
         }
+    }
+
     | str=STRING {
         $tree = new StringLiteral($str.text);
         setLocation($tree, $str);

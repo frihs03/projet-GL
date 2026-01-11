@@ -1,0 +1,40 @@
+`> [2, 0] Program
+   +> ListDeclClass [List with 0 elements]
+   `> [2, 0] Main
+      +> [3, 4] ListDeclVar [List with 1 elements]
+      |  []> [3, 8] DeclVar
+      |      +> [3, 4] Identifier (int)
+      |      +> [3, 8] Identifier (i)
+      |      `> [3, 10] Initialization
+      |         `> [3, 12] Int (10)
+      `> [4, 4] ListInst [List with 1 elements]
+         []> [4, 4] IfThenElse
+             +> [4, 8] Greater
+             |  +> [4, 8] Identifier (i)
+             |  `> [4, 12] Int (5)
+             +> [5, 8] ListInst [List with 1 elements]
+             |  []> [5, 8] While
+             |      +> [5, 15] Greater
+             |      |  +> [5, 15] Identifier (i)
+             |      |  `> [5, 19] Int (0)
+             |      `> [6, 12] ListInst [List with 2 elements]
+             |         []> [6, 12] IfThenElse
+             |         ||  +> [6, 16] Equals
+             |         ||  |  +> [6, 16] Modulo
+             |         ||  |  |  +> [6, 16] Identifier (i)
+             |         ||  |  |  `> [6, 20] Int (2)
+             |         ||  |  `> [6, 25] Int (0)
+             |         ||  +> [7, 16] ListInst [List with 1 elements]
+             |         ||  |  []> [7, 16] Print
+             |         ||  |      `> [7, 22] ListExpr [List with 1 elements]
+             |         ||  |         []> [7, 22] StringLiteral ("pair")
+             |         ||  `> [9, 16] ListInst [List with 1 elements]
+             |         ||     []> [9, 16] Print
+             |         ||         `> [9, 22] ListExpr [List with 1 elements]
+             |         ||            []> [9, 22] StringLiteral ("impair")
+             |         []> [11, 12] Assign
+             |             +> [11, 12] Identifier (i)
+             |             `> [11, 16] Minus
+             |                +> [11, 16] Identifier (i)
+             |                `> [11, 20] Int (1)
+             `> ListInst [List with 0 elements]

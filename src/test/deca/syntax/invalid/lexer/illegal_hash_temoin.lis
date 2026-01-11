@@ -1,0 +1,5 @@
+OBRACE: [@0,0:0='{',<35>,1:0]
+IDENT: [@1,6:8='int',<22>,2:4]
+IDENT: [@2,10:10='x',<22>,2:8]
+ASSIGN: [@3,12:12='=',<25>,2:10]
+src/test/deca/syntax/invalid/lexer/illegal_hash.deca:2:12: token recognition error at: '#1'

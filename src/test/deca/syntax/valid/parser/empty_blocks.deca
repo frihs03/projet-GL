@@ -1,0 +1,16 @@
+// Description: Programme valide avec des blocs et des instructions vides.
+{
+    int x;
+    if (true) {
+        // bloc then vide
+    } else {
+        // bloc else vide
+    }
+
+    while (false) {
+        // bloc while vide
+    }
+
+    ; // instruction vide
+    ; // instruction vide
+}
