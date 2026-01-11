@@ -1,29 +1,13 @@
-#! /bin/sh
-
-# Auteur : gl17
-# Version initiale : 01/01/2026
-
-# Test minimaliste de la vérification contextuelle.
-# Le principe et les limitations sont les mêmes que pour basic-synt.sh
-cd "$(dirname "$0")"/../../.. || exit 1
-
+#! /bin/bash
+. "$(dirname "$0")"/test_lib.sh
 PATH=./src/test/script/launchers:"$PATH"
 
-if test_context src/test/deca/context/invalid/provided/affect-incompatible.deca 2>&1 | \
-    grep -q -e 'affect-incompatible.deca:15:'
-then
-    echo "Echec attendu pour test_context"
-else
-    echo "Succes inattendu de test_context"
-    exit 1
-fi
-
-if test_context src/test/deca/context/valid/provided/hello-world.deca 2>&1 | \
-    grep -q -e 'hello-world.deca:[0-9]'
-then
-    echo "Echec inattendu pour test_context"
-    exit 1
-else
-    echo "Succes attendu de test_context"
-fi
-
+echo "=== LANCEMENT DES TESTS DU CONTEXT ==="
+PROGRAMME="test_context"
+# invalid
+run_test_suite "$PROGRAMME" "src/test/deca/context/invalid"
+# valid
+run_test_suite "$PROGRAMME" "src/test/deca/context/valid"
+# sommaire
+print_summary
+echo "=== FIN DES TESTS DU CONTEXT ==="

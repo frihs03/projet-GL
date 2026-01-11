@@ -17,10 +17,15 @@ public class Not extends AbstractUnaryExpr {
         super(operand);
     }
 
-    @Override
+   @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        Type operandType = getOperand().verifyExpr(compiler, localEnv, currentClass);
+        if (!operandType.isBoolean()) {
+            throw new ContextualError("opérateur 'not' appliqué à une expression non booléenne",getOperand().getLocation());
+        }
+        setType(compiler.environmentType.BOOLEAN);
+        return compiler.environmentType.BOOLEAN;
     }
 
 

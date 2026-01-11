@@ -1,0 +1,4 @@
+{
+    boolean a;
+    boolean not_a = -a;
+}

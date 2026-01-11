@@ -34,6 +34,13 @@ public class IfThenElse extends AbstractInst {
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
+        condition.verifyCondition(compiler, localEnv, currentClass);
+        thenBranch.verifyListInst(compiler, localEnv, currentClass, returnType);
+
+        if (elseBranch != null) {
+            elseBranch.verifyListInst(compiler, localEnv, currentClass, returnType);
+        }
+
     }
 
     @Override
@@ -43,8 +50,14 @@ public class IfThenElse extends AbstractInst {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("not yet implemented");
+        s.print("if (");
+        condition.decompile(s);
+        s.print(")");
+        thenBranch.decompile(s);
+        s.print("else");
+        elseBranch.decompile(s);
     }
+
 
     @Override
     protected

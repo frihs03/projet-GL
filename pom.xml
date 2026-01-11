@@ -16,7 +16,7 @@
         <testGroups>Lexer</testGroups>
         <skipLexer>false</skipLexer>
         <skipParser>false</skipParser>
-        <skipContext>true</skipContext>
+        <skipContext>false</skipContext>
         <skipGencode>true</skipGencode>
         <skipDecac>true</skipDecac>
         <skipCommon>true</skipCommon>

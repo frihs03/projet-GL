@@ -36,6 +36,9 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
      */    
     void verifyListDeclVariable(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
+        for (AbstractDeclVar dv : getList()) {
+            dv.verifyDeclVar(compiler, localEnv, currentClass);
+        }
     }
 
 

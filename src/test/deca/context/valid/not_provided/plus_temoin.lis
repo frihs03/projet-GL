@@ -1,0 +1,41 @@
+`> [1, 0] Program
+   +> ListDeclClass [List with 0 elements]
+   `> [1, 0] Main
+      +> [2, 4] ListDeclVar [List with 3 elements]
+      |  []> [2, 8] DeclVar
+      |  ||  +> [2, 4] Identifier (int)
+      |  ||  |  definition: type (builtin), type=int
+      |  ||  +> [2, 8] Identifier (x)
+      |  ||  |  definition: variable defined at [2, 8], type=int
+      |  ||  `> [2, 10] Initialization
+      |  ||     `> [2, 12] Int (5)
+      |  ||        type: int
+      |  []> [3, 10] DeclVar
+      |  ||  +> [3, 4] Identifier (float)
+      |  ||  |  definition: type (builtin), type=float
+      |  ||  +> [3, 10] Identifier (y)
+      |  ||  |  definition: variable defined at [3, 10], type=float
+      |  ||  `> [3, 12] Initialization
+      |  ||     `> [3, 14] Float (2.0)
+      |  ||        type: float
+      |  []> [4, 10] DeclVar
+      |      +> [4, 4] Identifier (float)
+      |      |  definition: type (builtin), type=float
+      |      +> [4, 10] Identifier (z)
+      |      |  definition: variable defined at [4, 10], type=float
+      |      `> NoInitialization
+      `> [5, 4] ListInst [List with 2 elements]
+         []> [5, 4] Assign
+         ||  type: float
+         ||  +> [5, 4] Identifier (z)
+         ||  |  definition: variable defined at [4, 10], type=float
+         ||  `> [5, 8] Plus
+         ||     type: float
+         ||     +> [5, 8] Identifier (x)
+         ||     |  definition: variable defined at [2, 8], type=int
+         ||     `> [5, 12] Identifier (y)
+         ||        definition: variable defined at [3, 10], type=float
+         []> [6, 4] Print
+             `> [6, 10] ListExpr [List with 1 elements]
+                []> [6, 10] Identifier (z)
+                    definition: variable defined at [4, 10], type=float

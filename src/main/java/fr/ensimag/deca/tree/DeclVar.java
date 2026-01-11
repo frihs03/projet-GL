@@ -1,5 +1,5 @@
 package fr.ensimag.deca.tree;
-
+import fr.ensimag.deca.context.VariableDefinition;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
@@ -31,8 +31,19 @@ public class DeclVar extends AbstractDeclVar {
 
     @Override
     protected void verifyDeclVar(DecacCompiler compiler,
-            EnvironmentExp localEnv, ClassDefinition currentClass)
-            throws ContextualError {
+            EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
+        Type t= type.verifyType(compiler);
+        VariableDefinition def = new VariableDefinition(t,getLocation());
+        try{
+            localEnv.declare(varName.getName(),def);
+        }catch (EnvironmentExp.DoubleDefException e){
+            throw new ContextualError("identificateur déja déclaré",getLocation());
+        }
+        //décoration
+        varName.setDefinition(def);
+        varName.setType(t);
+        initialization.verifyInitialization(compiler, t, localEnv, currentClass);
+
     }
 
     

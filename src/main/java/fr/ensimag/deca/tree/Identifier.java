@@ -14,6 +14,8 @@ import fr.ensimag.deca.context.VariableDefinition;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.deca.context.TypeDefinition;
+
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
@@ -166,8 +168,20 @@ public class Identifier extends AbstractIdentifier {
 
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
-            ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+            ClassDefinition currentClass)throws ContextualError {
+        ExpDefinition def = localEnv.get(getName());
+
+        // Si non trouvé on lève une erreur contextuelle
+        if (def == null) {
+            throw new ContextualError("identificateur non déclaré",getLocation());
+        }
+
+        // Décoration de l'arbre
+        setDefinition(def);
+        setType(def.getType());
+
+        // Retourner le type
+        return def.getType();
     }
 
     /**
@@ -176,7 +190,12 @@ public class Identifier extends AbstractIdentifier {
      */
     @Override
     public Type verifyType(DecacCompiler compiler) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        TypeDefinition def= compiler.environmentType.defOfType(getName());
+        if(def == null){
+            throw new ContextualError("identificateur de Type non déclaré",getLocation());
+        }
+        setDefinition(def);
+        return def.getType();
     }
     
     

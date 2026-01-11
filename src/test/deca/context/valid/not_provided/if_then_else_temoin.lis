@@ -1,0 +1,30 @@
+`> [1, 0] Program
+   +> ListDeclClass [List with 0 elements]
+   `> [1, 0] Main
+      +> [2, 4] ListDeclVar [List with 1 elements]
+      |  []> [2, 8] DeclVar
+      |      +> [2, 4] Identifier (int)
+      |      |  definition: type (builtin), type=int
+      |      +> [2, 8] Identifier (x)
+      |      |  definition: variable defined at [2, 8], type=int
+      |      `> [2, 10] Initialization
+      |         `> [2, 12] Int (5)
+      |            type: int
+      `> [4, 4] ListInst [List with 1 elements]
+         []> [4, 4] IfThenElse
+             +> [4, 8] Greater
+             |  type: boolean
+             |  +> [4, 8] Identifier (x)
+             |  |  definition: variable defined at [2, 8], type=int
+             |  `> [4, 12] Int (3)
+             |     type: int
+             +> [5, 8] ListInst [List with 1 elements]
+             |  []> [5, 8] Println
+             |      `> [5, 16] ListExpr [List with 1 elements]
+             |         []> [5, 16] StringLiteral ("x is greater than 3")
+             |             type: string
+             `> [7, 8] ListInst [List with 1 elements]
+                []> [7, 8] Println
+                    `> [7, 16] ListExpr [List with 1 elements]
+                       []> [7, 16] StringLiteral ("x is smaller or equal to 3")
+                           type: string

@@ -1,0 +1,9 @@
+{
+    boolean x = true; 
+    boolean y = true;
+    boolean z = x && y;
+    if (z){
+        print("true && true = true");
+    }
+    
+}

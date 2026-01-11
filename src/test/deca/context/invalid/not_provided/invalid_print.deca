@@ -1,0 +1,3 @@
+{ // x n'est pas déclaré
+    print(x);
+}
