@@ -82,7 +82,20 @@ public abstract class AbstractExpr extends AbstractInst {
             EnvironmentExp localEnv, ClassDefinition currentClass, 
             Type expectedType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        Type actualType = verifyExpr(compiler, localEnv, currentClass);
+        //si même type
+        if (actualType.sameType(expectedType)) {
+            return this;
+        }
+        //conversion int -> float
+        if (actualType.isInt() && expectedType.isFloat()) {
+            ConvFloat conversion = new ConvFloat(this);
+            conversion.verifyExpr(compiler, localEnv, currentClass);
+            return conversion;
+        }
+        // Tous les autres cas sont interdits
+        throw new ContextualError("Type incompatible pour l'affectation : impossible de convertir "
+                + actualType + " en " + expectedType, this.getLocation());
     }
     
     
@@ -90,7 +103,7 @@ public abstract class AbstractExpr extends AbstractInst {
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        verifyExpr(compiler, localEnv, currentClass);
     }
 
     /**
@@ -105,8 +118,11 @@ public abstract class AbstractExpr extends AbstractInst {
      */
     void verifyCondition(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
-    }
+        Type t = verifyExpr(compiler, localEnv, currentClass);
+        if(!t.isBoolean()){ 
+            throw new ContextualError("la condition n'est pas de type boolean",getLocation());
+            }
+        } 
 
     /**
      * Generate code to print the expression

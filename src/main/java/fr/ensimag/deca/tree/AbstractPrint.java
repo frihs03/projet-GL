@@ -37,9 +37,18 @@ public abstract class AbstractPrint extends AbstractInst {
 
     @Override
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
-            ClassDefinition currentClass, Type returnType)
+                              ClassDefinition currentClass, Type returnType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractExpr arg : arguments.getList()) {
+            Type type = arg.verifyExpr(compiler, localEnv, currentClass);
+
+            if (!type.isInt() && !type.isFloat() && !type.isString()) {
+                throw new ContextualError(
+                        "Les arguments de print doivent être de type int, float ou string",
+                        arg.getLocation()
+                );
+            }
+        }
     }
 
     @Override

@@ -21,6 +21,21 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //verifier les operandes
+        Type LType = getLeftOperand().verifyExpr(compiler,localEnv,currentClass);
+        Type RType = getRightOperand().verifyExpr(compiler,localEnv,currentClass);
+        //verifier qu'ils sont de type num
+        if (!((LType.isInt()||LType.isFloat()) && (RType.isInt() || RType.isFloat()))){
+            throw new ContextualError("Type des varaibles ne sont pas compatibles avec les opérations arithmétiques",getLeftOperand().getLocation());
+        }
+        //determiner le type du résultat
+        Type resultType;
+        if(LType.isFloat() || RType.isFloat()){
+            resultType = compiler.environmentType.FLOAT;
+        }else{
+            resultType = compiler.environmentType.INT;
+        }
+        setType(resultType);
+        return resultType;
     }
 }

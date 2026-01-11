@@ -30,7 +30,18 @@ public class Assign extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //verifier que l'expr à gauche soit un lvalue
+        if (!(getLeftOperand() instanceof AbstractLValue)){
+            throw new ContextualError("l'expression à gauche n'est pas un lvalue",getLeftOperand().getLocation());
+        }
+        //verifier le type gauche
+        Type leftType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
+        //verifier l'expr droite
+        AbstractExpr rightExpr = getRightOperand().verifyRValue(compiler, localEnv, currentClass, leftType);
+
+        setRightOperand(rightExpr);//si jamais verifyRvalue a remplacé la valeur de droite(int->float)
+        setType(leftType);
+        return leftType;
     }
 
 

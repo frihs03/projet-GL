@@ -1,0 +1,9 @@
+{
+    int x = 5; 
+    float y = 2.0;
+    boolean z;
+    z = y < x;
+    if (z){
+        print("2<5");
+    }
+}

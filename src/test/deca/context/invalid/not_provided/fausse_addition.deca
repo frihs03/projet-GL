@@ -1,0 +1,8 @@
+//3.3
+{
+    boolean x = true; 
+    float y = 2.0;
+    float z;
+    z = x + y;
+    print(z);
+}

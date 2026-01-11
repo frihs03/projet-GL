@@ -1,0 +1,5 @@
+{ //nom
+
+    int int ;
+    int = int + 1 ;
+}

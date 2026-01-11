@@ -1,4 +1,5 @@
 package fr.ensimag.deca.tree;
+import fr.ensimag.deca.context.EnvironmentExp;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
@@ -27,11 +28,14 @@ public class Main extends AbstractMain {
     @Override
     protected void verifyMain(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify Main: start");
+        //environnement des expressions de main
+        EnvironmentExp env = new EnvironmentExp(null);
+        declVariables.verifyListDeclVariable(compiler, env, null);
+        insts.verifyListInst(compiler, env, null, null);
         // A FAIRE: Appeler méthodes "verify*" de ListDeclVarSet et ListInst.
         // Vous avez le droit de changer le profil fourni pour ces méthodes
         // (mais ce n'est à priori pas nécessaire).
         LOG.debug("verify Main: end");
-        throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override

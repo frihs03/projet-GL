@@ -20,7 +20,16 @@ public class Modulo extends AbstractOpArith {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //verifier les types droites et gauches
+        Type leftType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
+        Type rightType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
+        //les 2 doivent etre de type int
+        if (!leftType.isInt() || !rightType.isInt()){
+            throw new ContextualError("opération modulo réservée aux entiers",getLocation());
+        }
+        setType(compiler.environmentType.INT);
+        return compiler.environmentType.INT;
+
     }
 
 

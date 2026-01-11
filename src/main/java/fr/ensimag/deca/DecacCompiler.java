@@ -128,7 +128,7 @@ public class DecacCompiler {
     public Symbol createSymbol(String name) {
         return symbolTable.create(name);
     }
-    //ajout de getter 
+    //ajout de getter
     public SymbolTable getSymbolTable(){
         return symbolTable;
     }
