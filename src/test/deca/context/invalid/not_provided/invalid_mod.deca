@@ -1,0 +1,6 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <5> : <opération modulo réservée aux entiers >
+{
+    int x = 5.1 % 2 ;
+}

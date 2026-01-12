@@ -1,0 +1,324 @@
+V "GNAT Lib v10"
+A -gnato
+A -fstack-check=specific
+P ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTIONS
+RV NO_IO
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV SPARK_05
+
+U gen%b			gen.adb			7fdc6652 NE OO PK IU
+W ada%s			ada.ads			ada.ali
+Z ada.tags%s		a-tags.adb		a-tags.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W external_file_manager%s  external_file_manager.adb  external_file_manager.ali
+W int_io%s		int_io.ads		int_io.ali
+W misc%s		misc.adb		misc.ali
+W misc_defs%s		misc_defs.adb		misc_defs.ali
+W parse_tokens%s	parse_tokens.ads	parse_tokens.ali
+W scanner%s		scanner.adb		scanner.ali
+W skeleton_manager%s	skeleton_manager.adb	skeleton_manager.ali
+W tstring%s		tstring.ads		tstring.ali
+
+U gen%s			gen.ads			cfd88e04 BN EE NE OO PK IU
+W ada%s			ada.ads			ada.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W misc_defs%s		misc_defs.adb		misc_defs.ali
+
+D ada.ads		20230707070819 76789da1 ada%s
+D a-except.ads		20230707070819 a7106115 ada.exceptions%s
+D a-ioexce.ads		20230707070819 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20230707070819 119b8fb3 ada.streams%s
+D a-tags.ads		20230707070819 491b781d ada.tags%s
+D a-textio.ads		20230707070819 aef4d56d ada.text_io%s
+D a-tiinio.ads		20230707070819 390edddb ada.text_io.integer_io%s
+D a-unccon.ads		20230707070819 0e9b276f ada.unchecked_conversion%s
+D ascan_dfa.ads		20260110172929 fcb1823a ascan_dfa%s
+D ascan_io.ads		20260110172927 7385cf0d ascan_io%s
+D ccl.ads		20260110172928 96d35f00 ccl%s
+D external_file_manager.ads  20260110172927 7b810f3b external_file_manager%s
+D gen.ads		20260110172927 90529f08 gen%s
+D gen.adb		20260110172928 4edcd204 gen%b
+D int_io.ads		20260110172929 81a6c472 int_io%s
+D interfac.ads		20230707070819 5ab55268 interfaces%s
+D i-cstrea.ads		20230707070819 e53d8b8e interfaces.c_streams%s
+D misc.ads		20260110172930 8442d4ab misc%s
+D misc_defs.ads		20260110172928 f17ec461 misc_defs%s
+D nfa.ads		20260110172929 5dda44e6 nfa%s
+D parse_goto.ads	20260110172927 24207b67 parse_goto%s
+D parse_shift_reduce.ads  20260110172927 4704e855 parse_shift_reduce%s
+D parse_tokens.ads	20260110172927 3dad9fd3 parse_tokens%s
+D scanner.ads		20260110172927 769cf0e5 scanner%s
+D skeleton_manager.ads	20260110172929 746bbbfc skeleton_manager%s
+D sym.ads		20260110172926 b988a6ee sym%s
+D system.ads		20230707070819 4635ec04 system%s
+D s-crtl.ads		20230707070819 0ebbdb71 system.crtl%s
+D s-exctab.ads		20230707070819 54135002 system.exception_table%s
+D s-ficobl.ads		20230707070819 078245e4 system.file_control_block%s
+D s-parame.ads		20230707070819 48ec542b system.parameters%s
+D s-secsta.ads		20230707070819 20bbe636 system.secondary_stack%s
+D s-soflin.ads		20230707070819 a7318a92 system.soft_links%s
+D s-stache.ads		20230707070819 a37c21ec system.stack_checking%s
+D s-stalib.ads		20230707070819 09bd3940 system.standard_library%s
+D s-stoele.ads		20230707070819 2dc34a04 system.storage_elements%s
+D s-traent.ads		20230707070819 005bf670 system.traceback_entries%s
+D s-unstyp.ads		20230707070819 34867c83 system.unsigned_types%s
+D s-wchcon.ads		20230707070819 1b7d22d2 system.wch_con%s
+D tstring.ads		20260110172927 bfe7f17a tstring%s
+D vstrings.ads		20260110172927 90607e37 vstrings%s
+G a e
+G c Z s b [do_indent gen 30 13 none]
+G c Z s b [gen_backtracking gen 31 13 none]
+G c Z s b [gen_bt_action gen 32 13 none]
+G c Z s b [gen_find_action gen 33 13 none]
+G c Z s b [gen_next_compressed_state gen 34 13 none]
+G c Z s b [gen_next_match gen 35 13 none]
+G c Z s b [gen_next_state gen 36 13 none]
+G c Z s b [gen_start_state gen 37 13 none]
+G c Z s b [indent_puts gen 42 13 none]
+G c Z s b [indent_down gen 46 13 none]
+G c Z s b [indent_up gen 47 13 none]
+G c Z s b [set_indent gen 48 13 none]
+G c Z s b [make_tables gen 51 13 none]
+G c Z s b [do_sect3_out gen 53 13 none]
+G c Z b b [genecs gen 120 13 none]
+G c Z b b [genftbl gen 172 13 none]
+G c Z b b [gentabs gen 359 13 none]
+G r s vstring [make_tables gen 51 13 none] [vstringIP tstring 277 10 25_1]
+G r c none [make_tables gen 51 13 none] [get_token scanner 42 14 none]
+G r c none [make_tables gen 51 13 none] [skelout skeleton_manager 27 13 none]
+G r c none [make_tables gen 51 13 none] [get_line tstring 199 13 25_1]
+G r c none [make_tables gen 51 13 none] [put_line tstring 193 13 25_1]
+G r c none [make_tables gen 51 13 none] [allocate_integer_array misc_defs 545 12 none]
+G r c none [make_tables gen 51 13 none] [mkdata misc 56 13 none]
+G r c none [make_tables gen 51 13 none] [dataend misc 38 13 none]
+G r c none [make_tables gen 51 13 none] [clower misc 33 12 none]
+G r c none [make_tables gen 51 13 none] [readable_form misc 61 12 none]
+G r c none [make_tables gen 51 13 none] [put tstring 189 13 25_1]
+G r c none [make_tables gen 51 13 none] [aflexfatal misc 48 13 none]
+G r c none [make_tables gen 51 13 none] [action_out misc 30 13 none]
+G r c none [make_tables gen 51 13 none] [put tstring 190 13 25_1]
+G r c none [make_tables gen 51 13 none] [line_directive_out misc 49 13 none]
+G r c none [do_sect3_out gen 53 13 none] [get_token scanner 42 14 none]
+G r c none [genecs gen 120 13 none] [clower misc 33 12 none]
+G r c none [genecs gen 120 13 none] [mkdata misc 56 13 none]
+G r c none [genecs gen 120 13 none] [dataend misc 38 13 none]
+G r c none [genecs gen 120 13 none] [readable_form misc 61 12 none]
+G r c none [genecs gen 120 13 none] [put tstring 189 13 25_1]
+G r c none [genftbl gen 172 13 none] [mkdata misc 56 13 none]
+G r c none [genftbl gen 172 13 none] [dataend misc 38 13 none]
+G r c none [genftbl gen 172 13 none] [clower misc 33 12 none]
+G r c none [genftbl gen 172 13 none] [readable_form misc 61 12 none]
+G r c none [genftbl gen 172 13 none] [put tstring 189 13 25_1]
+G r c none [gentabs gen 359 13 none] [allocate_integer_array misc_defs 545 12 none]
+G r c none [gentabs gen 359 13 none] [mkdata misc 56 13 none]
+G r c none [gentabs gen 359 13 none] [dataend misc 38 13 none]
+G r c none [gentabs gen 359 13 none] [clower misc 33 12 none]
+G r c none [gentabs gen 359 13 none] [readable_form misc 61 12 none]
+G r c none [gentabs gen 359 13 none] [put tstring 189 13 25_1]
+G r c none [gentabs gen 359 13 none] [aflexfatal misc 48 13 none]
+X 1 ada.ads
+16K9*Ada 20e8 13|26r6 26r23 14|25r17 26r71 60r7 66r7 113r5 123r9 126r5 127r5
+. 142r7 143r7 144r7 145r7 146r7 153r11 155r11 158r9 176r9 179r5 180r5 183r5
+. 185r5 186r5 197r11 199r11 201r11 202r11 249r7 251r7 285r9 288r7 302r9 305r9
+. 309r7 310r7 311r7 317r7 397r5 398r5 405r5 407r5 409r5 414r9 416r9 418r9
+. 419r9 436r9 437r9 438r9 441r7 443r7 444r7 448r11 450r11 460r5 463r7 465r7
+. 467r5 505r5 508r7 510r7 512r5 519r5 522r7 524r7 526r5 539r5 542r7 544r7
+. 546r5 568r5 605r5 607r5 615r16 668r11 670r11 672r9 674r9 679r7
+X 6 a-textio.ads
+57K13*Text_IO 727e16 13|26w10 26r27 14|25w21 26r75 60r11 66r11 113r9 123r13
+. 126r9 127r9 142r11 143r11 144r11 145r11 146r11 153r15 155r15 158r13 176r13
+. 179r9 180r9 183r9 185r9 186r9 197r15 199r15 201r15 202r15 249r11 251r11
+. 285r13 288r11 302r13 305r13 309r11 310r11 311r11 317r11 397r9 398r9 405r9
+. 407r9 409r9 414r13 416r13 418r13 419r13 436r13 437r13 438r13 441r11 443r11
+. 444r11 448r15 450r15 460r9 463r11 465r11 467r9 505r9 508r11 510r11 512r9
+. 519r9 522r11 524r11 526r9 539r9 542r11 544r11 546r9 568r9 605r9 607r9 615r20
+. 668r15 670r15 672r13 674r13 679r11
+64P9*File_Type 13|51r33 14|120r28 172r29 359r29 587r33
+66n23*In_File{66E9} 14|613r21 626r29
+137U14*Reset 14|613s5 626s5
+179V13*Standard_Error{64P9} 14|142s28 143s28 144s23 145s28 146s28 152s23
+. 153s27 154s22 155s27 158s30 197s27 198s22 199s27 200s22 201s27 202s32 414s25
+. 415s20 416s25 417s20 418s25 419s30 436s30 437s30 438s30 447s22 448s27 449s22
+. 450s32
+258U14*New_Line 14|142s19 143s19 145s19 146s19 158s21 180s17 202s23 398s17
+. 419s21 436s21 437s21 450s23
+264U14*New_Line 14|113s17 285s21 288s19
+312V13*End_Of_File{boolean} 14|615s28
+386U14*Put 14|418s21
+392U14*Put 14|66s19
+459U14*Put 14|144s19 153s23 155s23 183s17 197s23 199s23 201s23 405s17 414s21
+. 416s21 441s19 448s23 460s17 505s17 519s17 539s17
+465U14*Put 14|60s19 249s19 302s21 305s21 605s17 668s23 672s21 674s21
+498U14*Put_Line 14|126s17 127s17 179s17 185s17 186s17 397s17 407s17 409s17
+. 438s21 443s19 444s19 463s19 465s19 467s17 508s19 510s19 512s17 522s19 524s19
+. 526s17 542s19 544s19 546s17
+508U14*Put_Line 14|251s19 309s19 310s19 311s19 317s19 568s17 607s17 670s23
+. 679s19
+X 7 a-tiinio.ads
+68U14*Put 14|154s18[15|25] 184s12[15|25] 198s18[15|25] 200s18[15|25] 406s12[15|25]
+. 415s16[15|25] 417s16[15|25] 442s14[15|25] 447s18[15|25] 449s18[15|25] 461s12[15|25]
+. 506s12[15|25] 520s12[15|25] 540s12[15|25]
+80U14*Put 14|250s14[15|25] 303s16[15|25] 306s16[15|25] 606s12[15|25]
+X 12 external_file_manager.ads
+28K9*EXTERNAL_FILE_MANAGER 36e26 14|26w33 27r26
+X 13 gen.ads
+29K9*GEN 54l5 54e8 14|29b14 697l5 697t8
+30U13*DO_INDENT 14|52b13 69l7 69t16 246s7 315s7 567s5 666s9
+31U13*GEN_BACKTRACKING 14|73b13 86l7 86t23 230s5 284s9 335s7
+32U13*GEN_BT_ACTION 14|90b13 116l7 116t20 658s5
+33U13*GEN_FIND_ACTION 14|165b13 168l7 168t22 652s5
+34U13*GEN_NEXT_COMPRESSED_STATE 14|219b13 265l7 265t32 337s7
+35U13*GEN_NEXT_MATCH 14|269b13 324l7 324t21 647s5
+36U13*GEN_NEXT_STATE 14|297s7 328b13 339l7 339t21 639s5
+37U13*GEN_START_STATE 14|343b13 355l7 355t22 637s5 646s5
+42U13*INDENT_PUTS 42>25 14|79s5 82s5 83s5 85s5 98s5 99s5 100s5 103s7 108s7
+. 111s5 112s5 167s5 222s7 224s7 232s5 236s5 254s7 256s7 260s5 262s5 273s7
+. 275s7 277s7 278s7 281s7 289s7 293s7 299s7 320s9 321s9 333s7 334s7 345s5
+. 348s7 350s7 352s7 565b13 569l7 569t18 609s5 610s5 633s7 644s5 684s7
+42a25 STR{string} 14|565b25 568r26
+46U13*INDENT_DOWN 14|38b13 41l7 41t18 42r17 84s5 255s7 259s5 264s5 280s7
+. 313s7 351s7 685s7
+47U13*INDENT_UP 14|33b13 36l7 36t16 37r17 81s5 235s5 253s7 276s7 295s7 331s5
+. 349s7 657s5 683s7
+48U13*SET_INDENT 48>24 14|44b13 47l7 47t17 96s5 115s5 629s5 642s5 651s5 654s5
+48i24 INDENT_VAL{integer} 14|44b24 46r21
+51U13*MAKE_TABLES 51>26 14|587b13 695l7 695t18
+51p26 F{6|64P9} 14|587b26 621r16 623r16
+53U13*DO_SECT3_OUT 14|573b13 578l7 578t19 597s7 692s5
+X 14 gen.adb
+30i3 INDENT_LEVEL{integer} 35m5 35r21 40m5 40r21 46m5 53r20
+32i3 MAX_SHORT{integer} 462r18 507r18 521r19 541r19
+53i5 I{integer} 55r12 62m7 62r12 65r12 67m7 67r12
+120U13 GENECS 120b13 120>21 161l7 161t13 210s7 429s7
+120p21 F{6|64P9} 126r26 127r26 136r19 139r19
+121i5 I{integer} 150m9 151r16 152r72 154r46 156m11 156r16
+122i5 NUMROWS{integer} 147m7 149r21 156r20
+129i9 CHAR_COUNT{integer} 130r25 130r64 132r17 132r52 135r15 135r42 136r30
+149i11 J{integer} 150r14
+172U13 GENFTBL 172b13 172>22 215l7 215t14 621s7
+172p22 F{6|64P9} 179r27 180r27 183r21 184r16 185r26 186r26 194r21 207r19
+. 210r15
+173i5 END_OF_BUFFER_ACTION{integer} 188r49
+190i9 I{integer} 192r34 198r38
+192i9 ANUM{integer} 194r24 196r24 200r38
+359U13 GENTABS 359b13 359>22 560l7 560t14 623s7
+359p22 F{6|64P9} 397r27 398r27 405r21 406r16 407r26 409r26 411r19 424r17
+. 426r19 429r15 441r23 442r18 443r28 444r28 452r21 455r21 460r21 461r16 463r28
+. 465r28 467r26 487r21 493r17 499r19 503r19 505r21 506r16 508r28 510r28 512r26
+. 515r19 518r19 519r21 520r16 522r28 524r28 526r26 534r19 537r19 539r21 540r16
+. 542r28 544r28 546r26 553r19 556r19
+360i5 I{integer} 492m5 493r25 496m5 496r10 498r16
+360i8 J{integer}
+360i11 K{integer} 403m5 406r19
+360i14 NACC{integer}
+360i20 TOTAL_STATES{integer} 458m5 461r19 498r21 506r19 514r21
+361p5 ACCSET{19|56P8}
+361p13 ACC_ARRAY{19|56P8} 374m5 386r7 390r5 411r22 413r22 417r36 424r20
+362i5 ACCNUM{integer}
+363i5 END_OF_BUFFER_ACTION{integer} 383r49
+367a5 C_LONG_DECL{string}
+369a5 C_SHORT_DECL{string}
+371a5 C_CHAR_DECL{string}
+385i9 CNT{integer} 386r17 386r32
+410i9 CNT{integer} 411r32 413r32 415r36 417r46
+445i11 CNT{integer} 447r38 449r49 452r35
+469i9 CNT{integer} 471r28 473r18 474r16 478r15 484r17 487r29
+471i9 D{integer} 477r13 480r15 484r35
+498i9 CNT{integer} 499r27 500r11
+514i9 CNT{integer} 515r26
+528i9 CNT{integer} 529r16 529r34 530r13 534r26
+548i9 CNT{integer} 549r15 553r26
+574e5 GARBAGE{23|16E10} 577m5
+589b5 DID_EOF_RULE{boolean} 667r17 675m9 678r9 682r9
+590a5 TRANS_OFFSET_TYPE{string}
+591i5 TOTAL_TABLE_SIZE{integer}
+592r5 BUF{41|168R8[40|25]} 616m34 616r34 617r24
+664i9 I{integer} 665r21 673r28
+X 15 int_io.ads
+25K9*INT_IO[7|46] 14|25w36 154r11 184r5 198r11 200r11 250r7 303r9 306r9 406r5
+. 415r9 417r9 442r7 447r11 449r11 461r5 506r5 520r5 540r5 606r5
+X 18 misc.ads
+26K9*MISC 14|25w30 132r40 136r7 139r5 152r39 194r9 207r5 411r7 424r5 426r5
+. 452r9 455r7 487r9 493r5 499r7 503r5 515r7 518r5 534r7 537r5 553r7 556r5
+. 559r7 660r5 661r5 691r5 18|73e9
+30U13*ACTION_OUT 14|660s10 661s10
+33V12*CLOWER{integer} 14|132s45
+38U13*DATAEND 14|139s10 207s10 426s10 455s12 503s10 518s10 537s10 556s10
+48U13*AFLEXFATAL 14|559s12
+49U13*LINE_DIRECTIVE_OUT 14|691s10
+56U13*MKDATA 14|136s12 194s14 411s12 424s10 452s14 487s14 493s10 499s12 515s12
+. 534s12 553s12
+61V12*READABLE_FORM{41|168R8[40|25]} 14|152s44
+X 19 misc_defs.ads
+32K9*MISC_DEFS 13|28w6 28r21 14|25w6 26r60 19|587e14
+55A8*UNBOUNDED_INT_ARRAY(integer)<integer>
+56P8*INT_PTR(55A8) 14|361r35
+60A8*UNBOUNDED_VSTRING_ARRAY(41|168R8[40|25])<integer>
+61P8*VSTRING_PTR(60A8)
+62A8*BOOLEAN_ARRAY(boolean)<integer>
+63P8*BOOLEAN_PTR(62A8)
+84i7*DFAACC_STATE{integer} 14|188m33 192r37 383m33 386r37
+87A8*UNBOUNDED_DFAACC_ARRAY(81R8)<integer>
+88P8*DFAACC_PTR(87A8)
+164i3*CSIZE{integer} 14|129r28 147r19 151r21
+186i3*JAMSTATE_CONST{integer} 14|473r25 477r17
+337b3*INTERACTIVE{boolean} 14|301r11 319r15
+337b16*CASEINS{boolean} 14|130r11
+337b25*USEECS{boolean} 14|209r9 221r9 428r9
+337b33*FULLTBL{boolean} 14|102r9 272r9 332r9 594r13 620r9
+337b42*USEMECS{boolean} 14|238r9 432r9
+339b3*TRACE{boolean} 14|141r9 196r13 413r11 435r11 446r13
+356p19*TEMP_ACTION_FILE{6|64P9} 14|626m11 626r11
+356p53*DEF_FILE{6|64P9} 14|613m11 613r11 615r40 616r24
+396i16*NUM_RULES{integer} 14|173r39 363r46 606r16
+423i3*NUMTEMPS{integer} 14|458r31
+437i3*NUMECS{integer} 14|442r21 445r23 591r45
+438A11*C_SIZE_ARRAY{55A8}<integer>
+440a12*ECGROUP{438A11} 14|132m9 132r32 135m7 135r34 136r22 154r38
+440a29*TECBCK{438A11} 14|449r42 452r28
+453i3*LASTSC{integer} 14|664r19
+455p11*SCEOF{63P8} 14|665r15
+457p3*SCNAME{61P8} 14|673r21
+488i32*CURRENT_MAX_DFAS{integer} 14|374r41
+489i3*LASTDFA{integer} 14|184r19 190r19 250r18 385r21 390r15 403r10 410r21
+. 424r30 458r21 469r21 484r25 492r10 521r9 541r9
+490p3*NXT{56P8} 14|529r12 530r9 534r22
+490p8*CHK{56P8} 14|529r30 549r11 553r22
+491p3*BASE{56P8} 14|473r13 474r11 487r24 493r20 499r22
+491p9*DEF{56P8} 14|471r24 478r11 484r13 500r7 515r22
+492i3*TBLEND{integer} 14|462r9 507r9 520r19 528r21 540r19 548r21 591r36
+494p3*DFAACC{88P8} 14|188r5 192r27 383r5 386r25
+499i3*END_OF_BUFFER_STATE{integer} 14|188r12 383r12
+499i36*JAMBASE{integer} 14|303r20 474r24
+499i45*JAMSTATE{integer} 14|306r20 478r23 500r19 530r21
+540i12*NUMMT{integer} 14|375m5 550m9 550r18
+541i3*TMPUSES{integer} 14|483m13 483r24
+542i3*NUM_BACKTRACKING{integer} 14|75r9 92r9 283r11 381m5 381r25
+543b3*BOL_NEEDED{boolean} 14|347r9 632r9
+545V12*ALLOCATE_INTEGER_ARRAY{56P8} 14|374s18
+X 23 parse_tokens.ads
+10K9*Parse_Tokens 14|25w53 27r12 23|30e17
+16E10*Token 14|574r15 23|26e25
+X 24 scanner.ads
+40K9*scanner 14|26w6 576r5 577r16 24|43e12
+41b5*call_yylex{boolean} 14|576m13
+42V14*get_token{23|16E10} 14|577s24
+X 25 skeleton_manager.ads
+26K9*SKELETON_MANAGER 14|26w15 600r7 630r5 635r5 638r5 640r5 649r5 655r5
+. 688r5 25|29e21
+27U13*SKELOUT 14|600s24 630s22 635s22 638s22 640s22 649s22 655s22 688s22
+X 40 tstring.ads
+25K9*TSTRING[41|164] 14|25w44 27r3 152r11 616r7 617r7 673r9
+X 41 vstrings.ads
+168R8*VSTRING 14|592r25[40|25]
+189U13*PUT 14|152s19[40|25]
+190U13*PUT 14|673s17[40|25]
+193U13*PUT_LINE 14|617s15[40|25]
+199U13*GET_LINE 14|616s15[40|25]
+

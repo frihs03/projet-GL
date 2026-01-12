@@ -1,0 +1,582 @@
+Ceci est la liste des équipes du projet GL 2026.
+
+La première colonne donne le groupe (1 groupe = 5 ou 6 équipes), et
+permet d'avoir son emploi du temps dans ADE. La seconde est le numéro
+d'équipe (1 équipe = 5 étudiants).
+
+
+Groupe gr1  | Equipe gl01 | boyerde  | Boyer Damien Emmanuel
+
+Groupe gr1  | Equipe gl01 | djounkee | Djounkeng Nguefack Eleonor Cassin
+
+Groupe gr1  | Equipe gl01 | lalandeb | Lalande Bastien
+
+Groupe gr1  | Equipe gl01 | mengossn | Mengosso Messele M'Eboutou Nicolas
+
+Groupe gr1  | Equipe gl01 | sarrmo   | Sarr Mouhamadou
+
+Groupe gr1  | Equipe gl02 | derghazz | Derghazi Ziyad
+
+Groupe gr1  | Equipe gl02 | harrarih | Harrari Hamza
+
+Groupe gr1  | Equipe gl02 | lahsinib | Lahsini Barae
+
+Groupe gr1  | Equipe gl02 | rhallams | Rhallami Sallah Eddine
+
+Groupe gr1  | Equipe gl02 | seghyarm | Seghyar Moatassem
+
+Groupe gr1  | Equipe gl03 | cogeze   | Cogez Elora
+
+Groupe gr1  | Equipe gl03 | collinde | Collin--Duperoux Emilie
+
+Groupe gr1  | Equipe gl03 | depoortp | Depoorter Paul
+
+Groupe gr1  | Equipe gl03 | kouassna | Kouassi Naomie
+
+Groupe gr1  | Equipe gl03 | rodrigva | RODRIGUES DA CONCEICAO Valdinei
+
+Groupe gr1  | Equipe gl04 | appela   | Appel Anton
+
+Groupe gr1  | Equipe gl04 | benismwa | Ben Ismail Wala
+
+Groupe gr1  | Equipe gl04 | carih    | Cari Hiba 
+
+Groupe gr1  | Equipe gl04 | maffofon | Maffo Fonkou Natacha Brenda
+
+Groupe gr1  | Equipe gl04 | martintr | Martin Tristan
+
+Groupe gr1  | Equipe gl05 | bouichea | Bouichenade Achraf
+
+Groupe gr1  | Equipe gl05 | elmoubaw | El Moubayed Walid
+
+Groupe gr1  | Equipe gl05 | keitamou | Keita Mouhamed
+
+Groupe gr1  | Equipe gl05 | lebigote | Le Bigot Evan
+
+Groupe gr1  | Equipe gl05 | salhia   | Salhi Amine
+
+Groupe gr1  | Equipe gl06 | lagachea | Lagache Antoine
+
+Groupe gr1  | Equipe gl06 | ouhsaina | Ouhsaine Abderrahman
+
+Groupe gr1  | Equipe gl06 | rojuliet | Roux Julien
+
+Groupe gr2  | Equipe gl07 | bectm    | Bect Mattéo
+
+Groupe gr2  | Equipe gl07 | boony    | Boon Yi Jun
+
+Groupe gr2  | Equipe gl07 | mayouxle | Mayoux Li Emmanuel
+
+Groupe gr2  | Equipe gl07 | monglena | Mongellaz Lenaic
+
+Groupe gr2  | Equipe gl07 | ngorans  | N'Goran Samuel
+
+Groupe gr2  | Equipe gl08 | casalsd  | Casals Diego
+
+Groupe gr2  | Equipe gl08 | gouveavj | Gouvea Versiani Carneiro Joao
+
+Groupe gr2  | Equipe gl08 | martince | Martin Celestin
+
+Groupe gr2  | Equipe gl08 | paillese | Paillé Sébastien
+
+Groupe gr2  | Equipe gl08 | rollincl | Rollin Clement
+
+Groupe gr2  | Equipe gl09 | benmaisz | Ben Maissa Zakaria
+
+Groupe gr2  | Equipe gl09 | chadlin  | Chadli Nasma
+
+Groupe gr2  | Equipe gl09 | elhadarm | El Hadari Marouane
+
+Groupe gr2  | Equipe gl09 | elmirj   | El Mir Jad
+
+Groupe gr2  | Equipe gl09 | ouedday  | Ouedda Yasmine
+
+Groupe gr2  | Equipe gl10 | bassalhs | Bassalh Salim
+
+Groupe gr2  | Equipe gl10 | ellahoum | El-Lahoua Mouad
+
+Groupe gr2  | Equipe gl10 | hajjym   | Hajjy Marwane
+
+Groupe gr2  | Equipe gl10 | kamalm   | Kamal Mohyieddine
+
+Groupe gr2  | Equipe gl10 | lahmouza | Lahmouz Amine
+
+Groupe gr2  | Equipe gl11 | andremag | Andre--Matahri Gaspard
+
+Groupe gr2  | Equipe gl11 | carpenro | Carpentier Robin
+
+Groupe gr2  | Equipe gl11 | lavoinet | Lavoine Etienne
+
+Groupe gr2  | Equipe gl11 | mondangm | Mondange Mathieu
+
+Groupe gr2  | Equipe gl11 | rollotc  | Rollot Celeste
+
+Groupe gr2  | Equipe gl12 | goureta  | Gouret Alex
+
+Groupe gr2  | Equipe gl12 | khamlica | Khamlichi Aymane
+
+Groupe gr2  | Equipe gl12 | louising | Louisin Gyan
+
+Groupe gr2  | Equipe gl12 | ouaddahf | Ouaddah Fadi
+
+Groupe gr2  | Equipe gl12 | riouxm   | Rioux Marvyn
+
+Groupe gr3  | Equipe gl13 | arrighan | Arrighi Antoine
+
+Groupe gr3  | Equipe gl13 | berthnat | Berthet Nathanael
+
+Groupe gr3  | Equipe gl13 | debritoa | De Brito Cerqueira Alexandre
+
+Groupe gr3  | Equipe gl13 | degrosa  | Degros Antonin
+
+Groupe gr3  | Equipe gl13 | delionl  | Delion Louis
+
+Groupe gr3  | Equipe gl14 | alamiah  | Alami Ahmed
+
+Groupe gr3  | Equipe gl14 | boutaouj | Boutaoui Jassem
+
+Groupe gr3  | Equipe gl14 | chigotv  | Chigot Victor
+
+Groupe gr3  | Equipe gl14 | niniveb  | Ninive Bastien
+
+Groupe gr3  | Equipe gl14 | ramsle   | Rams Leo  
+
+Groupe gr3  | Equipe gl15 | crugnolk | Crugnola Kylian
+
+Groupe gr3  | Equipe gl15 | desboini | Desbois-Renaudin Nils
+
+Groupe gr3  | Equipe gl15 | esnaumat | Esnault Mathilde
+
+Groupe gr3  | Equipe gl15 | fortiern | Fortier Nathanael
+
+Groupe gr3  | Equipe gl15 | messiael | Messiaen Lancelot
+
+Groupe gr3  | Equipe gl16 | aitmohay | Ait Mohamed Younes
+
+Groupe gr3  | Equipe gl16 | beaurato | Beaurain Tom
+
+Groupe gr3  | Equipe gl16 | benismaw | Ben Ismail Wajd
+
+Groupe gr3  | Equipe gl16 | furlanim | Furlani Da Silva Soares Manuela
+
+Groupe gr3  | Equipe gl16 | mariaenc | Maria Engler Pinto Carlos
+
+Groupe gr3  | Equipe gl17 | callendd | Callendrier Damien
+
+Groupe gr3  | Equipe gl17 | frihs    | Frih Sami 
+
+Groupe gr3  | Equipe gl17 | rozierj  | Rozier Jeremy
+
+Groupe gr3  | Equipe gl17 | soltansa | Soltani Sarra
+
+Groupe gr3  | Equipe gl17 | yanguim  | Yangui Mahmoud
+
+Groupe gr3  | Equipe gl18 | dogued   | Dogue Dieynaba
+
+Groupe gr3  | Equipe gl18 | favieeli | Favier Eliott
+
+Groupe gr3  | Equipe gl18 | harbj    | Harb Jinan
+
+Groupe gr3  | Equipe gl18 | thianef  | Thiane Fatimata Bintou
+
+Groupe gr3  | Equipe gl18 | wenzels  | Wenzel Sascha
+
+Groupe gr4  | Equipe gl19 | barbelaf | Barbelane Florian
+
+Groupe gr4  | Equipe gl19 | bouteley | Bouteleux Yoni
+
+Groupe gr4  | Equipe gl19 | frikhaw  | Frikha Wassim
+
+Groupe gr4  | Equipe gl19 | marahm   | Marah Mohamed Taha
+
+Groupe gr4  | Equipe gl19 | pintodan | PINTO DA CUNHA Natalie
+
+Groupe gr4  | Equipe gl20 | bezardn  | Bézard Nils
+
+Groupe gr4  | Equipe gl20 | forstelm | Förstel Michael
+
+Groupe gr4  | Equipe gl20 | goldstee | Goldstein Enzo
+
+Groupe gr4  | Equipe gl20 | hofmannr | Hofmann Robin
+
+Groupe gr4  | Equipe gl20 | servoing | Servoin Gaspard
+
+Groupe gr4  | Equipe gl21 | dupasqno | Du Pasquier Noemi
+
+Groupe gr4  | Equipe gl21 | iassamea | Iassamen Adam
+
+Groupe gr4  | Equipe gl21 | kleinti  | Klein Timeo
+
+Groupe gr4  | Equipe gl21 | leliealb | Lelievre Albin
+
+Groupe gr4  | Equipe gl21 | zehnterl | Zehnter Saint-Charles Leo
+
+Groupe gr4  | Equipe gl22 | dhambahs | Dhambahadour Sarah
+
+Groupe gr4  | Equipe gl22 | lahouter | Lahoute Raphael
+
+Groupe gr4  | Equipe gl22 | martihug | Martinez Hugo
+
+Groupe gr4  | Equipe gl22 | ouensanh | Ouensanga Halan
+
+Groupe gr4  | Equipe gl22 | piersoro | Pierson Robin
+
+Groupe gr4  | Equipe gl23 | bernaelo | Bernard Eloan
+
+Groupe gr4  | Equipe gl23 | dufourr  | Dufour Rixae
+
+Groupe gr4  | Equipe gl23 | merigotm | Mérigot--Drucy Maxime
+
+Groupe gr4  | Equipe gl23 | nassarl  | Nassar Lucas
+
+Groupe gr4  | Equipe gl23 | pallardj | Pallard Jade
+
+Groupe gr4  | Equipe gl24 | arzelr   | Arzel Romain
+
+Groupe gr4  | Equipe gl24 | benabdef | Ben Abderrahmen Feriel
+
+Groupe gr4  | Equipe gl24 | boudahms | Boudahmane Selyan
+
+Groupe gr4  | Equipe gl24 | ihaddadd | Ihaddadene Djibril
+
+Groupe gr4  | Equipe gl24 | paucodl  | Paucod Lucas
+
+Groupe gr5  | Equipe gl25 | danhieza | Danhiez Alexandre
+
+Groupe gr5  | Equipe gl25 | deplacen | Deplace Noah
+
+Groupe gr5  | Equipe gl25 | montaurn | Montauriol Nicolas
+
+Groupe gr5  | Equipe gl25 | ouyahiai | Ouyahia Iles
+
+Groupe gr5  | Equipe gl25 | vigourna | Vigouroux Nathan
+
+Groupe gr5  | Equipe gl26 | bennay   | Benna Yasser
+
+Groupe gr5  | Equipe gl26 | elchamam | El Chamaa Mohamad
+
+Groupe gr5  | Equipe gl26 | fawazj   | Fawaz Jad 
+
+Groupe gr5  | Equipe gl26 | taibm    | Taib Maryem
+
+Groupe gr5  | Equipe gl26 | trombatm | Trombati Mohamed
+
+Groupe gr5  | Equipe gl27 | alciatol | Alciato Lucas
+
+Groupe gr5  | Equipe gl27 | caparrom | Caparros Matthias
+
+Groupe gr5  | Equipe gl27 | gombertj | Gombert Jules
+
+Groupe gr5  | Equipe gl27 | legouxr  | Legoux Romain
+
+Groupe gr5  | Equipe gl27 | mikolleo | Mikolajski Leo
+
+Groupe gr5  | Equipe gl28 | briandm  | Briand Mathieu
+
+Groupe gr5  | Equipe gl28 | flechej  | Fleche Jeremy
+
+Groupe gr5  | Equipe gl28 | greniean | Grenier Antoine
+
+Groupe gr5  | Equipe gl28 | lemailoi | Lemaire Loic
+
+Groupe gr5  | Equipe gl28 | sallei   | Salle Ivan
+
+Groupe gr5  | Equipe gl29 | ayarimar | Ayari Mariem
+
+Groupe gr5  | Equipe gl29 | elloumim | Elloumi Malek
+
+Groupe gr5  | Equipe gl29 | fakhrein | Fakhrei Nizar
+
+Groupe gr5  | Equipe gl29 | hasbouns | Hasbouni Safoua
+
+Groupe gr5  | Equipe gl29 | telescum | Telescu Maxime
+
+Groupe gr5  | Equipe gl30 | brossira | Brossier Raphael
+
+Groupe gr5  | Equipe gl30 | kammarte | Kammarti Emile
+
+Groupe gr5  | Equipe gl30 | kobakl   | Kobak Léo 
+
+Groupe gr5  | Equipe gl30 | letzgusl | Letzgus Louis
+
+Groupe gr5  | Equipe gl30 | peyrierq | Peyriere Quentin
+
+Groupe gr6  | Equipe gl31 | dupralou | Dupraz Louis
+
+Groupe gr6  | Equipe gl31 | jeanbapd | Jean-Baptiste Dylan
+
+Groupe gr6  | Equipe gl31 | minotj   | Minot Julie
+
+Groupe gr6  | Equipe gl31 | pernotc  | Pernot Calixte
+
+Groupe gr6  | Equipe gl31 | severima | Severin Maxence
+
+Groupe gr6  | Equipe gl32 | bassoma  | Basso Marcelo
+
+Groupe gr6  | Equipe gl32 | duartetg | Duarte Toledo Gabriel
+
+Groupe gr6  | Equipe gl32 | mahrougs | Mahroug Selim
+
+Groupe gr6  | Equipe gl32 | ouaissis | Ouaissi Salma
+
+Groupe gr6  | Equipe gl32 | zoubairm | Zoubairov Moukhtar
+
+Groupe gr6  | Equipe gl33 | beldap   | Belda Philippe
+
+Groupe gr6  | Equipe gl33 | benarous | Benarous Sami
+
+Groupe gr6  | Equipe gl33 | bruandee | Bruandet Elio
+
+Groupe gr6  | Equipe gl33 | guillear | Guillet Armand
+
+Groupe gr6  | Equipe gl33 | tessierg | Tessier Gabriel
+
+Groupe gr6  | Equipe gl34 | cervorog | Cervo Rotta Gisele
+
+Groupe gr6  | Equipe gl34 | dejouxs  | Dejoux Samuel
+
+Groupe gr6  | Equipe gl34 | graffn   | Gräff Nayane
+
+Groupe gr6  | Equipe gl34 | leoneth  | Leone Thibaut
+
+Groupe gr6  | Equipe gl34 | martinws | Martin Witkowski Suzanne
+
+Groupe gr6  | Equipe gl35 | bernatv  | Bernat Vassili
+
+Groupe gr6  | Equipe gl35 | dahia    | Dahi Aymane
+
+Groupe gr6  | Equipe gl35 | gersty   | Gerst Yanis
+
+Groupe gr6  | Equipe gl35 | hasinias | Hasiniaina Stevens
+
+Groupe gr6  | Equipe gl35 | ledezle  | Ledez Leny
+
+Groupe gr6  | Equipe gl36 | coulibfa | Coulibaly Famagan
+
+Groupe gr6  | Equipe gl36 | langinyh | Langiny Hugo
+
+Groupe gr6  | Equipe gl36 | menianer | Meniane Romain
+
+Groupe gr6  | Equipe gl36 | neuillyp | Neuilly Placide
+
+Groupe gr6  | Equipe gl36 | razekd   | Rázek David
+
+Groupe gr7  | Equipe gl37 | baria    | Bari Antoine
+
+Groupe gr7  | Equipe gl37 | blanceli | Blanc Elise
+
+Groupe gr7  | Equipe gl37 | ettahrih | Ettahri Hicham
+
+Groupe gr7  | Equipe gl37 | fulcherr | Fulcheri Raphael
+
+Groupe gr7  | Equipe gl37 | mekderim | Mekderian Mathis
+
+Groupe gr7  | Equipe gl38 | auvrayac | Auvray Achille
+
+Groupe gr7  | Equipe gl38 | dahmoneh | Dahmoul Nour El Houda
+
+Groupe gr7  | Equipe gl38 | fayady   | Fayad Yanis
+
+Groupe gr7  | Equipe gl38 | fricott  | Fricot Thibault
+
+Groupe gr7  | Equipe gl38 | nakovv   | Nakov Vassili
+
+Groupe gr7  | Equipe gl39 | elharchr | El Harchi Rhita
+
+Groupe gr7  | Equipe gl39 | elhmaids | El Hmaidi Saad
+
+Groupe gr7  | Equipe gl39 | ikaouasi | Ikaouassen Ilyas
+
+Groupe gr7  | Equipe gl39 | rachidih | Rachidi Houda
+
+Groupe gr7  | Equipe gl39 | razzouka | Razzouk Aya
+
+Groupe gr7  | Equipe gl40 | dangddk  | Dang Duong Dang Khoa
+
+Groupe gr7  | Equipe gl40 | jmeilim  | J'Meili Makhtour
+
+Groupe gr7  | Equipe gl40 | jouiniy  | Jouini Youssef
+
+Groupe gr7  | Equipe gl40 | lehbibm  | Lehbib Mohamed Said
+
+Groupe gr7  | Equipe gl40 | maoudes  | Maoude Samir
+
+Groupe gr7  | Equipe gl41 | cursiom  | Cursio Mattéo
+
+Groupe gr7  | Equipe gl41 | fernanol | Fernandez Olivier
+
+Groupe gr7  | Equipe gl41 | lemoineo | Lemoine Olivier
+
+Groupe gr7  | Equipe gl41 | pollient | Pollien Thomas
+
+Groupe gr7  | Equipe gl41 | vellaand | Vella Andeol
+
+Groupe gr7  | Equipe gl42 | eddaoudf | Ed-Daoudy Fadwa
+
+Groupe gr7  | Equipe gl42 | fahlih   | Fahli Hiba
+
+Groupe gr7  | Equipe gl42 | haninih  | Hanini Hiba
+
+Groupe gr7  | Equipe gl42 | regertj  | Regert Jonathan
+
+Groupe gr7  | Equipe gl42 | smaalim  | Smaali Merieme
+
+Groupe gr8  | Equipe gl43 | ardanf   | Ardan Fatima Azzahra
+
+Groupe gr8  | Equipe gl43 | elarabim | El Arabi Mohammed
+
+Groupe gr8  | Equipe gl43 | elgouijf | El Gouij Faical
+
+Groupe gr8  | Equipe gl43 | mountash | Mountassir Hamza
+
+Groupe gr8  | Equipe gl43 | touatia  | Touati Ayoub
+
+Groupe gr8  | Equipe gl44 | creuxm   | Creux Manuel
+
+Groupe gr8  | Equipe gl44 | delepthi | De Lepinau Thibault
+
+Groupe gr8  | Equipe gl44 | pipitont | Pipitone Theo
+
+Groupe gr8  | Equipe gl44 | pouillyn | Pouilly Noam
+
+Groupe gr8  | Equipe gl44 | royjul   | Roy Jules 
+
+Groupe gr8  | Equipe gl45 | damesinl | Damesin Lilian
+
+Groupe gr8  | Equipe gl45 | guyal    | Guy Alexandre
+
+Groupe gr8  | Equipe gl45 | maralexa | Martinolli Alexandre
+
+Groupe gr8  | Equipe gl45 | namkungh | Namkung Hae Won
+
+Groupe gr8  | Equipe gl45 | precupg  | Precup Gabriel-Antoniu
+
+Groupe gr8  | Equipe gl46 | craguei  | Crague Ilian
+
+Groupe gr8  | Equipe gl46 | guidetl  | Guidet Lucas
+
+Groupe gr8  | Equipe gl46 | mathiant | Mathian Tanguy
+
+Groupe gr8  | Equipe gl46 | ndongp   | Ndong Paul
+
+Groupe gr8  | Equipe gl46 | trabelsz | Trabelsi Zeineb
+
+Groupe gr8  | Equipe gl47 | hajjasss | Hajj Assaf Sam
+
+Groupe gr8  | Equipe gl47 | katnim   | Katni Mohammed Mamoune
+
+Groupe gr8  | Equipe gl47 | lamranan | Lamrani Anas
+
+Groupe gr8  | Equipe gl47 | maleta   | Malet Anna
+
+Groupe gr8  | Equipe gl47 | oulkadie | Oulkadi El Mahdi
+
+Groupe gr8  | Equipe gl48 | bouchutt | Bouchut Tanguy
+
+Groupe gr8  | Equipe gl48 | favrenit | Favre-Nicolin Camille
+
+Groupe gr8  | Equipe gl48 | ragotmax | Ragot Maximilien
+
+Groupe gr8  | Equipe gl48 | robinea  | Robine Anthony
+
+Groupe gr8  | Equipe gl48 | zimnys   | Zimny Sacha
+
+Groupe gr9  | Equipe gl49 | abdallag | Abdallah Ghadi
+
+Groupe gr9  | Equipe gl49 | bartolor | Bartolomeo Ryan
+
+Groupe gr9  | Equipe gl49 | garrigue | Garrigues Elian
+
+Groupe gr9  | Equipe gl49 | lacanaln | Lacanal Noe
+
+Groupe gr9  | Equipe gl49 | levertli | Levert Lilian
+
+Groupe gr9  | Equipe gl50 | babas    | Baba Sofiane
+
+Groupe gr9  | Equipe gl50 | blancn   | Blanc Nolan
+
+Groupe gr9  | Equipe gl50 | bourgoar | Bourgoin Arthur
+
+Groupe gr9  | Equipe gl50 | falcona  | Falcon Alexandre
+
+Groupe gr9  | Equipe gl50 | marantoi | Marion Antoine
+
+Groupe gr9  | Equipe gl51 | azmaouii | Azmaoui Ikhlas
+
+Groupe gr9  | Equipe gl51 | benkhadw | Benkhadra Widad
+
+Groupe gr9  | Equipe gl51 | bennassa | Bennasser Ahmed
+
+Groupe gr9  | Equipe gl51 | lrhorfim | Lrhorfi Mohammed
+
+Groupe gr9  | Equipe gl51 | marchath | Marchand Thibault
+
+Groupe gr9  | Equipe gl52 | bonnanft | Bonnanfant Thomas
+
+Groupe gr9  | Equipe gl52 | cuoqa    | Cuoq Alban
+
+Groupe gr9  | Equipe gl52 | gravierh | Gravier Hugo
+
+Groupe gr9  | Equipe gl52 | maillmat | Maillard Mathis
+
+Groupe gr9  | Equipe gl52 | michelrl | Michel--Rongier Lancelot
+
+Groupe gr9  | Equipe gl53 | elhabboh | El Habbouli Hossam
+
+Groupe gr9  | Equipe gl53 | elhanafa | El Hanafy Aymen
+
+Groupe gr9  | Equipe gl53 | ezzahori | Ez-Zahori Insaf
+
+Groupe gr9  | Equipe gl53 | lhichoua | L'Hichou Amr
+
+Groupe gr9  | Equipe gl53 | regragui | Regragui Ilyass
+
+Groupe gr10 | Equipe gl54 | diakitao | Diakite Alpha Ousmane
+
+Groupe gr10 | Equipe gl54 | dreuilln | Dreuille Nathan
+
+Groupe gr10 | Equipe gl54 | flissy   | Fliss Yassine
+
+Groupe gr10 | Equipe gl54 | kossiy   | Kossi Yao David
+
+Groupe gr10 | Equipe gl54 | oudrhirs | Oudrhiri Idrissi Safwane
+
+Groupe gr10 | Equipe gl55 | blgrimo  | Blgrim Oussama
+
+Groupe gr10 | Equipe gl55 | chagho   | Chagh Othmane
+
+Groupe gr10 | Equipe gl55 | elbarkam | El Barkany Mohammed
+
+Groupe gr10 | Equipe gl55 | jellilm  | Jellil Mohammed-Amine
+
+Groupe gr10 | Equipe gl55 | ozgurb   | Ozgur Bora
+
+Groupe gr10 | Equipe gl56 | allalih  | Allali Hamza
+
+Groupe gr10 | Equipe gl56 | bensalab | Bensalem Abdellah
+
+Groupe gr10 | Equipe gl56 | iknem    | Ikne Mouad
+
+Groupe gr10 | Equipe gl56 | lahouic  | Lahoui Chaimaa
+
+Groupe gr10 | Equipe gl56 | tyamania | Tyamani Ayoub
+
+Groupe gr10 | Equipe gl57 | delacruh | De La Cruz Leclerc Hugo
+
+Groupe gr10 | Equipe gl57 | hennerc  | Henner Cyprien
+
+Groupe gr10 | Equipe gl57 | mlaouhim | Mlaouhia Mohamed-Wassim
+
+Groupe gr10 | Equipe gl57 | peugnetv | Peugnet Victor
+
+Groupe gr10 | Equipe gl57 | piquest  | Piques Thaïs
+
+Groupe gr10 | Equipe gl58 | akesbim  | Akesbi Mohamed Mehdi
+
+Groupe gr10 | Equipe gl58 | anajjara | Anajjar Abdeljalil
+
+Groupe gr10 | Equipe gl58 | benabdeo | Benabdellah Othmane
+
+Groupe gr10 | Equipe gl58 | margotcl | Margotte Clément
+
+Groupe gr10 | Equipe gl58 | namatyy  | Namaty Yasser

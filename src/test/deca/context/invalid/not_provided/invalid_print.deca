@@ -1,3 +1,6 @@
-{ // x n'est pas déclaré
+// Resultats :
+// Erreur contextuelle
+// Ligne <5> : <identificateur non déclaré >
+{
     print(x);
 }

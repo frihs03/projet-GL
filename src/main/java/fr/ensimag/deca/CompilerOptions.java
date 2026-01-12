@@ -35,6 +35,18 @@ public class CompilerOptions {
     public boolean getParse(){
         return parse;
     }
+
+    public boolean getNoCheck() {
+        return noCheck;
+    }
+
+    public boolean getVerification() {
+        return verification;
+    }
+
+    public int getRegisters() {
+        return registers;
+    }
     
     public List<File> getSourceFiles() {
         return Collections.unmodifiableList(sourceFiles);
@@ -44,23 +56,74 @@ public class CompilerOptions {
     private boolean parallel = false;
     private boolean printBanner = false;
     private boolean parse = false;
+    private boolean verification = false;
+    private boolean noCheck = false;
+    private int registers = 16;
     private List<File> sourceFiles = new ArrayList<File>();
 
     
     public void parseArgs(String[] args) throws CLIException {
-        // A FAIRE : parcourir args pour positionner les options correctement.
+        for (int i = 0; i < args.length; i++) {
+            String arg = args[i];
+
+            switch (arg) {
+                case "-b":
+                    printBanner = true;
+                    break;
+                case "-p":
+                    parse = true;
+                    break;
+                case "-v":
+                    verification = true;
+                    break;
+                case "-n":
+                    noCheck = true;
+                    break;
+                case "-r":
+                    i++;
+                    if (i >= args.length) {
+                        throw new CLIException("L'option -r attend un argument entier.");
+                    }
+                    try {
+                        registers = Integer.parseInt(args[i]);
+                        if (registers < 4 || registers > 16) {
+                            throw new CLIException("Le nombre de registres doit être compris entre 4 et 16.");
+                        }
+                    } catch (NumberFormatException e) {
+                        throw new CLIException("L'argument de -r doit être un entier.");
+                    }
+                    break;
+                case "-d":
+                    debug++;
+                    break;
+                case "-P":
+                    parallel = true;
+                    break;
+                default:
+                    if (arg.startsWith("-")) {
+                        throw new CLIException("Option inconnue : " + arg);
+                    }
+                    sourceFiles.add(new File(arg));
+                    break;
+            }
+        }
+
+        if (parse && verification) {
+            throw new CLIException("Les options -p et -v sont incompatibles.");
+        }
+
         Logger logger = Logger.getRootLogger();
         // map command-line debug option to log4j's level.
         switch (getDebug()) {
-        case QUIET: break; // keep default
-        case INFO:
-            logger.setLevel(Level.INFO); break;
-        case DEBUG:
-            logger.setLevel(Level.DEBUG); break;
-        case TRACE:
-            logger.setLevel(Level.TRACE); break;
-        default:
-            logger.setLevel(Level.ALL); break;
+            case QUIET: break; // keep default
+            case INFO:
+                logger.setLevel(Level.INFO); break;
+            case DEBUG:
+                logger.setLevel(Level.DEBUG); break;
+            case TRACE:
+                logger.setLevel(Level.TRACE); break;
+            default:
+                logger.setLevel(Level.ALL); break;
         }
         logger.info("Application-wide trace level set to " + logger.getLevel());
 
@@ -71,23 +134,16 @@ public class CompilerOptions {
         } else {
             logger.info("Java assertions disabled");
         }
-
-        for (String arg: args){
-            if (arg.startsWith("-")){
-                switch (arg){
-                    case "-p":
-                        parse = true;
-                        break;
-                }
-            }
-            else{
-                File file = new File(arg);
-                sourceFiles.add(file);
-            }
-        }
     }
 
     protected void displayUsage() {
-        throw new UnsupportedOperationException("not yet implemented");
+        System.out.println("Usage: decac [[-p | -v] [-n] [-r X] [-d]* [-P] <fichier deca>...] | [-b]");
+        System.out.println("  -b (banner)      : affiche une bannière indiquant le nom de l'équipe");
+        System.out.println("  -p (parse)       : arrête decac après l'étape de construction de l'arbre et affiche la décompilation");
+        System.out.println("  -v (verification): arrête decac après l'étape de vérifications (ne produit aucune sortie en l'absence d'erreur)");
+        System.out.println("  -n (no check)    : supprime les tests à l'exécution (débordement, null, etc.)");
+        System.out.println("  -r X (registers) : limite les registres banalisés disponibles à R0 ... R{X-1} (4 <= X <= 16)");
+        System.out.println("  -d (debug)       : active les traces de debug (répéter pour plus de détails)");
+        System.out.println("  -P (parallel)    : lance la compilation des fichiers en parallèle");
     }
 }

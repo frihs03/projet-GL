@@ -1,0 +1,11 @@
+// Description :
+// test d'operations d'entiers
+//
+// Resultats :
+// -85
+{
+    int x = 1;
+    int y = 2;
+    int z=x+y-x*88;
+    println(z);
+}

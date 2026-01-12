@@ -1,3 +1,7 @@
+// Description: Test d'affectation invalide .
+// Resultats :
+// Erreur syntaxique
+// Ligne <6> : <left-hand side of assignment is not an lvalue>
 {
     (3+5)=8;
 }

@@ -5,6 +5,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.ima.pseudocode.GPRegister;
 
 /**
  * Conversion of an int into a float. Used for implicit conversions.
@@ -28,6 +29,12 @@ public class ConvFloat extends AbstractUnaryExpr {
         setLocation(getOperand().getLocation());
 
         return floatType;
+    }
+
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
+        getOperand().codeGenExpr(compiler, register);
+        compiler.addInstruction(new fr.ensimag.ima.pseudocode.instructions.FLOAT(register, register));
     }
 
 

@@ -1,3 +1,6 @@
-#include "empty.deca"
+// Description: Test d'un fichier vide.
+// Resultats :
+// Erreur syntaxique
+// Ligne <6> : <include file not found>
 
 {}

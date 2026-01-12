@@ -1,0 +1,238 @@
+V "GNAT Lib v10"
+A -gnatf
+A -gnatyM115
+A -gnatwl
+A -g
+A -gnato
+A -fstack-check=specific
+A -g
+A -fstack-check=specific
+P SS ZX
+
+RN
+RV NO_ALLOCATORS
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTIONS
+RV NO_IO
+RV NO_LOCAL_ALLOCATORS
+RV NO_RECURSION
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_ELABORATION_CODE
+RV SPARK_05
+
+U ma_detiq%b		ma_detiq.adb		55c8d79a OO PK IU
+W ada%s			ada.ads			ada.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+Z ada.tags%s		a-tags.adb		a-tags.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W mes_tables%s		mes_tables.adb		mes_tables.ali  EA
+Z system%s		system.ads		system.ali
+Z system.compare_array_unsigned_8%s  s-carun8.adb  s-carun8.ali
+Z system.concat_2%s	s-conca2.adb		s-conca2.ali
+Z system.exception_table%s  s-exctab.adb	s-exctab.ali
+Z system.finalization_masters%s  s-finmas.adb	s-finmas.ali
+Z system.img_int%s	s-imgint.adb		s-imgint.ali
+Z system.pool_global%s	s-pooglo.adb		s-pooglo.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+Z system.soft_links%s	s-soflin.adb		s-soflin.ali
+Z system.standard_library%s  s-stalib.adb	s-stalib.ali
+W types_base%s		types_base.adb		types_base.ali
+
+U ma_detiq%s		ma_detiq.ads		8441efc6 EE OO PK IL
+Z ada.tags%s		a-tags.adb		a-tags.ali
+W pseudo_code%s		pseudo_code.adb		pseudo_code.ali
+Z system%s		system.ads		system.ali
+Z system.exception_table%s  s-exctab.adb	s-exctab.ali
+Z system.standard_library%s  s-stalib.adb	s-stalib.ali
+
+D ada.ads		20230707070819 76789da1 ada%s
+D a-except.ads		20230707070819 a7106115 ada.exceptions%s
+D a-finali.ads		20230707070819 bf4f806b ada.finalization%s
+D a-ioexce.ads		20230707070819 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20230707070819 119b8fb3 ada.streams%s
+D a-tags.ads		20230707070819 491b781d ada.tags%s
+D a-textio.ads		20230707070819 aef4d56d ada.text_io%s
+D a-unccon.ads		20230707070819 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20230707070819 5ab55268 interfaces%s
+D i-cstrea.ads		20230707070819 e53d8b8e interfaces.c_streams%s
+D ma_detiq.ads		20260110172938 3d94969f ma_detiq%s
+D ma_detiq.adb		20260110172938 df2388dc ma_detiq%b
+D mes_tables.ads	20260110172937 a20df328 mes_tables%s
+D mes_tables.adb	20260110172939 f90556c8 mes_tables%b
+D pseudo_code.ads	20260110172936 b9d57959 pseudo_code%s
+D system.ads		20230707070819 4635ec04 system%s
+D s-carun8.ads		20230707070819 a903718d system.compare_array_unsigned_8%s
+D s-conca2.ads		20230707070819 02a0d7d0 system.concat_2%s
+D s-crtl.ads		20230707070819 0ebbdb71 system.crtl%s
+D s-exctab.ads		20230707070819 54135002 system.exception_table%s
+D s-ficobl.ads		20230707070819 078245e4 system.file_control_block%s
+D s-finmas.ads		20230707070819 7811a767 system.finalization_masters%s
+D s-finroo.ads		20230707070819 4ff27390 system.finalization_root%s
+D s-imgint.ads		20230707070819 02dbe0c2 system.img_int%s
+D s-memory.ads		20230707070819 597d6634 system.memory%s
+D s-parame.ads		20230707070819 48ec542b system.parameters%s
+D s-pooglo.ads		20230707070819 ede33ef8 system.pool_global%s
+D s-secsta.ads		20230707070819 20bbe636 system.secondary_stack%s
+D s-soflin.ads		20230707070819 a7318a92 system.soft_links%s
+D s-stache.ads		20230707070819 a37c21ec system.stack_checking%s
+D s-stalib.ads		20230707070819 09bd3940 system.standard_library%s
+D s-stalib.adb		20230707070819 f2fe2716 system.standard_library%b
+D s-stoele.ads		20230707070819 2dc34a04 system.storage_elements%s
+D s-stopoo.ads		20230707070819 b16154c2 system.storage_pools%s
+D s-traent.ads		20230707070819 005bf670 system.traceback_entries%s
+D s-unstyp.ads		20230707070819 34867c83 system.unsigned_types%s
+D s-wchcon.ads		20230707070819 1b7d22d2 system.wch_con%s
+D types_base.ads	20260110172936 bb86ef9c types_base%s
+G a e
+G c b b b [b ma_detiq 19 1 none]
+G c Z s b [ins_def_etiq ma_detiq 18 13 none]
+G c Z s b [ins_util_etiq ma_detiq 23 13 none]
+G c Z s b [changer_ligne_def ma_detiq 27 13 none]
+G c Z s b [acces_ligne_def ma_detiq 31 12 none]
+G c Z s b [imprimer ma_detiq 34 13 none]
+G c Z s b [verif_defs ma_detiq 39 13 none]
+G c Z s b [etiq_non_definies ma_detiq 44 13 none]
+G c Z s b [etiq_non_utilisees ma_detiq 47 13 none]
+G c Z b b [infoIP ma_detiq 21 8 none]
+G c Z b b [creation_table ma_detiq__ma_table 52 13 30_3]
+G c Z b b [chercher_string ma_detiq__ma_table 60 14 30_3]
+G c Z b b [chercher_chaine ma_detiq__ma_table 73 14 30_3]
+G c Z b b [acces_chaine ma_detiq__ma_table 88 13 30_3]
+G c Z b b [acces_info ma_detiq__ma_table 92 13 30_3]
+G c Z b b [changer_info ma_detiq__ma_table 99 14 30_3]
+G c Z b b [structure_tableIP ma_detiq__ma_table 35 9 30_3]
+G c Z b b [structure_element_tableIP ma_detiq__ma_table 26 9 30_3]
+G c Z b b [mettre_au_point ma_detiq__ma_table 40 14 30_3]
+G c Z b b [tester ma_detiq__ma_table 47 14 30_3]
+G c Z b b [normaliser ma_detiq__ma_table 55 14 30_3]
+G c Z b b [rd ma_detiq__ma_table 69 14 30_3]
+G c Z b b [rg ma_detiq__ma_table 78 14 30_3]
+G c Z b b [rgd ma_detiq__ma_table 87 14 30_3]
+G c Z b b [rdg ma_detiq__ma_table 93 14 30_3]
+G r i none [b ma_detiq 19 1 none] [mes_tables standard 31 9 none]
+G r c none [ins_def_etiq ma_detiq 18 13 none] [acces_string types_base 52 13 none]
+G r c none [ins_def_etiq ma_detiq 18 13 none] [creation types_base 47 13 none]
+G r c none [ins_def_etiq ma_detiq 18 13 none] [l_etiq pseudo_code 110 13 none]
+G r c none [ins_util_etiq ma_detiq 23 13 none] [acces_string types_base 52 13 none]
+G r c none [ins_util_etiq ma_detiq 23 13 none] [creation types_base 47 13 none]
+G r c none [ins_util_etiq ma_detiq 23 13 none] [l_etiq pseudo_code 110 13 none]
+G r c none [changer_ligne_def ma_detiq 27 13 none] [acces_string pseudo_code 120 13 none]
+G r c none [changer_ligne_def ma_detiq 27 13 none] [acces_string types_base 52 13 none]
+G r c none [changer_ligne_def ma_detiq 27 13 none] [creation types_base 47 13 none]
+G r c none [acces_ligne_def ma_detiq 31 12 none] [acces_string pseudo_code 120 13 none]
+G r c none [acces_ligne_def ma_detiq 31 12 none] [acces_string types_base 52 13 none]
+G r c none [acces_ligne_def ma_detiq 31 12 none] [creation types_base 47 13 none]
+G r c none [imprimer ma_detiq 34 13 none] [acces_string types_base 52 13 none]
+G r c none [imprimer ma_detiq 34 13 none] [acces_num_ligne pseudo_code 246 13 none]
+G r c none [verif_defs ma_detiq 39 13 none] [acces_string types_base 52 13 none]
+G r c none [etiq_non_definies ma_detiq 44 13 none] [acces_string types_base 52 13 none]
+G r c none [etiq_non_utilisees ma_detiq 47 13 none] [acces_string types_base 52 13 none]
+G r c none [chercher_string ma_detiq__ma_table 60 14 30_3] [acces_string types_base 52 13 none]
+G r c none [chercher_string ma_detiq__ma_table 60 14 30_3] [creation types_base 47 13 none]
+G r c none [chercher_chaine ma_detiq__ma_table 73 14 30_3] [acces_string types_base 52 13 none]
+G r c none [chercher_chaine ma_detiq__ma_table 73 14 30_3] [creation types_base 47 13 none]
+X 1 ada.ads
+16K9*Ada 20e8 12|15r18 16r18
+X 7 a-textio.ads
+57K13*Text_IO 727e16 12|15w22 16r22
+264U14*New_Line 12|137s7
+465U14*Put 12|122s7 123s7 124s7 126s9 130s9 132s9 135s9
+508U14*Put_Line 12|154s9 175s9 192s7
+X 11 ma_detiq.ads
+16K9*MA_Detiq 55l5 55e13 12|19b14 203l5 203t13
+18U13*ins_def_etiq 18>26 18<41 12|37b13 58l7 58t19
+18a26 S{string} 12|37b26 43r28 54r20
+18p41 E{15|64P9} 12|37b41 49m9 56m7
+23U13*ins_util_etiq 23>27 23<42 12|62b13 79l7 79t20
+23a27 S{string} 12|62b27 68r28 75r20
+23p42 E{15|64P9} 12|62b42 73m7 77m7
+27U13*changer_ligne_def 27=32 27>49 12|83b13 99l7 99t24
+27p32 E{15|64P9} 12|83b32 84r47
+27p49 L{15|106P9} 12|83b49 93r47
+31V12*acces_ligne_def{15|106P9} 31>28 12|103b12 114l7 114t22
+31p28 E{15|64P9} 12|103b28 104r47
+34U13*imprimer 12|118b13 144l7 144t15
+39U13*verif_defs 12|148b13 166l7 166t17
+44U13*etiq_non_definies 12|170b13 183l7 183t24
+47U13*etiq_non_utilisees 12|187b13 201l7 201t25
+50X3*MA_etiq_inexistante 12|95r13 112r13
+50X24*MA_etiq_non_definie 12|164r13
+50X45*MA_double_defetiq 12|47r15
+52X3*ERREUR_INTERNE_DETIQ 12|98r31
+X 12 ma_detiq.adb
+21R8 info 26e13 28r24 30r38 40r15 65r15 85r24
+22p5*val_etiq{15|64P9} 49r21 50r39 71r37 73r19 92r37
+23b5*definie{boolean} 46r17 71r54 92r54 125r24 153r28 174r28
+24b5*utilisee{boolean} 50r62 93r37 134r24 191r27
+25p5*val_ligne{15|106P9} 72r37 110r34 128r26
+28r3 info_vide{21R8} 30r44
+30K11 MA_TABLE[13|31] 31r7
+33p3 detiq{13|37P9[30]} 43r21 68r21 89r21 108r21 143r18 162r18 182r18 200r17
+38p5 element{13|44P9[30]} 43m45 43r45 45r28 50r22 55r20
+39b5 existe{boolean} 43m37 44r8
+40r5 l_info{21R8} 45m7 46r10 49r14 50r32 50r55
+41p5 E1{15|64P9} 54m7 55r30 56r12
+63p5 element{13|44P9[30]} 68m45 68r45 70r28 71r20 76r20
+64b5 existe{boolean} 68m37 69r8
+65r5 l_info{21R8} 70m7 71r30 71r47 72r30 73r12
+66p5 E1{15|64P9} 75m7 76r30 77r12
+84a5 S{string} 89r28
+85r5 l_info{21R8} 91m7 92r30 92r47 93r30
+86b5 existe{boolean} 89m38 90r8
+87p5 element{13|44P9[30]} 89m46 89r46 91r28 92r20
+104a5 S{string} 108r28
+105b5 existe{boolean} 108m38 109r8
+106p5 element{13|44P9[30]} 108m46 108r46 110r25
+119U15 traiter 119b15 119>24 138l9 138t16 140r51
+119p24 e{13|44P9[30]} 123r37 125r21 128r23 134r21
+120p7 L{15|106P9} 128m7 129r10 130r56
+140U15 mon_parcours[13|110] 143s5
+149b5 erreur_defs{boolean} 155m9 163r8
+151U15 traiter 151b15 151>23 157l9 157t16 159r51
+151p23 e{13|44P9[30]} 153r25 154r73
+159U15 mon_parcours[13|110] 162s5
+172U15 traiter 172b15 172>23 177l9 177t16 179r52
+172p23 e{13|44P9[30]} 174r25 175r73
+179U15 mon_parcours[13|110] 182s5
+189U15 traiter 189b15 189>23 195l9 195t16 197r51
+189p23 e{13|44P9[30]} 191r24 193r39
+197U15 mon_parcours[13|110] 200s4
+X 13 mes_tables.ads
+31k9*Mes_Tables 12|15w31 18r23 30r27 13|131e15
+37P9*table 12|33r11[30]
+44P9*element_table 12|38r15[30] 63r15[30] 87r24[30] 106r24[30] 119r31[30]
+. 151r30[30] 172r30[30] 189r30[30]
+52V13*creation_table{37P9[12|30]} 12|33s20[30]
+60U14*chercher_string 12|43s5[30] 68s5[30] 89s5[30] 108s5[30]
+88V13*acces_chaine{38|35P9} 12|123s24[30] 154s60[30] 175s60[30] 193s26[30]
+92V13*acces_info{12|21R8} 12|45s17[30] 70s17[30] 91s17[30] 110s14[30] 125s10[30]
+. 128s12[30] 134s10[30] 153s14[30] 174s14[30] 191s13[30]
+99U14*changer_info 12|50s9[30] 55s7[30] 71s7[30] 76s7[30] 92s7[30]
+110u14*parcourir_table 12|140r35[30] 159r35[30] 179r35[30] 197r35[30]
+X 15 pseudo_code.ads
+49K9*Pseudo_Code 11|13w6 14r6 15|349e16
+64P9*Etiq(63R9) 11|18r49 23r50 27r43 31r35 12|22r16 37r49 41r15 62r50 66r15
+. 83r43 103r35
+106P9*Ligne(105R9) 11|27r56 31r48 12|25r17 83r56 103r48 120r11
+110V13*L_Etiq{64P9} 12|54s13 75s13
+120V13*Acces_String{string} 12|84s34 104s34
+246V13*Acces_Num_Ligne{positive} 12|130s40
+276X4*Erreur_Etiq 12|98r10
+X 16 system.ads
+67M9*Address
+X 25 s-memory.ads
+53V13*Alloc{16|67M9} 103i<c,__gnat_malloc>22
+68U14*Free 104i<c,__gnat_free>22
+76V13*Realloc{16|67M9} 105i<c,__gnat_realloc>22
+X 32 s-stalib.adb
+93U14 Break_Start 94i<c,__gnat_break_start>22
+X 38 types_base.ads
+17K9*Types_Base 12|15w6 16r6 38|65e15
+34A9*St_Chaine<string>
+35P9*Chaine(34A9)
+52V13*Acces_String{string} 12|123s11 154s47 175s47 193s13
+

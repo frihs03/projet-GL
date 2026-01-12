@@ -1,0 +1,12 @@
+// Description :
+// test de multiplication entre flottants 
+//
+// Resultats :
+// 1.25
+{
+    float x =0.5;
+    float y =2.5;
+    float z;
+    z=x*y;
+    print(z);
+}

@@ -1,3 +1,6 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <8> : <Opérateur '<=' incompatible avec les types int et boolean>
 {
     int x = 5; 
     boolean y = true;

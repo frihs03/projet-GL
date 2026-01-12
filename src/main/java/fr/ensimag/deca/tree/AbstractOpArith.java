@@ -5,6 +5,10 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.POP;
+import fr.ensimag.ima.pseudocode.instructions.PUSH;
 
 /**
  * Arithmetic binary operations (+, -, /, ...)
@@ -20,22 +24,48 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
 
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
-            ClassDefinition currentClass) throws ContextualError {
-        //verifier les operandes
-        Type LType = getLeftOperand().verifyExpr(compiler,localEnv,currentClass);
-        Type RType = getRightOperand().verifyExpr(compiler,localEnv,currentClass);
-        //verifier qu'ils sont de type num
-        if (!((LType.isInt()||LType.isFloat()) && (RType.isInt() || RType.isFloat()))){
-            throw new ContextualError("Type des varaibles ne sont pas compatibles avec les opérations arithmétiques",getLeftOperand().getLocation());
+                           ClassDefinition currentClass) throws ContextualError {
+        Type leftType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
+        Type rightType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
+
+        if (!((leftType.isInt() || leftType.isFloat()) && (rightType.isInt() || rightType.isFloat()))) {
+            throw new ContextualError("Opération arithmétique invalide sur des types non numériques", getLocation());
         }
-        //determiner le type du résultat
-        Type resultType;
-        if(LType.isFloat() || RType.isFloat()){
-            resultType = compiler.environmentType.FLOAT;
-        }else{
-            resultType = compiler.environmentType.INT;
+
+        if (leftType.isFloat() && rightType.isInt()) {
+            AbstractExpr convRight = new ConvFloat(getRightOperand());
+            convRight.verifyExpr(compiler, localEnv, currentClass);
+            setRightOperand(convRight);
+
+            setType(compiler.environmentType.FLOAT);
+            return compiler.environmentType.FLOAT;
+
+        } else if (leftType.isInt() && rightType.isFloat()) {
+            AbstractExpr convLeft = new ConvFloat(getLeftOperand());
+            convLeft.verifyExpr(compiler, localEnv, currentClass);
+            setLeftOperand(convLeft);
+
+            setType(compiler.environmentType.FLOAT);
+            return compiler.environmentType.FLOAT;
+
+        } else if (leftType.isFloat() && rightType.isFloat()) {
+            // Cas : Float op Float
+            setType(compiler.environmentType.FLOAT);
+            return compiler.environmentType.FLOAT;
+
+        } else {
+            // Cas : Int op Int
+            setType(compiler.environmentType.INT);
+            return compiler.environmentType.INT;
         }
-        setType(resultType);
-        return resultType;
     }
+
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
+        getLeftOperand().codeGenExpr(compiler, register);
+        codeGenBinaryOp(compiler, register, getRightOperand());
+    }
+
+    @Override
+    protected abstract void mnemo(DecacCompiler compiler, DVal right, GPRegister left);
 }

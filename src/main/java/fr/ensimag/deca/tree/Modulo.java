@@ -5,6 +5,10 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.ima.pseudocode.DVal;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.REM;
+import fr.ensimag.ima.pseudocode.instructions.SUB;
 
 /**
  *
@@ -30,6 +34,11 @@ public class Modulo extends AbstractOpArith {
         setType(compiler.environmentType.INT);
         return compiler.environmentType.INT;
 
+    }
+
+    @Override
+    protected void mnemo(DecacCompiler compiler, DVal left, GPRegister right) {
+        compiler.addInstruction(new REM(left, right));
     }
 
 

@@ -1,5 +1,7 @@
 package fr.ensimag.deca;
 
+import fr.ensimag.deca.codegen.LabelGenerator;
+import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.EnvironmentType;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
@@ -43,6 +45,16 @@ public class DecacCompiler {
      * Portable newline character.
      */
     private static final String nl = System.getProperty("line.separator", "\n");
+    private final RegisterManager regM = new RegisterManager();
+    private final LabelGenerator labelGenerator = new LabelGenerator();
+
+
+    public RegisterManager getRegM() {
+        return regM;
+    }
+    public LabelGenerator getLabelGenerator() {
+        return this.labelGenerator;
+    }
 
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
@@ -140,8 +152,12 @@ public class DecacCompiler {
     public boolean compile() {
         String sourceFile = source.getAbsolutePath();
         String destFile = null;
-        // A FAIRE: calculer le nom du fichier .ass à partir du nom du
-        // A FAIRE: fichier .deca.
+        int lastDot = sourceFile.lastIndexOf('.');
+        if (lastDot != -1) {
+            destFile = sourceFile.substring(0, lastDot) + ".ass";
+        } else {
+            destFile = sourceFile + ".ass";
+        }
         PrintStream err = System.err;
         PrintStream out = System.out;
         LOG.debug("Compiling file " + sourceFile + " to assembly file " + destFile);
@@ -184,23 +200,29 @@ public class DecacCompiler {
     private boolean doCompile(String sourceName, String destName,
             PrintStream out, PrintStream err)
             throws DecacFatalError, LocationException {
+
+        this.regM.setMaxRegisters(compilerOptions.getRegisters());
         AbstractProgram prog = doLexingAndParsing(sourceName, err);
 
         if (prog == null) {
             LOG.info("Parsing failed");
             return true;
         }
-        assert(prog.checkAllLocations());
 
         if (compilerOptions.getParse()){
             prog.decompile(out);
             return false;
         }
 
-
+        // Etape B
         prog.verifyProgram(this);
         assert(prog.checkAllDecorations());
 
+        if (compilerOptions.getVerification()) {
+            return false;
+        }
+
+        // Etape C
         addComment("start main program");
         prog.codeGenProgram(this);
         addComment("end main program");

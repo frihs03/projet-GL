@@ -1,3 +1,6 @@
+// Description :
+// test de la conversion entier -> flottant
+
 {
     float x;
     x = 3;  

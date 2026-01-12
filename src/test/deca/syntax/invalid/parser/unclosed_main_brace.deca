@@ -1,4 +1,6 @@
 // Description: Teste un bloc 'main' non fermé.
-// Resultats: Erreur de syntaxe à la fin du fichier.
+// Resultats :
+// Erreur syntaxique
+// Ligne <6> : <missing '}' at '<EOF>'>
 {
     int x = 1;

@@ -1,0 +1,12 @@
+// Description :
+// test d'addition d'un flottant avec un entier
+//
+// Resultats :
+// 2.5
+{
+    int x=1;
+    float y=1.5;
+    float z;
+    z=x+y;
+    print(z);
+}

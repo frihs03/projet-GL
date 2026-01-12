@@ -1,0 +1,15 @@
+// Description :
+// test de plusieurs opérations entre entiers
+//
+// Resultats :
+// 40
+{
+    int x=2;
+    int y=5;
+    int z=8;
+    int w=2;
+    int s=1;
+    int k;
+    k=x+y*z-w/s;
+    print(k);
+}

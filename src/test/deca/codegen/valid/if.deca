@@ -1,0 +1,16 @@
+// Description :
+// test de if
+//
+// Resultats :
+// ok
+{
+    int x=6;
+    int y=5;
+    if (y<x){
+        print("ok");
+    
+    }
+    else {
+        print ("not ok");
+    }
+}

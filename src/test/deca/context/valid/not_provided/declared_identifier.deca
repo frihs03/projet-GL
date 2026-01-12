@@ -1,4 +1,7 @@
+// Description :
+// test de la declaration d'une variable int sans initialisation puis assign
+
 {
-    int x ;
-    x=3 ;
+    int x;
+    x = 3;
 }

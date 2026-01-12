@@ -1,0 +1,12 @@
+// Description :
+// test de comparaison exacte de type bool
+//
+// Resultats :
+// ok
+{ 
+    boolean a;
+    a=true;
+    if (a==true){
+        print("ok");
+    }
+}

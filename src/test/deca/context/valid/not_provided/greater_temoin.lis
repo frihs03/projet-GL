@@ -1,48 +1,48 @@
-`> [1, 0] Program
+`> [4, 0] Program
    +> ListDeclClass [List with 0 elements]
-   `> [1, 0] Main
-      +> [2, 4] ListDeclVar [List with 3 elements]
-      |  []> [2, 8] DeclVar
-      |  ||  +> [2, 4] Identifier (int)
+   `> [4, 0] Main
+      +> [5, 4] ListDeclVar [List with 3 elements]
+      |  []> [5, 8] DeclVar
+      |  ||  +> [5, 4] Identifier (int)
       |  ||  |  definition: type (builtin), type=int
-      |  ||  +> [2, 8] Identifier (x)
-      |  ||  |  definition: variable defined at [2, 8], type=int
-      |  ||  `> [2, 10] Initialization
-      |  ||     `> [2, 12] Int (5)
+      |  ||  +> [5, 8] Identifier (x)
+      |  ||  |  definition: variable defined at [5, 8], type=int
+      |  ||  `> [5, 10] Initialization
+      |  ||     `> [5, 12] Int (5)
       |  ||        type: int
-      |  []> [3, 10] DeclVar
-      |  ||  +> [3, 4] Identifier (float)
+      |  []> [6, 10] DeclVar
+      |  ||  +> [6, 4] Identifier (float)
       |  ||  |  definition: type (builtin), type=float
-      |  ||  +> [3, 10] Identifier (y)
-      |  ||  |  definition: variable defined at [3, 10], type=float
-      |  ||  `> [3, 12] Initialization
-      |  ||     `> [3, 14] Float (2.0)
+      |  ||  +> [6, 10] Identifier (y)
+      |  ||  |  definition: variable defined at [6, 10], type=float
+      |  ||  `> [6, 12] Initialization
+      |  ||     `> [6, 14] Float (2.0)
       |  ||        type: float
-      |  []> [4, 12] DeclVar
-      |      +> [4, 4] Identifier (boolean)
+      |  []> [7, 12] DeclVar
+      |      +> [7, 4] Identifier (boolean)
       |      |  definition: type (builtin), type=boolean
-      |      +> [4, 12] Identifier (z)
-      |      |  definition: variable defined at [4, 12], type=boolean
+      |      +> [7, 12] Identifier (z)
+      |      |  definition: variable defined at [7, 12], type=boolean
       |      `> NoInitialization
-      `> [5, 4] ListInst [List with 2 elements]
-         []> [5, 4] Assign
+      `> [8, 4] ListInst [List with 2 elements]
+         []> [8, 4] Assign
          ||  type: boolean
-         ||  +> [5, 4] Identifier (z)
-         ||  |  definition: variable defined at [4, 12], type=boolean
-         ||  `> [5, 8] GreaterOrEqual
+         ||  +> [8, 4] Identifier (z)
+         ||  |  definition: variable defined at [7, 12], type=boolean
+         ||  `> [8, 8] GreaterOrEqual
          ||     type: boolean
-         ||     +> [5, 8] ConvFloat
+         ||     +> [8, 8] ConvFloat
          ||     |  type: float
-         ||     |  `> [5, 8] Identifier (x)
-         ||     |     definition: variable defined at [2, 8], type=int
-         ||     `> [5, 13] Identifier (y)
-         ||        definition: variable defined at [3, 10], type=float
-         []> [6, 4] IfThenElse
-             +> [6, 8] Identifier (z)
-             |  definition: variable defined at [4, 12], type=boolean
-             +> [7, 8] ListInst [List with 1 elements]
-             |  []> [7, 8] Print
-             |      `> [7, 14] ListExpr [List with 1 elements]
-             |         []> [7, 14] StringLiteral ("5>2")
+         ||     |  `> [8, 8] Identifier (x)
+         ||     |     definition: variable defined at [5, 8], type=int
+         ||     `> [8, 13] Identifier (y)
+         ||        definition: variable defined at [6, 10], type=float
+         []> [9, 4] IfThenElse
+             +> [9, 8] Identifier (z)
+             |  definition: variable defined at [7, 12], type=boolean
+             +> [10, 8] ListInst [List with 1 elements]
+             |  []> [10, 8] Print
+             |      `> [10, 14] ListExpr [List with 1 elements]
+             |         []> [10, 14] StringLiteral ("5>2")
              |             type: string
              `> ListInst [List with 0 elements]

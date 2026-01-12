@@ -1,4 +1,4 @@
-OBRACE: [@0,0:0='{',<35>,1:0]
-PRINTLN: [@1,6:12='println',<13>,2:4]
-OPARENT: [@2,13:13='(',<33>,2:11]
-src/test/deca/syntax/invalid/lexer/string_unclosed.deca:2:12: token recognition error at: '"Chaîne jamais fermée);\n}'
+OBRACE: [@0,156:156='{',<35>,5:0]
+PRINTLN: [@1,162:168='println',<13>,6:4]
+OPARENT: [@2,169:169='(',<33>,6:11]
+src/test/deca/syntax/invalid/lexer/string_unclosed.deca:6:12: token recognition error at: '"Chaîne jamais fermée);\n}'

@@ -1,3 +1,6 @@
+// Description :
+// test de l'opération binaire <
+
 {
     int x = 5; 
     float y = 2.0;

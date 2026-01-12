@@ -1,1 +1,1 @@
-src/test/deca/syntax/invalid/parser/float_underflow.deca:6:14: float literal is too small (underflow)
+src/test/deca/syntax/invalid/parser/float_underflow.deca:7:14: Littéral flottant non nul trop petit et arrondi à zéro (underflow).

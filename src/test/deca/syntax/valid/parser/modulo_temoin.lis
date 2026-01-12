@@ -1,15 +1,15 @@
-`> [1, 0] Program
+`> [3, 0] Program
    +> ListDeclClass [List with 0 elements]
-   `> [1, 0] Main
-      +> [2, 4] ListDeclVar [List with 1 elements]
-      |  []> [2, 8] DeclVar
-      |      +> [2, 4] Identifier (int)
-      |      +> [2, 8] Identifier (x)
-      |      `> [2, 10] Initialization
-      |         `> [2, 12] Int (10)
-      `> [3, 4] ListInst [List with 1 elements]
-         []> [3, 4] Print
-             `> [3, 10] ListExpr [List with 1 elements]
-                []> [3, 10] Modulo
-                    +> [3, 10] Identifier (x)
-                    `> [3, 14] Int (2)
+   `> [3, 0] Main
+      +> [4, 4] ListDeclVar [List with 1 elements]
+      |  []> [4, 8] DeclVar
+      |      +> [4, 4] Identifier (int)
+      |      +> [4, 8] Identifier (x)
+      |      `> [4, 10] Initialization
+      |         `> [4, 12] Int (10)
+      `> [5, 4] ListInst [List with 1 elements]
+         []> [5, 4] Print
+             `> [5, 10] ListExpr [List with 1 elements]
+                []> [5, 10] Modulo
+                    +> [5, 10] Identifier (x)
+                    `> [5, 14] Int (2)

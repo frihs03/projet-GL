@@ -1,0 +1,12 @@
+// Description :
+// test d'addition de 2 entiers
+//
+// Resultats :
+// 3
+{
+    int x=1;
+    int y=2;
+    int z;
+    z=x+y;
+    print(z);
+}

@@ -1,0 +1,12 @@
+// Description :
+// test de division d'un flottant par un int 
+//
+// Resultats :
+// 2.60000e+00
+{
+    int x=2;
+    float y=5.2;
+    float z;
+    z=y/x;
+    print(z);
+}

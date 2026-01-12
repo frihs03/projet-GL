@@ -1,3 +1,6 @@
+// Description :
+// test d'une expression arithméthique
+
 {
     int x;
     x=2*5+1-5/3;

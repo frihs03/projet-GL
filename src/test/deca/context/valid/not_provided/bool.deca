@@ -1,0 +1,9 @@
+// Description :
+// test de la condition de if
+
+{
+    boolean cond = true;
+    if (cond){
+        print("ok");
+    }
+}

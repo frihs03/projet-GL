@@ -1,3 +1,6 @@
+// Description :
+// test d'un while vide
+
 {
     int x = 0;
     while (x < 3) { 

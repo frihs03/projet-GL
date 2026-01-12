@@ -1,1 +1,1 @@
-src/test/deca/syntax/invalid/parser/assign_faux.deca:2:4: left-hand side of assignment is not an lvalue
+src/test/deca/syntax/invalid/parser/assign_faux.deca:6:4: left-hand side of assignment is not an lvalue

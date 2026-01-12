@@ -1,0 +1,8 @@
+// Description :
+// test d'égalité en tant qu'expression sans effet
+
+
+{
+    int a;
+    a==1;
+}

@@ -1,0 +1,96 @@
+// Description :
+// test complexe de bools
+//
+// Resultats :
+// --- Debut Test ---
+//1. OK : x < y
+//2. OK : x == 10
+//3. OK : Imbrication reussie
+//4.1 OK : True && True
+//4.2 OK : True && False = False
+//5.1 OK : False || True
+//5.2 OK : False || False = False
+//6. OK : Expression complexe
+// --- Fin Test ---
+
+{
+    int x = 10;
+    int y = 20;
+    boolean btrue = true;
+    boolean bfalse = false;
+
+    println("--- Debut Test ---");
+
+    // Test Simple If/Else
+    if (x < y) {
+        println("1. OK : x < y");
+    } else {
+        println("1. ERREUR");
+    }
+
+    // Test Else If Chain
+    if (x > y) {
+        println("2. ERREUR (x > y)");
+    } else if (x == y) {
+        println("2. ERREUR (x == y)");
+    } else if (x == 10) {
+        println("2. OK : x == 10");
+    } else {
+        println("2. ERREUR (else final)");
+    }
+
+    // Test Imbrication (Nested)
+    if (x == 10) {
+        if (y == 20) {
+            if (true) {
+                println("3. OK : Imbrication reussie");
+            } else {
+                println("3. ERREUR niveau 3");
+            }
+        } else {
+            println("3. ERREUR niveau 2");
+        }
+    } else {
+        println("3. ERREUR niveau 1");
+    }
+
+    // Test AND (&&)
+    // Cas : Vrai && Vrai
+    if (btrue && (x < 15)) {
+        println("4.1 OK : True && True");
+    } else {
+        println("4.1 ERREUR");
+    }
+
+    // Vrai && Faux
+    if (btrue && bfalse) {
+        println("4.2 ERREUR");
+    } else {
+        println("4.2 OK : True && False = False");
+    }
+
+    // Test OR (||)
+    // Cas : Faux || Vrai
+    if (bfalse || btrue) {
+        println("5.1 OK : False || True");
+    } else {
+        println("5.1 ERREUR");
+    }
+
+    // Cas : Faux || Faux
+    if ((x > 100) || (y < 0)) {
+        println("5.2 ERREUR");
+    } else {
+        println("5.2 OK : False || False = False");
+    }
+
+    // Test Complexe Mixte (Priorité ET / OU)
+    // (Vrai && Faux) || Vrai  ->  Faux || Vrai -> Vrai
+    if ((x == 10 && y == 500) || (x + y == 30)) {
+        println("6. OK : Expression complexe");
+    } else {
+        println("6. ERREUR");
+    }
+
+    println("--- Fin Test ---");
+}

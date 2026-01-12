@@ -1,3 +1,7 @@
+// Description: Test de int trop grand .
+// Resultats :
+// Erreur syntaxique
+// Ligne <6> : <Littéral entier trop grand pour un entier signé 32 bits>
 {
     int x = 999999999999999999;
 }

@@ -1,0 +1,10 @@
+// Description :
+// test d'affectation d'un entier
+//
+// Resultats :
+// 7
+{
+    int x;
+    x=7;
+    print(x);
+}

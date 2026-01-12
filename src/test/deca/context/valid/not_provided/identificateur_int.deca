@@ -1,4 +1,7 @@
-{ //nom
+// Description :
+// test d'identificateur int
+
+{
 
     int int ;
     int = int + 1 ;

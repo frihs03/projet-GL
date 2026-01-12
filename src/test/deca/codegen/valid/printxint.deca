@@ -1,0 +1,9 @@
+// Description :
+// test de printx d'entiers
+//
+// Resultats :
+// 5
+{
+    int x=5;
+    printx(x);
+}

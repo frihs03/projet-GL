@@ -1,4 +1,4 @@
-OBRACE: [@0,0:0='{',<35>,1:0]
-PRINTLN: [@1,6:12='println',<13>,2:4]
-OPARENT: [@2,13:13='(',<33>,2:11]
-src/test/deca/syntax/invalid/lexer/string_bad_escape.deca:2:12: token recognition error at: '"Echappement invalide \z'
+OBRACE: [@0,135:135='{',<35>,5:0]
+PRINTLN: [@1,141:147='println',<13>,6:4]
+OPARENT: [@2,148:148='(',<33>,6:11]
+src/test/deca/syntax/invalid/lexer/string_bad_escape.deca:6:12: token recognition error at: '"Echappement invalide \z'

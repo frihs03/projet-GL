@@ -1,33 +1,33 @@
-`> [1, 0] Program
+`> [4, 0] Program
    +> ListDeclClass [List with 0 elements]
-   `> [1, 0] Main
-      +> [2, 4] ListDeclVar [List with 1 elements]
-      |  []> [2, 8] DeclVar
-      |      +> [2, 4] Identifier (int)
+   `> [4, 0] Main
+      +> [5, 4] ListDeclVar [List with 1 elements]
+      |  []> [5, 8] DeclVar
+      |      +> [5, 4] Identifier (int)
       |      |  definition: type (builtin), type=int
-      |      +> [2, 8] Identifier (x)
-      |      |  definition: variable defined at [2, 8], type=int
+      |      +> [5, 8] Identifier (x)
+      |      |  definition: variable defined at [5, 8], type=int
       |      `> NoInitialization
-      `> [3, 4] ListInst [List with 1 elements]
-         []> [3, 4] Assign
+      `> [6, 4] ListInst [List with 1 elements]
+         []> [6, 4] Assign
              type: int
-             +> [3, 4] Identifier (x)
-             |  definition: variable defined at [2, 8], type=int
-             `> [3, 6] Minus
+             +> [6, 4] Identifier (x)
+             |  definition: variable defined at [5, 8], type=int
+             `> [6, 6] Minus
                 type: int
-                +> [3, 6] Plus
+                +> [6, 6] Plus
                 |  type: int
-                |  +> [3, 6] Multiply
+                |  +> [6, 6] Multiply
                 |  |  type: int
-                |  |  +> [3, 6] Int (2)
+                |  |  +> [6, 6] Int (2)
                 |  |  |  type: int
-                |  |  `> [3, 8] Int (5)
+                |  |  `> [6, 8] Int (5)
                 |  |     type: int
-                |  `> [3, 10] Int (1)
+                |  `> [6, 10] Int (1)
                 |     type: int
-                `> [3, 12] Divide
+                `> [6, 12] Divide
                    type: int
-                   +> [3, 12] Int (5)
+                   +> [6, 12] Int (5)
                    |  type: int
-                   `> [3, 14] Int (3)
+                   `> [6, 14] Int (3)
                       type: int

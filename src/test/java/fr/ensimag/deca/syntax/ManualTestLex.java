@@ -1,5 +1,7 @@
 package fr.ensimag.deca.syntax;
 
+import fr.ensimag.deca.tools.ManualTestDriver;
+
 import java.io.IOException;
 
 public class ManualTestLex {

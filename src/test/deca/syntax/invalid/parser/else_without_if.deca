@@ -1,6 +1,7 @@
-// Description: Teste la présence d'un 'else' sans 'if' correspondant.
-// Resultats:
-//      Erreur de syntaxe à la ligne 2.
+// Description: Test de la présence d'un 'else' sans 'if' correspondant.
+// Resultats :
+// Erreur syntaxique
+// Ligne <6> : <mismatched input 'else' expecting {'false', 'if', 'new', 'null', 'readInt', 'readFloat', 'print', 'println', 'printlnx', 'printx', 'return', 'this', 'true', 'while', IDENT, '-', '(', '}', '!', ';', INT, FLOAT, STRING}>
 {
     else {
         println("ne devrait pas compiler");

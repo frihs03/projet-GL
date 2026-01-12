@@ -1,3 +1,6 @@
+// Description :
+// test de println d'une liste vide
+
 {
     println();
 }

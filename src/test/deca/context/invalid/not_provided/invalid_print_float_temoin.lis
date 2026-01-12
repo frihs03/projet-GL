@@ -1,1 +1,0 @@
-src/test/deca/context/invalid/not_provided/invalid_print_float.deca:3:10: Les arguments de print doivent être de type int, float ou string

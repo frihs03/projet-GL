@@ -1,3 +1,7 @@
+// Description: Test d'un floattant hexadécimal invalide
+// Resultats :
+// Erreur syntaxique
+// Ligne <6> : <no viable alternative at input 'x1'>
 {
     float f = 0x1.5;
 }

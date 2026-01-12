@@ -7,8 +7,11 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.*;
+
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.instructions.*;
 import org.apache.commons.lang.Validate;
 
 /**
@@ -129,13 +132,87 @@ public abstract class AbstractExpr extends AbstractInst {
      *
      * @param compiler
      */
-    protected void codeGenPrint(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+    protected void codeGenPrint(DecacCompiler compiler, boolean printHex) {
+        GPRegister registreDeCalcul = compiler.getRegM().allocateRegister();
+        codeGenExpr(compiler, registreDeCalcul);
+        compiler.addInstruction(new LOAD(registreDeCalcul, Register.R1));
+        if (getType().isInt()) {
+            compiler.addInstruction(new WINT());
+        } else if (getType().isFloat()) {
+            if (printHex) {
+                compiler.addInstruction(new WFLOATX());
+            } else {
+                compiler.addInstruction(new WFLOAT());
+            }
+        }
+        compiler.getRegM().freeRegister(registreDeCalcul);
     }
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        GPRegister reg = compiler.getRegM().allocateRegister(); // Va renvoyer R2 et incrémenter à 3
+        codeGenExpr(compiler, reg);
+        compiler.getRegM().freeRegister(reg);
+    }
+
+    /**
+     * Generates code to evaluate the expression and stores the result in the provided register.
+     *
+     * @param compiler The compiler
+     * @param register The register where the result should be stored (e.g., R0, R2...)
+     */
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
+        // Par défaut, on ne sait pas faire (pour les classes pas encore codées)
+        throw new UnsupportedOperationException("codeGenExpr not implemented for " + this.getClass().getSimpleName());
+    }
+
+    /**
+     * Generates code to evaluate the expression as a boolean condition.
+     *
+     * @param compiler The compiler
+     * @param branch   If true, jumps if the expression is true.
+     * If false, jumps if the expression is false.
+     * @param target   The label to jump to if the condition is met.
+     */
+    protected void codeGenBool(DecacCompiler compiler, boolean branch, Label target) {
+        GPRegister reg = Register.getR(2); // Ou allouer un registre
+        this.codeGenExpr(compiler, reg);
+
+        // 2. On compare à 0
+        compiler.addInstruction(new CMP(0, reg));
+
+        // 3. On branche
+        if (branch) {
+            // Si on veut sauter quand c'est VRAI (donc reg != 0)
+            compiler.addInstruction(new BNE(target));
+        } else {
+            // Si on veut sauter quand c'est FAUX (donc reg == 0)
+            compiler.addInstruction(new BEQ(target));
+        }
+    }
+
+    /**
+     * Helper method to convert an expression to a direct value (DVal) if possible.
+     * Avoids using a register if the value is an immediate integer, float, or variable.
+     *
+     * @param expr The expression to analyze
+     * @return The DVal corresponding to the expression, or null if it requires calculation.
+     */
+    protected DVal dval(AbstractExpr expr) {
+        if (expr instanceof IntLiteral) {
+            return new ImmediateInteger(((IntLiteral) expr).getValue());
+        }
+        if (expr instanceof FloatLiteral) {
+            return new ImmediateFloat(((FloatLiteral) expr).getValue());
+        }
+        if (expr instanceof Identifier) {
+            return ((Identifier) expr).getExpDefinition().getOperand();
+        }
+        if (expr instanceof BooleanLiteral) {
+            return new ImmediateInteger(((BooleanLiteral) expr).getValue() ? 1 : 0);
+        }
+
+        return null;
     }
     
 

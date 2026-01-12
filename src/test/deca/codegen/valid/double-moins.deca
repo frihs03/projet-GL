@@ -1,0 +1,10 @@
+// Description :
+// test d'initialisation avec double moins
+//
+// Resultats :
+// 2
+{
+    int x;
+    x=-(-2);
+    print(x);
+}

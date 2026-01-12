@@ -1,1 +1,1 @@
-src/test/deca/syntax/invalid/lexer/include_no_quotes.deca:1:0: token recognition error at: '#include f'
+src/test/deca/syntax/invalid/lexer/include_no_quotes.deca:5:0: token recognition error at: '#include f'

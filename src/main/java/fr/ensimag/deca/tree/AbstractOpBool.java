@@ -5,6 +5,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.ima.pseudocode.Label;
 
 /**
  *
@@ -32,5 +33,6 @@ public abstract class AbstractOpBool extends AbstractBinaryExpr {
         setType(resultType);
         return resultType;
     }
+
 
 }

@@ -3,6 +3,7 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.instructions.*;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
@@ -47,6 +48,26 @@ public class Program extends AbstractProgram {
         compiler.addComment("Main program");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
+        addErrorLabels(compiler);
+    }
+
+    private void addErrorLabels(DecacCompiler compiler) {
+        compiler.addComment("Labels d'erreurs globaux");
+
+        compiler.addLabel(new Label("stack_overflow"));
+        compiler.addInstruction(new WSTR("Erreur : Débordement de la pile"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
+
+        compiler.addLabel(new Label("division_by_zero"));
+        compiler.addInstruction(new WSTR("Erreur : Division par zéro"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
+
+        compiler.addLabel(new Label("io_error"));
+        compiler.addInstruction(new WSTR("Erreur : Entrée/Sortie invalide"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
     }
 
     @Override

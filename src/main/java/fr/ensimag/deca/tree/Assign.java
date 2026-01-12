@@ -7,6 +7,9 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.Definition;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.DAddr;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
  * Assignment, i.e. lvalue = expr.
@@ -25,6 +28,19 @@ public class Assign extends AbstractBinaryExpr {
 
     public Assign(AbstractLValue leftOperand, AbstractExpr rightOperand) {
         super(leftOperand, rightOperand);
+    }
+
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
+        this.getRightOperand().codeGenExpr(compiler, register);
+
+        AbstractLValue leftOp = this.getLeftOperand();
+
+        if (leftOp instanceof Identifier id) {
+            DAddr addr = id.getExpDefinition().getOperand();
+            compiler.addInstruction(new STORE(register, addr));
+        }
+        // TODO : Plus tard (Partie Objet), il faudra gérer le cas où leftOp est une Selection (a.x)
     }
 
     @Override

@@ -1,0 +1,12 @@
+// Description :
+// test d'operation moins entre flottants
+//
+// Resultats :
+// 2.2
+{
+    float x=2.5;
+    float y = 0.3;
+    float z;
+    z=x-y;
+    print(z);
+}
