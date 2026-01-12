@@ -28,7 +28,7 @@ build_ima:
   artifacts:
     paths:
       - tools/
-    expire_in: 1 hour
+    expire_in: 1 week
 
 
 compilation:
