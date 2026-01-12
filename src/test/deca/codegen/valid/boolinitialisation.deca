@@ -1,0 +1,11 @@
+// Description :
+// test d'initialisation d'un bool
+//
+// Resultats :
+// ok
+{ 
+    boolean a=false;
+    if (a==false ){
+        println("ok");
+    }
+}

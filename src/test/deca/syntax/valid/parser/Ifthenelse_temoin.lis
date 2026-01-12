@@ -1,1 +1,1 @@
-src/test/deca/syntax/valid/parser/Ifthenelse.deca:5:4: missing '}' at 'else'
+src/test/deca/syntax/valid/parser/Ifthenelse.deca:7:4: missing '}' at 'else'

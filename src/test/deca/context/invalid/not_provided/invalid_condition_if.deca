@@ -1,3 +1,6 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <5> : <la condition n'est pas de type boolean >
 {
     if (3) {
         ;

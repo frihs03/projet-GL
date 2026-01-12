@@ -1,1 +1,1 @@
-src/test/deca/syntax/invalid/parser/missing_semi.deca:3:4: no viable alternative at input 'println'
+src/test/deca/syntax/invalid/parser/missing_semi.deca:7:4: no viable alternative at input 'println'

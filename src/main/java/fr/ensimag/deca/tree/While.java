@@ -8,6 +8,8 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.Label;
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.instructions.BRA;
 import org.apache.commons.lang.Validate;
 
 /**
@@ -36,7 +38,14 @@ public class While extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        Label debutLabel = compiler.getLabelGenerator().newLabel("while_beg");
+        Label condLabel = compiler.getLabelGenerator().newLabel("while_cond");
+
+        compiler.addInstruction(new BRA(condLabel));
+        compiler.addLabel(debutLabel);
+        this.getBody().codeGenListInst(compiler);
+        compiler.addLabel(condLabel);
+        this.getCondition().codeGenBool(compiler, true, debutLabel);
     }
 
     @Override

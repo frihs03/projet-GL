@@ -5,6 +5,13 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.ADDSP;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
+import fr.ensimag.ima.pseudocode.instructions.TSTO;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
 
@@ -40,8 +47,22 @@ public class Main extends AbstractMain {
 
     @Override
     protected void codeGenMain(DecacCompiler compiler) {
-        // A FAIRE: traiter les déclarations de variables.
         compiler.addComment("Beginning of main instructions:");
+        int nbVariables = declVariables.size();
+
+        compiler.addInstruction(new TSTO(nbVariables));
+        compiler.addInstruction(new BOV(new Label("stack_overflow")));
+
+        compiler.addInstruction(new ADDSP(nbVariables));
+
+        int offset = 1;
+        for (AbstractDeclVar decl : declVariables.getList()) {
+            DeclVar var = (DeclVar) decl;
+            var.getVarName().getVariableDefinition().setOperand(new RegisterOffset(offset, Register.GB));
+            offset++;
+        }
+
+        declVariables.codeGenListDeclVar(compiler);
         insts.codeGenListInst(compiler);
     }
     

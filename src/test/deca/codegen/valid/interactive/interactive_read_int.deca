@@ -1,0 +1,7 @@
+// Description: Test interactif de readFloat
+{
+    int x;
+    print("Veuillez taper l'entier : ");
+    x = readInt();
+    println("Son carré est : ", x * x);
+}

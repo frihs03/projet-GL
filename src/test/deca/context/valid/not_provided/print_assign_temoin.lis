@@ -1,0 +1,19 @@
+`> [4, 0] Program
+   +> ListDeclClass [List with 0 elements]
+   `> [4, 0] Main
+      +> [5, 4] ListDeclVar [List with 1 elements]
+      |  []> [5, 8] DeclVar
+      |      +> [5, 4] Identifier (int)
+      |      |  definition: type (builtin), type=int
+      |      +> [5, 8] Identifier (x)
+      |      |  definition: variable defined at [5, 8], type=int
+      |      `> NoInitialization
+      `> [6, 4] ListInst [List with 1 elements]
+         []> [6, 4] Print
+             `> [6, 10] ListExpr [List with 1 elements]
+                []> [6, 10] Assign
+                    type: int
+                    +> [6, 10] Identifier (x)
+                    |  definition: variable defined at [5, 8], type=int
+                    `> [6, 12] Int (5)
+                       type: int

@@ -1,4 +1,6 @@
-//3.3
+// Resultats :
+// Erreur contextuelle
+// Ligne <8> : <Opération arithmétique invalide sur des types non numériques>
 {
     boolean x = true; 
     float y = 2.0;

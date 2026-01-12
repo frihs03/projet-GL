@@ -17,6 +17,10 @@ import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import fr.ensimag.deca.context.TypeDefinition;
 
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.DAddr;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
 
@@ -31,13 +35,14 @@ public class Identifier extends AbstractIdentifier {
     @Override
     protected void checkDecoration() {
         if (getDefinition() == null) {
+            System.err.println("Erreur checkDecoration sur " + getName() + " à " + getLocation());
             throw new DecacInternalError("Identifier " + this.getName() + " has no attached Definition");
         }
     }
 
     @Override
     public Definition getDefinition() {
-        return definition;
+        return this.definition;
     }
 
     /**
@@ -231,6 +236,13 @@ public class Identifier extends AbstractIdentifier {
             s.print(d);
             s.println();
         }
+    }
+
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
+        DAddr addr = getExpDefinition().getOperand();
+        compiler.addInstruction(new LOAD(addr, register));
+
     }
 
 }

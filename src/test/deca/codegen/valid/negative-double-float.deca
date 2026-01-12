@@ -1,0 +1,9 @@
+// Description :
+// test d'affectation de floatants avec double moins
+//
+// Resultats :
+// 0.5
+{
+    float x;
+    x=--0.5;
+}

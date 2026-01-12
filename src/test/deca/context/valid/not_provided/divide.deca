@@ -1,3 +1,6 @@
+// Description :
+// test de l'opération arithmétique divide d'un entier et un float
+
 {
     int x = 5; 
     float y = 2.0;

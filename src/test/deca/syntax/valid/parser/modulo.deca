@@ -1,3 +1,5 @@
+// Description :
+// // teste de l'opérateur % .
 {
     int x = 10;
     print(x % 2);

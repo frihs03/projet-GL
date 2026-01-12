@@ -1,6 +1,13 @@
 package fr.ensimag.deca.tree;
 
 
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.ima.pseudocode.DVal;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.*;
+
 /**
  *
  * @author gl17
@@ -17,4 +24,17 @@ public class Divide extends AbstractOpArith {
         return "/";
     }
 
+    @Override
+    protected void mnemo(DecacCompiler compiler, DVal left, GPRegister right) {
+        if (this.getType().isInt()) {
+            compiler.addInstruction(new QUO(left, right));
+        } else {
+            compiler.addInstruction(new DIV(left, right));
+        }
+
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            compiler.addInstruction(new BOV(
+                    new Label("division_by_zero")));
+        }
+    }
 }

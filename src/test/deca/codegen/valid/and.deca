@@ -1,0 +1,15 @@
+// Description :
+// test de l'op bool and
+//
+// Resultats :
+// ok
+{
+    int x=5;
+    int y=3;
+    if ((x<y) && (y<x) ){
+        println("not ok");
+    }
+    else {
+        println("ok");
+    }
+}

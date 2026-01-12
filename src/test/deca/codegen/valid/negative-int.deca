@@ -1,0 +1,11 @@
+// Description :
+// test d'affectation d'un moins à un entier
+//
+// Resultats :
+// -3
+{
+    int x=3;
+    int y;
+    y=-x;
+    print(y);
+}

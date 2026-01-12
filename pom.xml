@@ -17,9 +17,9 @@
         <skipLexer>false</skipLexer>
         <skipParser>false</skipParser>
         <skipContext>false</skipContext>
-        <skipGencode>true</skipGencode>
-        <skipDecac>true</skipDecac>
-        <skipCommon>true</skipCommon>
+        <skipGencode>false</skipGencode>
+        <skipDecac>false</skipDecac>
+        <skipCommon>false</skipCommon>
     </properties>
 
     <dependencies>
@@ -201,10 +201,10 @@
                     <!-- One <execution> per executable to launch. Execution
                     failure (exit status != 0) will stop the tests. -->
                     <execution>
-                        <id>lex</id>
+                        <id>run-lex</id>
                         <configuration>
                             <skip>${skipLexer}</skip>
-                            <executable>./src/test/script/lex.sh</executable>
+                            <executable>./src/test/script/run-lex.sh</executable>
                             <!-- If we need to pass arguments :
                                  <arguments>
                                  <argument>...</argument>
@@ -217,10 +217,10 @@
                         </goals>
                     </execution>
                     <execution>
-                        <id>basic-synt</id>
+                        <id>basic-parser</id>
                         <configuration>
                             <skip>${skipParser}</skip>
-                            <executable>./src/test/script/basic-synt.sh</executable>
+                            <executable>./src/test/script/run-parser.sh</executable>
                         </configuration>
                         <phase>test</phase>
                         <goals>
@@ -242,10 +242,10 @@
                         </goals>
                     </execution>
                     <execution>
-                        <id>basic-context</id>
+                        <id>run-context</id>
                         <configuration>
                             <skip>${skipContext}</skip>
-                            <executable>./src/test/script/basic-context.sh</executable>
+                            <executable>./src/test/script/run-context.sh</executable>
                         </configuration>
                         <phase>test</phase>
                         <goals>
@@ -253,10 +253,10 @@
                         </goals>
                     </execution>
                     <execution>
-                        <id>basic-gencode</id>
+                        <id>run-codegen</id>
                         <configuration>
                             <skip>${skipGencode}</skip>
-                            <executable>./src/test/script/basic-gencode.sh</executable>
+                            <executable>./src/test/script/run-codegen.sh</executable>
                         </configuration>
                         <phase>test</phase>
                         <goals>
@@ -264,10 +264,10 @@
                         </goals>
                     </execution>
                     <execution>
-                        <id>basic-decac</id>
+                        <id>run-decac</id>
                         <configuration>
                             <skip>${skipDecac}</skip>
-                            <executable>./src/test/script/basic-decac.sh</executable>
+                            <executable>./src/test/script/run-decac.sh</executable>
                         </configuration>
                         <phase>test</phase>
                         <goals>

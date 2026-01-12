@@ -1,42 +1,42 @@
-`> [1, 0] Program
+`> [4, 0] Program
    +> ListDeclClass [List with 0 elements]
-   `> [1, 0] Main
-      +> [2, 4] ListDeclVar [List with 3 elements]
-      |  []> [2, 12] DeclVar
-      |  ||  +> [2, 4] Identifier (boolean)
+   `> [4, 0] Main
+      +> [5, 4] ListDeclVar [List with 3 elements]
+      |  []> [5, 12] DeclVar
+      |  ||  +> [5, 4] Identifier (boolean)
       |  ||  |  definition: type (builtin), type=boolean
-      |  ||  +> [2, 12] Identifier (x)
-      |  ||  |  definition: variable defined at [2, 12], type=boolean
-      |  ||  `> [2, 14] Initialization
-      |  ||     `> [2, 16] BooleanLiteral (true)
+      |  ||  +> [5, 12] Identifier (x)
+      |  ||  |  definition: variable defined at [5, 12], type=boolean
+      |  ||  `> [5, 14] Initialization
+      |  ||     `> [5, 16] BooleanLiteral (true)
       |  ||        type: boolean
-      |  []> [3, 12] DeclVar
-      |  ||  +> [3, 4] Identifier (boolean)
+      |  []> [6, 12] DeclVar
+      |  ||  +> [6, 4] Identifier (boolean)
       |  ||  |  definition: type (builtin), type=boolean
-      |  ||  +> [3, 12] Identifier (y)
-      |  ||  |  definition: variable defined at [3, 12], type=boolean
-      |  ||  `> [3, 14] Initialization
-      |  ||     `> [3, 16] BooleanLiteral (true)
+      |  ||  +> [6, 12] Identifier (y)
+      |  ||  |  definition: variable defined at [6, 12], type=boolean
+      |  ||  `> [6, 14] Initialization
+      |  ||     `> [6, 16] BooleanLiteral (true)
       |  ||        type: boolean
-      |  []> [4, 12] DeclVar
-      |      +> [4, 4] Identifier (boolean)
+      |  []> [7, 12] DeclVar
+      |      +> [7, 4] Identifier (boolean)
       |      |  definition: type (builtin), type=boolean
-      |      +> [4, 12] Identifier (z)
-      |      |  definition: variable defined at [4, 12], type=boolean
-      |      `> [4, 14] Initialization
-      |         `> [4, 16] And
+      |      +> [7, 12] Identifier (z)
+      |      |  definition: variable defined at [7, 12], type=boolean
+      |      `> [7, 14] Initialization
+      |         `> [7, 16] And
       |            type: boolean
-      |            +> [4, 16] Identifier (x)
-      |            |  definition: variable defined at [2, 12], type=boolean
-      |            `> [4, 21] Identifier (y)
-      |               definition: variable defined at [3, 12], type=boolean
-      `> [5, 4] ListInst [List with 1 elements]
-         []> [5, 4] IfThenElse
-             +> [5, 8] Identifier (z)
-             |  definition: variable defined at [4, 12], type=boolean
-             +> [6, 8] ListInst [List with 1 elements]
-             |  []> [6, 8] Print
-             |      `> [6, 14] ListExpr [List with 1 elements]
-             |         []> [6, 14] StringLiteral ("true && true = true")
+      |            +> [7, 16] Identifier (x)
+      |            |  definition: variable defined at [5, 12], type=boolean
+      |            `> [7, 21] Identifier (y)
+      |               definition: variable defined at [6, 12], type=boolean
+      `> [8, 4] ListInst [List with 1 elements]
+         []> [8, 4] IfThenElse
+             +> [8, 8] Identifier (z)
+             |  definition: variable defined at [7, 12], type=boolean
+             +> [9, 8] ListInst [List with 1 elements]
+             |  []> [9, 8] Print
+             |      `> [9, 14] ListExpr [List with 1 elements]
+             |         []> [9, 14] StringLiteral ("true && true = true")
              |             type: string
              `> ListInst [List with 0 elements]

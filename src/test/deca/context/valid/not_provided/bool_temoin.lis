@@ -1,3 +1,22 @@
-`> [1, 0] Program
+`> [4, 0] Program
    +> ListDeclClass [List with 0 elements]
-   `> [1, 0] EmptyMain
+   `> [4, 0] Main
+      +> [5, 4] ListDeclVar [List with 1 elements]
+      |  []> [5, 12] DeclVar
+      |      +> [5, 4] Identifier (boolean)
+      |      |  definition: type (builtin), type=boolean
+      |      +> [5, 12] Identifier (cond)
+      |      |  definition: variable defined at [5, 12], type=boolean
+      |      `> [5, 17] Initialization
+      |         `> [5, 19] BooleanLiteral (true)
+      |            type: boolean
+      `> [6, 4] ListInst [List with 1 elements]
+         []> [6, 4] IfThenElse
+             +> [6, 8] Identifier (cond)
+             |  definition: variable defined at [5, 12], type=boolean
+             +> [7, 8] ListInst [List with 1 elements]
+             |  []> [7, 8] Print
+             |      `> [7, 14] ListExpr [List with 1 elements]
+             |         []> [7, 14] StringLiteral ("ok")
+             |             type: string
+             `> ListInst [List with 0 elements]

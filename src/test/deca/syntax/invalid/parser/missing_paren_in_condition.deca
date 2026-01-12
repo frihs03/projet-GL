@@ -1,5 +1,7 @@
 // Description: Teste l'oubli des parenthèses obligatoires autour de la condition d'un 'if'.
-// Resultats: Erreur de syntaxe à la ligne 2.
+// Resultats :
+// Erreur syntaxique
+// Ligne <6> : <missing_paren_in_condition.deca:4:7: missing '(' at 'true'>
 {
     if true {
         println("ok");

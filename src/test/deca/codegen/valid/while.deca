@@ -1,0 +1,13 @@
+// Description :
+// test de while
+//
+// Resultats :
+// okok
+{
+    int x=5;
+    int y=3;
+    while (x>y){
+        print("ok");
+        x=x-1;
+    }
+}

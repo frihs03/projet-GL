@@ -1,0 +1,7 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <Les arguments de print doivent être de type int, float ou string>
+{
+    boolean cond ;
+    print(cond) ;
+}

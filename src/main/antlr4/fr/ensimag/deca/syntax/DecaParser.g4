@@ -469,34 +469,48 @@ literal returns[AbstractExpr tree]
             throw new DecaRecognitionException(this, $i) {
                             @Override
                             public String getMessage() {
-                                return "int literal is too large for a 32-bit signed integer";
+                                return "Littéral entier trop grand pour un entier signé 32 bits.";
                             }
                         };
         }
     }
 
     | fd=FLOAT {
-        try {
-            float val = Float.parseFloat($fd.text);
-            if (Float.isInfinite(val)) {
-                throw new DecaRecognitionException(this, $fd) {
-                                    @Override
-                                    public String getMessage() { return "float literal is too large (overflow)"; }
-                                };
-            }
-            else if (val == 0.0f && !(new java.math.BigDecimal($fd.text).signum() == 0)) {
-                throw new DecaRecognitionException(this, $fd) {
-                                    @Override
-                                    public String getMessage() { return "float literal is too small (underflow)"; }
-                                };
-            }
-            else {
-                $tree = new FloatLiteral(val);
-                setLocation($tree, $fd);
-            }
-        } catch (NumberFormatException e) {
-            $tree = null;
-        }
+          String s = $fd.text;
+          String sNoSuffix = s.replaceAll("[fF]$","");
+
+          try {
+              float val = Float.parseFloat(s);
+
+              if (Float.isInfinite(val)) {
+                  throw new DecaRecognitionException(this, $fd) {
+                      @Override public String getMessage() { return "Littéral flottant trop grand (overflow)."; }
+                  };
+              }
+
+              if (val == 0.0f) {
+                  boolean isMathematicallyZero;
+                  if (s.toLowerCase().startsWith("0x")) {
+                      isMathematicallyZero = !sNoSuffix.toLowerCase().matches(".*[1-9a-f].*");
+                  } else {
+                      isMathematicallyZero = new java.math.BigDecimal(sNoSuffix).signum() == 0;
+                  }
+
+                  if (!isMathematicallyZero) {
+                      throw new DecaRecognitionException(this, $fd) {
+                          @Override public String getMessage() { return "Littéral flottant non nul trop petit et arrondi à zéro (underflow)."; }
+                      };
+                  }
+              }
+
+              $tree = new FloatLiteral(val);
+              setLocation($tree, $fd);
+
+          } catch (NumberFormatException e) {
+              throw new DecaRecognitionException(this, $fd) {
+                  @Override public String getMessage() { return "Format du littéral flottant invalide."; }
+              };
+          }
     }
 
     | str=STRING {

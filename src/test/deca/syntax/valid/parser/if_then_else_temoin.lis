@@ -1,37 +1,37 @@
-`> [1, 0] Program
+`> [3, 0] Program
    +> ListDeclClass [List with 0 elements]
-   `> [1, 0] Main
-      +> [2, 4] ListDeclVar [List with 2 elements]
-      |  []> [2, 8] DeclVar
-      |  ||  +> [2, 4] Identifier (int)
-      |  ||  +> [2, 8] Identifier (x)
-      |  ||  `> [2, 10] Initialization
-      |  ||     `> [2, 12] Int (5)
-      |  []> [3, 12] DeclVar
-      |      +> [3, 4] Identifier (boolean)
-      |      +> [3, 12] Identifier (cond)
-      |      `> [3, 17] Initialization
-      |         `> [3, 19] BooleanLiteral (true)
-      `> [5, 4] ListInst [List with 2 elements]
-         []> [5, 4] IfThenElse
-         ||  +> [5, 8] Identifier (cond)
-         ||  +> [6, 8] ListInst [List with 1 elements]
-         ||  |  []> [6, 8] Println
-         ||  |      `> [6, 16] ListExpr [List with 1 elements]
-         ||  |         []> [6, 16] StringLiteral ("then branch")
-         ||  `> [8, 8] ListInst [List with 1 elements]
-         ||     []> [8, 8] Println
-         ||         `> [8, 16] ListExpr [List with 1 elements]
-         ||            []> [8, 16] StringLiteral ("else branch")
-         []> [11, 4] IfThenElse
-             +> [11, 8] Greater
-             |  +> [11, 8] Identifier (x)
-             |  `> [11, 12] Int (3)
-             +> [12, 8] ListInst [List with 1 elements]
-             |  []> [12, 8] Println
-             |      `> [12, 16] ListExpr [List with 1 elements]
-             |         []> [12, 16] StringLiteral ("x is greater than 3")
-             `> [14, 8] ListInst [List with 1 elements]
-                []> [14, 8] Println
-                    `> [14, 16] ListExpr [List with 1 elements]
-                       []> [14, 16] StringLiteral ("x is smaller or equal to 3")
+   `> [3, 0] Main
+      +> [4, 4] ListDeclVar [List with 2 elements]
+      |  []> [4, 8] DeclVar
+      |  ||  +> [4, 4] Identifier (int)
+      |  ||  +> [4, 8] Identifier (x)
+      |  ||  `> [4, 10] Initialization
+      |  ||     `> [4, 12] Int (5)
+      |  []> [5, 12] DeclVar
+      |      +> [5, 4] Identifier (boolean)
+      |      +> [5, 12] Identifier (cond)
+      |      `> [5, 17] Initialization
+      |         `> [5, 19] BooleanLiteral (true)
+      `> [7, 4] ListInst [List with 2 elements]
+         []> [7, 4] IfThenElse
+         ||  +> [7, 8] Identifier (cond)
+         ||  +> [8, 8] ListInst [List with 1 elements]
+         ||  |  []> [8, 8] Println
+         ||  |      `> [8, 16] ListExpr [List with 1 elements]
+         ||  |         []> [8, 16] StringLiteral ("then branch")
+         ||  `> [10, 8] ListInst [List with 1 elements]
+         ||     []> [10, 8] Println
+         ||         `> [10, 16] ListExpr [List with 1 elements]
+         ||            []> [10, 16] StringLiteral ("else branch")
+         []> [13, 4] IfThenElse
+             +> [13, 8] Greater
+             |  +> [13, 8] Identifier (x)
+             |  `> [13, 12] Int (3)
+             +> [14, 8] ListInst [List with 1 elements]
+             |  []> [14, 8] Println
+             |      `> [14, 16] ListExpr [List with 1 elements]
+             |         []> [14, 16] StringLiteral ("x is greater than 3")
+             `> [16, 8] ListInst [List with 1 elements]
+                []> [16, 8] Println
+                    `> [16, 16] ListExpr [List with 1 elements]
+                       []> [16, 16] StringLiteral ("x is smaller or equal to 3")

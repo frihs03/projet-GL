@@ -5,6 +5,11 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.POP;
+import fr.ensimag.ima.pseudocode.instructions.PUSH;
 
 /**
  *
@@ -15,6 +20,11 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
 
     public AbstractOpCmp(AbstractExpr leftOperand, AbstractExpr rightOperand) {
         super(leftOperand, rightOperand);
+    }
+
+    @Override
+    protected void mnemo(DecacCompiler compiler, DVal rightOperand, GPRegister leftOperand) {
+        compiler.addInstruction(new CMP(rightOperand, leftOperand));
     }
 
     @Override
@@ -43,5 +53,34 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
         throw new ContextualError("Opérateur '" + getOperatorName() + "' incompatible avec les types "
                 + LType + " et " + RType, getLeftOperand().getLocation());
     }
+
+    @Override
+    protected void codeGenBool(DecacCompiler compiler, boolean branch, Label target) {
+        GPRegister rLeft = compiler.getRegM().allocateRegister();
+        boolean spilled = false;
+
+        if (rLeft == null) {
+            rLeft = Register.getR(15);
+            compiler.addInstruction(new PUSH(rLeft));
+            spilled = true;
+        }
+
+        getLeftOperand().codeGenExpr(compiler, rLeft);
+        this.codeGenBinaryOp(compiler, rLeft, getRightOperand());
+
+        if (spilled) {
+            compiler.addInstruction(new POP(rLeft));
+        } else {
+            compiler.getRegM().freeRegister(rLeft);
+        }
+        if (branch) {
+            compiler.addInstruction(this.getBranchInstruction(target));
+        } else {
+            compiler.addInstruction(this.getInverseBranchInstruction(target));
+        }
+    }
+
+    protected abstract Instruction getBranchInstruction(Label l);
+    protected abstract Instruction getInverseBranchInstruction(Label l);
 
 }

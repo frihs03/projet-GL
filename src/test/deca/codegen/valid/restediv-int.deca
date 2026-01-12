@@ -1,0 +1,12 @@
+// Description :
+// test de modulo entre entiers
+//
+// Resultats :
+// 2
+{
+    int x=5;
+    int y=3;
+    int z;
+    z=5%3;
+    print(z);
+}

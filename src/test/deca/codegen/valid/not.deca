@@ -1,0 +1,13 @@
+// Description :
+// test de not
+//
+// Resultats :
+// ok
+{
+    boolean a=true;
+    boolean b;
+    b=!a;
+    if (b==false){
+        print("ok");
+    }
+}

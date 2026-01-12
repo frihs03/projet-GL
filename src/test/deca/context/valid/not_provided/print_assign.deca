@@ -1,0 +1,7 @@
+// Description :
+// test de print(assign)
+
+{
+    int x;
+    print(x=5);
+}

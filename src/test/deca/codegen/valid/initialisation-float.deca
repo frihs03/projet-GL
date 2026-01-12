@@ -1,0 +1,9 @@
+// Description :
+// test d'initialisation d'un flottant
+//
+// Resultats :
+// 0.5
+{
+    float x=0.5;
+    print(x);
+}

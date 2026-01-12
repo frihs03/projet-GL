@@ -1,4 +1,0 @@
-{
-    boolean cond ;
-    print(cond) ;
-}

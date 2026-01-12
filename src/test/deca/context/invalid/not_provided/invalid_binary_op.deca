@@ -1,3 +1,6 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <Les variables ne sont pas de Types Boolean>
 {
     boolean a ; 
     a = true && 3 ;

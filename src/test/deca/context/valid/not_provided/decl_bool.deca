@@ -1,3 +1,6 @@
+// Description :
+// test de la declaration d'une variable booléane
+
 {
     boolean test = true;
 }

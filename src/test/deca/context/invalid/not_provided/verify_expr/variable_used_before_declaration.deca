@@ -1,3 +1,6 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <8> : <identificateur non déclaré>
 {
     int y=x ;
     int x ;

@@ -1,0 +1,9 @@
+// Description :
+// test d'initialisation d'un int
+//
+// Resultats :
+// 7
+{
+    int x=7;
+    print(x);
+}

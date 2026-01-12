@@ -1,1 +1,1 @@
-src/test/deca/syntax/invalid/parser/missing_paren_in_condition.deca:4:7: missing '(' at 'true'
+src/test/deca/syntax/invalid/parser/missing_paren_in_condition.deca:6:7: missing '(' at 'true'

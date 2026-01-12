@@ -1,0 +1,10 @@
+// Description :
+// test d'affectation d'entier avec double moins
+//
+// Resultats :
+// 1
+{
+    int x=1;
+    int y =--x;
+    print(y);
+}

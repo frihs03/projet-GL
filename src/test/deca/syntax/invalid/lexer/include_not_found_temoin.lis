@@ -1,1 +1,2 @@
-src/test/deca/syntax/invalid/lexer/include_not_found.deca:1:21: empty.deca: include file not found
+OBRACE: [@0,117:117='{',<35>,6:0]
+CBRACE: [@1,118:118='}',<36>,6:1]

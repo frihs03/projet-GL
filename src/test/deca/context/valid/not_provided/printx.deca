@@ -1,3 +1,6 @@
+// Description :
+// test de printx d'un float
+
 {
     printx(10.1);
 }

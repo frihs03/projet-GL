@@ -1,3 +1,6 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <Type incompatible pour l'affectation : impossible de convertir float en int>
 {
     int a ; 
     a = readFloat() ;

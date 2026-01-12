@@ -6,6 +6,11 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+
 import java.io.PrintStream;
 
 /**
@@ -33,6 +38,19 @@ public class BooleanLiteral extends AbstractExpr {
         return booleanType;
     }
 
+    @Override
+    public void codeGenBool(DecacCompiler compiler, boolean b, Label label) {
+        if (this.value == b) {
+            compiler.addInstruction(new BRA(label));
+        }
+    }
+
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister r) {
+        // Charge 1 si vrai, 0 si faux
+        int val = this.value ? 1 : 0;
+        compiler.addInstruction(new LOAD(val, r));
+    }
 
     @Override
     public void decompile(IndentPrintStream s) {

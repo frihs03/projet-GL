@@ -1,3 +1,5 @@
+// Description :
+// // teste de déclaration d'un entier avec le nom int .
 { 
     int int ;
     int = int + 1 ;

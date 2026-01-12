@@ -7,6 +7,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.DAddr;
 import org.apache.commons.lang.Validate;
 
 /**
@@ -69,5 +71,16 @@ public class DeclVar extends AbstractDeclVar {
         type.prettyPrint(s, prefix, false);
         varName.prettyPrint(s, prefix, false);
         initialization.prettyPrint(s, prefix, true);
+    }
+
+    @Override
+    protected void codeGenDeclVar(DecacCompiler compiler) {
+
+        DAddr addr = varName.getExpDefinition().getOperand();
+        initialization.codeGenInit(compiler, addr);
+    }
+
+    public AbstractIdentifier getVarName() {
+        return varName;
     }
 }

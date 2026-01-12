@@ -1,3 +1,6 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <operateur unaire '-' appliqué à une expression non numerique>
 {
     boolean a;
     boolean not_a = -a;

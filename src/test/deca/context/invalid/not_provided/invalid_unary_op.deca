@@ -1,3 +1,6 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <opérateur 'not' appliqué à une expression non booléenne>
 {
     boolean a ;
     a = !3 ;

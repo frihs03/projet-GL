@@ -1,1 +1,1 @@
-src/test/deca/syntax/invalid/parser/float_hex_no_p.deca:2:15: no viable alternative at input 'x1'
+src/test/deca/syntax/invalid/parser/float_hex_no_p.deca:6:15: no viable alternative at input 'x1'

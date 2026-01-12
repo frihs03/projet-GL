@@ -1,3 +1,6 @@
+// Resultats :
+// Erreur contextuelle
+// Ligne <9> : <Les arguments de print doivent être de type int, float ou string>
 {
     boolean x = true; 
     boolean y = false;

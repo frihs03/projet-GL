@@ -1,0 +1,12 @@
+// Description :
+// test d'operation moins entre entier et flottant 
+//
+// Resultats :
+// 2.5
+{
+    int x=3;
+    float y =0.5;
+    float z;
+    z= x-y;
+    print(z);
+}

@@ -1,5 +1,7 @@
 // Description: Teste une virgule en trop à la fin d'une liste de déclarations.
-// Resultats: Erreur de syntaxe à la ligne 2.
+// Resultats :
+// Erreur syntaxique
+// Ligne <6> : <missing IDENT at ';'>
 {
     int x, y, ;
 }

@@ -1,3 +1,6 @@
+// Description :
+// test d'une expression sans effet
+
 {
     int x;
     x;

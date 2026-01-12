@@ -1,0 +1,9 @@
+// Description :
+// test de printx
+//
+// Resultats :
+// 3EC
+{ 
+    float x=1004.0;
+    printx(x);
+}

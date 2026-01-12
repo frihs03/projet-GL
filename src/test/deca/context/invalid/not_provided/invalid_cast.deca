@@ -1,5 +1,7 @@
-
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : Type incompatible pour l'affectation : impossible de convertir boolean en int
 {
-int a;
-a=(boolean) (true) ;  
+    int a;
+    a = true;
 } 

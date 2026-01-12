@@ -1,0 +1,12 @@
+// Description :
+// test de multiplication entre entiers
+//
+// Resultats :
+// 6
+{
+    int x=2;
+    int y=3;
+    int z;
+    z=x*y;
+    print(z);
+}

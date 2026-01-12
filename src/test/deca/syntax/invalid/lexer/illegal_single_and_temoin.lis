@@ -1,6 +1,6 @@
-OBRACE: [@0,0:0='{',<35>,1:0]
-IDENT: [@1,6:12='boolean',<22>,2:4]
-IDENT: [@2,14:14='b',<22>,2:12]
-ASSIGN: [@3,16:16='=',<25>,2:14]
-TRUE: [@4,18:21='true',<19>,2:16]
-src/test/deca/syntax/invalid/lexer/illegal_single_and.deca:2:21: token recognition error at: '& '
+OBRACE: [@0,132:132='{',<35>,5:0]
+IDENT: [@1,138:144='boolean',<22>,6:4]
+IDENT: [@2,146:146='b',<22>,6:12]
+ASSIGN: [@3,148:148='=',<25>,6:14]
+TRUE: [@4,150:153='true',<19>,6:16]
+src/test/deca/syntax/invalid/lexer/illegal_single_and.deca:6:21: token recognition error at: '& '
