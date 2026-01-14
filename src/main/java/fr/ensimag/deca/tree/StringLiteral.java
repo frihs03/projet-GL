@@ -21,17 +21,38 @@ import org.apache.commons.lang.Validate;
  * @date 01/01/2026
  */
 public class StringLiteral extends AbstractStringLiteral {
-
-    @Override
-    public String getValue() {
-        return value;
-    }
-
-    private String value;
+    private final String rawValue;
+    private final String processedValue;
 
     public StringLiteral(String value) {
         Validate.notNull(value);
-        this.value = value;
+        this.rawValue = value;
+        this.processedValue = process(value);
+    }
+
+    @Override
+    public String getValue() {
+        return processedValue;
+    }
+
+    private String process(String rawValue) {
+        String src = rawValue.substring(1, rawValue.length() - 1);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < src.length(); i++) {
+            char c = src.charAt(i);
+            if (c == '\\' && i + 1 < src.length()) {
+                char next = src.charAt(i + 1);
+                if (next == '"' || next == '\\') {
+                    sb.append(next);
+                    i++;
+                } else {
+                    sb.append(c);
+                }
+            } else {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
     }
 
     @Override
@@ -44,13 +65,12 @@ public class StringLiteral extends AbstractStringLiteral {
 
     @Override
     protected void codeGenPrint(DecacCompiler compiler, boolean printHex) {
-        String content = value.substring(1, value.length() - 1);
-        compiler.addInstruction(new WSTR(new ImmediateString(content)));
+        compiler.addInstruction(new WSTR(new ImmediateString(getValue())));
     }
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.print(value);
+        s.print(rawValue);
     }
 
     @Override
@@ -65,6 +85,6 @@ public class StringLiteral extends AbstractStringLiteral {
 
     @Override
     String prettyPrintNode() {
-        return "StringLiteral (" + value + ")";
+        return "StringLiteral (" + rawValue + ")";
     }
 }

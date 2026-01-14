@@ -1,0 +1,4 @@
+OBRACE: [@0,245:245='{',<35>,11:0]
+PRINTLN: [@1,251:257='println',<13>,12:4]
+OPARENT: [@2,258:258='(',<33>,12:11]
+src/test/deca/syntax/invalid/lexer/string_bad_escape_n.deca:12:12: token recognition error at: '"Erreur ici : \n'

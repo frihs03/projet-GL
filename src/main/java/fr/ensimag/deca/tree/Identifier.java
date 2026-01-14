@@ -35,7 +35,6 @@ public class Identifier extends AbstractIdentifier {
     @Override
     protected void checkDecoration() {
         if (getDefinition() == null) {
-            System.err.println("Erreur checkDecoration sur " + getName() + " à " + getLocation());
             throw new DecacInternalError("Identifier " + this.getName() + " has no attached Definition");
         }
     }

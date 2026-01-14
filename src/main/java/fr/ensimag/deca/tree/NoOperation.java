@@ -25,12 +25,12 @@ public class NoOperation extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        // Ne rien générer.
     }
 
     @Override
     public void decompile(IndentPrintStream s) {
-        // Ne rien afficher. Le point-virgule sera ajouté par decompileInst.
+        s.print(";");
     }
 
     @Override

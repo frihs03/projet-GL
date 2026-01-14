@@ -1,0 +1,13 @@
+// Description :
+//    Test d'une séquence d'échappement non supportée (\n).
+//    Selon la spec Deca, \ ne peut précéder que " ou \.
+//
+// Resultats :
+//    Erreur lexicale (token recognition error)
+//
+// Historique :
+//    cree le 14/01/2026
+
+{
+    println("Erreur ici : \n");
+}

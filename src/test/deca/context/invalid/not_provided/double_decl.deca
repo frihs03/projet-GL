@@ -1,0 +1,13 @@
+// Description :
+//    Redéclaration d'une variable dans le même bloc.
+//
+// Resultats :
+//    Ligne 12 : identificateur déja déclaré
+//
+// Historique :
+//    cree le 14/01/2026
+
+{
+    int x;
+    float x;
+}

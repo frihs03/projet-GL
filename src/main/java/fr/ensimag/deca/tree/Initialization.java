@@ -40,12 +40,7 @@ public class Initialization extends AbstractInitialization {
     protected void verifyInitialization(DecacCompiler compiler, Type t,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
-        //trouver le type de l'expression
-        Type exprType = expression.verifyExpr(compiler, localEnv, currentClass);
-        //lever une erreure si le type de l'expression n'est pas compatible avec le type t
-        if (!exprType.sameType(t)) {
-            throw new ContextualError("initialisation incompatible avec le type de la variable",expression.getLocation());
-        }
+        this.expression = this.expression.verifyRValue(compiler, localEnv, currentClass, t);
     }
 
 

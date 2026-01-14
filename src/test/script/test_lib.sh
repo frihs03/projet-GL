@@ -9,7 +9,7 @@
 REPO_ROOT="$(dirname "$0")"/../../..
 cd "$REPO_ROOT" || exit 1
 
-# Ajout des launchers au PATH pour trouver test_lex, test_synt, decac...
+# Ajout des launchers au PATH pour trouver test_lex, test_parser, decac...
 PATH=./src/test/script/launchers:"$PATH"
 
 # Couleurs
@@ -28,7 +28,7 @@ NB_SKIP=0
 # Fonction : run_test_file
 # Description : Lance un executable sur un fichier et vérifie le code de retour.
 # Paramètres :
-#   $1 : L'executable à lancer (ex: test_lex, test_synt, decac)
+#   $1 : L'executable à lancer (ex: test_lex, test_parser, decac)
 #   $2 : Le fichier .deca à tester
 # ==============================================================================
 run_test_file() {
