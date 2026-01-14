@@ -1,0 +1,19 @@
+// Description :
+//    Vérifie l'évaluation paresseuse (short-circuit) lors d'une affectation.
+//    Si la gauche est fausse, la division par zéro à droite ne doit pas être exécutée.
+//
+// Resultats :
+//    ok
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    int x = 0;
+    boolean b = (false && (1/x == 1)); // Le 1/x ne doit pas être évalué
+    if (!b) {
+        println("ok");
+    } else {
+        println("erreur");
+    }
+}

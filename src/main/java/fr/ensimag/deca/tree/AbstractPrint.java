@@ -64,7 +64,8 @@ public abstract class AbstractPrint extends AbstractInst {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.print("println");
+        s.print("print");
+        s.print(getSuffix());
 
         if (getPrintHex()){
             s.print("x");

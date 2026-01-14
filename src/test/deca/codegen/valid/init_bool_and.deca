@@ -1,0 +1,18 @@
+// Description :
+//    Test de l'opérateur AND utilisé comme expression (affectation à une variable).
+//    Vérifie que la sémantique de court-circuit fonctionne aussi lors du stockage.
+//
+// Resultats :
+//    ok
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    boolean a = true && false;
+    if (a) {
+        println("erreur : true && false est vrai");
+    } else {
+        println("ok");
+    }
+}

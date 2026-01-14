@@ -21,6 +21,7 @@ public class Multiply extends AbstractOpArith {
     @Override
     protected void mnemo(DecacCompiler compiler, DVal left, GPRegister right) {
         compiler.addInstruction(new MUL(left, right));
+        checkFloatOverflow(compiler);
     }
 
     @Override

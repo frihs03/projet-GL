@@ -69,7 +69,6 @@ public class ManualTestDriver {
         // Comparaison
         long mismatch = Files.mismatch(actualOutputFile, witnessFile);
         Files.deleteIfExists(actualOutputFile);
-
         if (mismatch != -1L) {
             System.exit(2);
         }

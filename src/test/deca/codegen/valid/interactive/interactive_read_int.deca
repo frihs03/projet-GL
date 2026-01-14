@@ -1,4 +1,15 @@
-// Description: Test interactif de readFloat
+// Description :
+//    Lecture d'un entier sur l'entrée standard et calcul du carré en entier.
+//
+// Entrée attendue :
+//    5
+//
+// Resultats :
+//    Veuillez taper l'entier : Son carré est : 25
+//
+// Historique :
+//    cree le 14/01/2026
+
 {
     int x;
     print("Veuillez taper l'entier : ");

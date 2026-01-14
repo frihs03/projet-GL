@@ -9,6 +9,8 @@ import fr.ensimag.deca.tree.AbstractProgram;
 import fr.ensimag.deca.tree.LocationException;
 import java.io.*;
 import java.nio.file.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -43,7 +45,7 @@ public class MakeWitnessCodeGen {
         }
     }
 
-    private static void generate(Path decaFile) {
+    public static void generate(Path decaFile) {
         String fileName = decaFile.getFileName().toString();
 
         Path assPath = decaFile.resolveSibling(fileName.replace(".deca", ".ass"));
@@ -70,48 +72,54 @@ public class MakeWitnessCodeGen {
         }
     }
 
-    private static boolean compile(String sourcePath, String destPath) {
+    public static boolean compile(String sourcePath, String destPath) {
         try {
-            DecaLexer lex = AbstractDecaLexer.createLexerFromArgs(new String[]{sourcePath});
-            CommonTokenStream tokens = new CommonTokenStream(lex);
-            DecaParser parser = new DecaParser(tokens);
-            DecacCompiler compiler = new DecacCompiler(new CompilerOptions(), null);
-            parser.setDecacCompiler(compiler);
+            TestOptions opts = TestOptions.fromFileName(sourcePath);
+            CompilerOptions options = new CompilerOptions();
+            List<String> args = new ArrayList<>();
 
-            AbstractProgram prog = parser.parseProgramAndManageErrors(System.err);
-            if (prog == null) return false;
-
-            prog.verifyProgram(compiler);
-            prog.codeGenProgram(compiler);
-
-            try (PrintWriter writer = new PrintWriter(destPath)) {
-                writer.print(compiler.displayIMAProgram());
+            if (opts.registers != 16) {
+                args.add("-r");
+                args.add(String.valueOf(opts.registers));
             }
-            return true;
+
+            options.parseArgs(args.toArray(new String[0]));
+
+            File sourceFile = new File(sourcePath);
+            DecacCompiler compiler = new DecacCompiler(options, sourceFile);
+            return !compiler.doCompile(sourcePath, destPath, System.out, System.err);
+
         } catch (Exception e) {
+            System.err.println("Erreur de configuration pour " + sourcePath + ": " + e.getMessage());
             return false;
         }
     }
 
-    private static void executeIma(String assPath, String resPath) throws IOException, InterruptedException {
+    public static void executeIma(String assPath, String resPath) throws IOException, InterruptedException {
         String imaPath = System.getenv("IMA_PATH");
         if (imaPath == null) {
-            // Valeur par défaut si la variable d'environnement n'est pas fixée
-            // Adaptez ce chemin à votre configuration
             imaPath = "ima";
         }
-        ProcessBuilder pb = new ProcessBuilder(imaPath, assPath);
 
+        TestOptions opts = TestOptions.fromFileName(assPath);
+
+        ProcessBuilder pb;
+        if (opts.stackSize != 10000) {
+            pb = new ProcessBuilder(imaPath, "-p", String.valueOf(opts.stackSize), assPath);
+        } else {
+            pb = new ProcessBuilder(imaPath, assPath);
+        }
+
+        pb.redirectErrorStream(true);
         pb.redirectOutput(new File(resPath));
-        pb.redirectError(new File(resPath));
 
         Process p = pb.start();
-        boolean finished = p.waitFor(5, TimeUnit.SECONDS); // Timeout de sécurité
+        boolean finished = p.waitFor(5, TimeUnit.SECONDS);
 
         if (!finished) {
             p.destroy();
             try (PrintWriter writer = new PrintWriter(new FileOutputStream(resPath, true))) {
-                writer.println("\n*** Timeout lors de l'exécution ***");
+                writer.println("\n*** Timeout lors de l'exécution (Boucle infinie ?) ***");
             }
         }
     }

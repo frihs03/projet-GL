@@ -1,0 +1,17 @@
+// Description :
+//    Division par 0.0 sur des flottants.
+//    Doit provoquer une erreur d'exécution (débordement arithmétique).
+//
+// Resultats :
+//    Erreur : Débordement arithmétique (flottants)
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    float x = 1.0;
+    float y = 0.0;
+    float z;
+    z = x / y;
+    println("ERREUR : Le programme ne s'est pas arrêté ! Resultat = ", z);
+}

@@ -1,0 +1,19 @@
+// Description :
+//    Test de la conversion implicite d'une lecture entière vers une variable flottante.
+//    L'expression (x * x) doit être effectuée en flottant.
+//
+// Entrée attendue :
+//    4
+//
+// Resultats :
+//    Veuillez taper l'entier : Son carré est : 1.60000e+01
+//
+// Historique :
+//    cree le 14/01/2026
+
+{
+    float x;
+    print("Veuillez taper l'entier : ");
+    x = readInt();
+    println("Son carré flottant est : ", x * x);
+}

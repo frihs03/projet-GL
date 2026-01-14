@@ -1,0 +1,18 @@
+// Description :
+//    Test de l'opérateur OR utilisé comme expression (affectation à une variable).
+//    Vérifie que la valeur 1 (true) est bien stockée dans le registre.
+//
+// Resultats :
+//    ok
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    boolean b = false || true;
+    if (b) {
+        println("ok");
+    } else {
+        println("erreur : false || true est faux");
+    }
+}

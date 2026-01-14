@@ -1,75 +1,71 @@
 package fr.ensimag.deca.codegen;
 
-import fr.ensimag.deca.CompilerOptions;
-import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.syntax.AbstractDecaLexer;
-import fr.ensimag.deca.syntax.DecaLexer;
-import fr.ensimag.deca.syntax.DecaParser;
 import fr.ensimag.deca.tools.ManualTestDriver;
-import fr.ensimag.deca.tree.AbstractProgram;
-import fr.ensimag.deca.tree.LocationException;
 import java.io.*;
 import java.nio.file.*;
 import java.util.concurrent.TimeUnit;
-import org.antlr.v4.runtime.CommonTokenStream;
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
 /**
  * Driver pour tester l'exécution réelle du code généré.
- * Compile, lance 'ima' et affiche le résultat (pour comparaison avec .res).
+ * Réutilise la logique de compilation de MakeWitnessCodeGen.
  */
 public class ManualTestCodeGen {
 
     public static void main(String[] args) throws IOException {
-        // Désactivation des logs pour ne pas polluer la sortie comparée
         Logger.getRootLogger().setLevel(Level.OFF);
 
         ManualTestDriver.run(args, ".res", (sourcePath) -> {
-            File sourceFile = new File(sourcePath);
-            String baseName = sourcePath.substring(0, sourcePath.lastIndexOf('.'));
-            Path assPath = Paths.get(baseName + ".tmp.ass");
+            Path assPath = Paths.get(sourcePath.replace(".deca", ".tmp.ass"));
 
             try {
-                DecaLexer lex = AbstractDecaLexer.createLexerFromArgs(new String[]{sourcePath});
-                CommonTokenStream tokens = new CommonTokenStream(lex);
-                DecaParser parser = new DecaParser(tokens);
-                DecacCompiler compiler = new DecacCompiler(new CompilerOptions(), sourceFile);
-                parser.setDecacCompiler(compiler);
-
-                AbstractProgram prog = parser.parseProgramAndManageErrors(System.err);
-                if (prog == null) return;
-
-                prog.verifyProgram(compiler);
-
-                prog.codeGenProgram(compiler);
-                String assembly = compiler.displayIMAProgram();
-
-                Files.writeString(assPath, assembly);
-
-                ProcessBuilder pb = new ProcessBuilder("ima", assPath.toString());
-                pb.redirectErrorStream(true); // Fusionne stdout et stderr
-                Process process = pb.start();
-
-                try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        System.out.println(line);
-                    }
+                if (!MakeWitnessCodeGen.compile(sourcePath, assPath.toString())) {
+                    return;
+                }
+                if (Files.exists(assPath)) {
+                    executeImaToStdout(assPath.toString());
                 }
 
-                if (!process.waitFor(5, TimeUnit.SECONDS)) {
-                    process.destroy();
-                    System.err.println("ERREUR : Timeout lors de l'exécution de ima");
-                }
-
-            } catch (LocationException e) {
-                e.display(System.err);
             } catch (Exception e) {
-                System.err.println("Erreur inattendue : " + e.getMessage());
+                System.err.println("Erreur fatale : " + e.getMessage());
             } finally {
+                // 4. Nettoyage
                 Files.deleteIfExists(assPath);
             }
         });
+    }
+
+    /**
+     * Exécute ima et redirige la sortie vers System.out pour que le Driver puisse comparer.
+     * C'est une variante de MakeWitnessCodeGen.executeIma qui n'écrit pas dans un fichier.
+     */
+    private static void executeImaToStdout(String assPath) throws IOException, InterruptedException {
+        String imaPath = System.getenv("IMA_PATH");
+        if (imaPath == null) imaPath = "ima";
+
+        TestOptions opts = TestOptions.fromFileName(assPath);
+
+        ProcessBuilder pb;
+        if (opts.stackSize != 10000) {
+            pb = new ProcessBuilder(imaPath, "-p", String.valueOf(opts.stackSize), assPath);
+        } else {
+            pb = new ProcessBuilder(imaPath, assPath);
+        }
+
+        pb.redirectErrorStream(true);
+        Process p = pb.start();
+
+        try (InputStream is = p.getInputStream()) {
+            int c;
+            while ((c = is.read()) != -1) {
+                System.out.write(c);
+            }
+        }
+
+        if (!p.waitFor(5, TimeUnit.SECONDS)) {
+            p.destroy();
+            System.out.println("\n*** Timeout lors de l'exécution ***");
+        }
     }
 }

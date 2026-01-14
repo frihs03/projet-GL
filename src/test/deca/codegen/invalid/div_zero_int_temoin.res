@@ -1,0 +1,1 @@
+Erreur : Division par zéro

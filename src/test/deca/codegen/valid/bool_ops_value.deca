@@ -1,0 +1,50 @@
+// Description :
+//    Test complet des opérateurs booléens et de comparaison utilisés comme expressions (rvalues).
+//    Vérifie la correction de AbstractOpCmp.codeGenExpr et AbstractOpBool.codeGenExpr.
+//
+// Resultats :
+//    1
+//    0
+//    1
+//    0
+//    1
+//    1
+//    ok
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    boolean b;
+    int x = 10;
+    int y = 20;
+
+    // Test <
+    b = x < y;
+    if (b) { println("1"); } else { println("0"); }
+
+    // Test >=
+    b = x >= y;
+    if (b) { println("1"); } else { println("0"); }
+
+    // Test ==
+    b = x == 10;
+    if (b) { println("1"); } else { println("0"); }
+
+    // Test && (valeur)
+    b = (x < y) && (x == 50); // Vrai && Faux -> Faux
+    if (b) { println("1"); } else { println("0"); }
+
+    // Test || (valeur)
+    b = (x < y) || (x == 50); // Vrai || Faux -> Vrai
+    if (b) { println("1"); } else { println("0"); }
+
+    // Test ! (valeur)
+    b = !(x == 50); // !Faux -> Vrai
+    if (b) { println("1"); } else { println("0"); }
+
+    // Test complexe
+    if ((x < y) == true) {
+        println("ok");
+    }
+}

@@ -1,0 +1,22 @@
+// Description :
+//    Test de la portée des variables et du masquage (shadowing) simulé par réaffectation.
+//
+// Resultats :
+//    10
+//    20
+//    10
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    int x = 10;
+    println(x);
+
+    if (true) {
+        x = 20;
+        println(x);
+    }
+    x = 10;
+    println(x);
+}

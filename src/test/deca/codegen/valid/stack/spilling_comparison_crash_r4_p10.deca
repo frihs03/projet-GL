@@ -1,0 +1,23 @@
+// Description :
+//    Test de spilling dans une expression booléenne complexe.
+//    Si le compteur de pile n'est pas mis à jour dans AbstractOpCmp,
+//    le TSTO sera sous-estimé et ima plantera sur un PUSH.
+//
+// Compilation : decac -r 4 spilling_comparison_crash.deca
+// Execution   : ima -p 10 spilling_comparison_crash.ass
+//
+// Resultats :
+//    Erreur : Débordement de la pile
+//
+// Historique :
+//    cree le 14/01/2026
+
+{
+    int a=1, b=2, c=3, d=4, e=5, f=6, g=7, h=8;
+        boolean res;
+
+    if ( (((a<b) == (c<d)) == ((e<f) == (g<h)))
+      && (((a>b) == (c>d)) == ((e>f) == (g>h))) ) {
+       println("Le programme n'est pas passé par le label stack_overflow_error.");
+    }
+}

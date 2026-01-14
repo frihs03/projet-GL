@@ -15,22 +15,6 @@ stages:
   - build
   - test
 
-# On compile IMA spécifiquement pour l'environnement du runner
-build_ima:
-  stage: build
-  tags:
-    - docker
-  before_script:
-    - apt-get update -y && apt-get install -y make gcc gnat libc6-dev
-  script:
-    - cd tools/sources
-    - make
-  artifacts:
-    paths:
-      - tools/
-    expire_in: 1 week
-
-
 compilation:
   stage: build
   script:
@@ -48,5 +32,4 @@ run_tests:
   script:
     # Pas besoin de re-compiler, Maven verra que c'est déjà fait
     - export PATH=$(pwd)/tools/bin:$PATH
-    - ima -v
     - mvn test

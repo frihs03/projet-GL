@@ -1,0 +1,20 @@
+// Description :
+//    Test du modulo avec entiers négatifs.
+//
+// Resultats :
+//    -1
+//    1
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    int a = -5;
+    int b = 2;
+    int c = 5;
+    int d = -2;
+
+    // En Java/C/Deca, le signe du reste dépend du dividende
+    println(-5 % 2);
+    println(5 % -2);
+}

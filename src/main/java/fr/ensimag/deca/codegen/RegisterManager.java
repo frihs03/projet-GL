@@ -13,8 +13,29 @@ public class RegisterManager {
     // On commence à 2 car R0 et R1 sont réservés
     private int currentRegIndex = 2;
     private int maxRegIndex = 15;
+    private int currentTempStackOffset = 0;
+    private int maxTempStackOffset = 0;
 
     public RegisterManager() {
+    }
+
+    public void incrementTempStack() {
+        currentTempStackOffset++;
+        if (currentTempStackOffset > maxTempStackOffset) {
+            maxTempStackOffset = currentTempStackOffset;
+        }
+    }
+
+    public void decrementTempStack() {
+        currentTempStackOffset--;
+    }
+
+    public int getMaxTempStackOffset() {
+        return maxTempStackOffset;
+    }
+
+    public GPRegister getLastRegister() {
+        return Register.getR(maxRegIndex);
     }
 
     public void setMaxRegisters(int maxRegisters) {
@@ -37,12 +58,9 @@ public class RegisterManager {
      * On doit libérer dans l'ordre inverse de l'allocation (LIFO).
      */
     public void freeRegister(GPRegister reg) {
-        // Vérification de sécurité (optionnelle mais conseillée)
         if (reg.getNumber() != currentRegIndex - 1) {
-            // Cela signifie qu'on libère un registre qui n'est pas le dernier alloué.
-            // C'est souvent le signe d'un bug dans la structure récursive.
             throw new DecacInternalError("Bug RegisterManager : tentative de libérer "
-                    + reg.toString() + " alors que le courant est R" + (currentRegIndex-1));
+                    + reg + " alors que le courant est R" + (currentRegIndex-1));
         }
         currentRegIndex--;
     }
