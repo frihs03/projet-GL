@@ -1,71 +1,28 @@
 package fr.ensimag.deca.codegen;
 
-import fr.ensimag.deca.tools.ManualTestDriver;
-import java.io.*;
-import java.nio.file.*;
-import java.util.concurrent.TimeUnit;
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import fr.ensimag.deca.CompilerOptions;
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.DecacFatalError;
+import fr.ensimag.deca.tree.LocationException;
 
-/**
- * Driver pour tester l'exécution réelle du code généré.
- * Réutilise la logique de compilation de MakeWitnessCodeGen.
- */
+import java.io.File;
+import java.io.IOException;
+
 public class ManualTestCodeGen {
-
-    public static void main(String[] args) throws IOException {
-        Logger.getRootLogger().setLevel(Level.OFF);
-
-        ManualTestDriver.run(args, ".res", (sourcePath) -> {
-            Path assPath = Paths.get(sourcePath.replace(".deca", ".tmp.ass"));
-
-            try {
-                if (!MakeWitnessCodeGen.compile(sourcePath, assPath.toString())) {
-                    return;
-                }
-                if (Files.exists(assPath)) {
-                    executeImaToStdout(assPath.toString());
-                }
-
-            } catch (Exception e) {
-                System.err.println("Erreur fatale : " + e.getMessage());
-            } finally {
-                // 4. Nettoyage
-                Files.deleteIfExists(assPath);
-            }
-        });
-    }
-
-    /**
-     * Exécute ima et redirige la sortie vers System.out pour que le Driver puisse comparer.
-     * C'est une variante de MakeWitnessCodeGen.executeIma qui n'écrit pas dans un fichier.
-     */
-    private static void executeImaToStdout(String assPath) throws IOException, InterruptedException {
-        String imaPath = System.getenv("IMA_PATH");
-        if (imaPath == null) imaPath = "ima";
-
-        TestOptions opts = TestOptions.fromFileName(assPath);
-
-        ProcessBuilder pb;
-        if (opts.stackSize != 10000) {
-            pb = new ProcessBuilder(imaPath, "-p", String.valueOf(opts.stackSize), assPath);
-        } else {
-            pb = new ProcessBuilder(imaPath, assPath);
+    public static void main(String[] args) throws IOException, DecacFatalError, LocationException {
+        if (args.length == 0) {
+            System.err.println("Usage: java ManualTestCodeGen <fichier.deca>");
+            return;
         }
 
-        pb.redirectErrorStream(true);
-        Process p = pb.start();
+        CompilerOptions options = new CompilerOptions();
 
-        try (InputStream is = p.getInputStream()) {
-            int c;
-            while ((c = is.read()) != -1) {
-                System.out.write(c);
-            }
-        }
+        DecacCompiler compiler = new DecacCompiler(options, new File(args[0]));
 
-        if (!p.waitFor(5, TimeUnit.SECONDS)) {
-            p.destroy();
-            System.out.println("\n*** Timeout lors de l'exécution ***");
+        boolean error = compiler.doCompile(args[0], "/dev/null", System.out, System.err);
+
+        if (!error) {
+            System.out.println(compiler.displayIMAProgram());
         }
     }
 }

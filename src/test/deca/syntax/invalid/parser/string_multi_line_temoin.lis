@@ -1,0 +1,1 @@
+src/test/deca/syntax/invalid/parser/string_multi_line.deca:12:10: extraneous input '"Ligne 1\nLigne 2"' expecting ')'

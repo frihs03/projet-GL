@@ -217,7 +217,7 @@
                         </goals>
                     </execution>
                     <execution>
-                        <id>basic-parser</id>
+                        <id>run-parser</id>
                         <configuration>
                             <skip>${skipParser}</skip>
                             <executable>./src/test/script/run-parser.sh</executable>

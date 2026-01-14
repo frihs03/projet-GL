@@ -2,16 +2,16 @@ package fr.ensimag.deca.syntax;
 
 import fr.ensimag.deca.CompilerOptions;
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.tools.ManualTestDriver;
+import fr.ensimag.deca.tools.AutomatedTestDriver;
 import fr.ensimag.deca.tree.AbstractProgram;
 import java.io.File;
 import java.io.IOException;
 import org.antlr.v4.runtime.CommonTokenStream;
 
-public class ManualTestSynt {
+public class AutomatedTestParser {
     public static void main(String[] args) throws IOException {
 
-        ManualTestDriver.run(args, (sourcePath) -> {
+        AutomatedTestDriver.run(args, (sourcePath) -> {
 
             DecaLexer lex = AbstractDecaLexer.createLexerFromArgs(new String[]{sourcePath});
             CommonTokenStream tokens = new CommonTokenStream(lex);

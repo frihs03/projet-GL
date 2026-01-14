@@ -1,1 +1,1 @@
-src/test/deca/context/invalid/not_provided/void_cast.deca:6:8: Type incompatible pour l'affectation : impossible de convertir int en void
+src/test/deca/context/invalid/not_provided/void_cast.deca:5:9: impossible de déclarer une variable de type void

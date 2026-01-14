@@ -3,7 +3,7 @@
 PATH=./src/test/script/launchers:"$PATH"
 
 echo "=== LANCEMENT DES TESTS DU PARSER ==="
-PROGRAMME="test_synt"
+PROGRAMME="test_parser"
 # valid
 run_test_suite "$PROGRAMME" "src/test/deca/syntax/valid/parser"
 # invalid

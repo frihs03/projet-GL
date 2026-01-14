@@ -1,0 +1,12 @@
+// Description :
+//    Déclaration d'une variable de type void.
+//
+// Resultats :
+//    Ligne 11 : impossible de déclarer une variable de type void
+//
+// Historique :
+//    cree le 14/01/2026
+
+{
+    void x;
+}

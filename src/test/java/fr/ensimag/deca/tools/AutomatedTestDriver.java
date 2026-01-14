@@ -12,9 +12,8 @@ import org.apache.log4j.Logger;
 /**
  * Classe utilitaire qui gère la mécanique des tests de comparaison (fichiers, redirection, mismatch).
  */
-public class ManualTestDriver {
+public class AutomatedTestDriver {
 
-    // Interface fonctionnelle : C'est le "bloc de code" spécifique (Lexer ou Parser)
     public interface TestAction {
         void execute(String sourcePath) throws Exception;
     }

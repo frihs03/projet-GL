@@ -1,0 +1,14 @@
+// Description :
+//    Test du retour à la ligne physique dans une chaîne.
+//    C'est la méthode officielle en Deca pour sauter une ligne dans un print.
+//
+// Resultats :
+//    Ligne 12 : extraneous input '"Ligne 1\nLigne 2"' expecting ')'
+//
+// Historique :
+//    cree le 14/01/2026
+
+{
+    print("Ligne 1
+Ligne 2");
+}

@@ -20,14 +20,14 @@ import java.io.PrintStream;
  * @date 01/01/2026
  */
 public class IntLiteral extends AbstractExpr {
-    public int getValue() {
-        return value;
-    }
-
     private int value;
 
     public IntLiteral(int value) {
         this.value = value;
+    }
+
+    public int getValue() {
+        return value;
     }
 
     @Override

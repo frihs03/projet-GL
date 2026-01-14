@@ -35,6 +35,11 @@ public class DeclVar extends AbstractDeclVar {
     protected void verifyDeclVar(DecacCompiler compiler,
             EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
         Type t= type.verifyType(compiler);
+
+        if (t.isVoid()) {
+            throw new ContextualError("impossible de déclarer une variable de type void", getLocation());
+        }
+
         VariableDefinition def = new VariableDefinition(t,getLocation());
         try{
             localEnv.declare(varName.getName(),def);
@@ -75,7 +80,6 @@ public class DeclVar extends AbstractDeclVar {
 
     @Override
     protected void codeGenDeclVar(DecacCompiler compiler) {
-
         DAddr addr = varName.getExpDefinition().getOperand();
         initialization.codeGenInit(compiler, addr);
     }
