@@ -6,6 +6,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.POP;
 import fr.ensimag.ima.pseudocode.instructions.PUSH;
@@ -68,4 +69,26 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
 
     @Override
     protected abstract void mnemo(DecacCompiler compiler, DVal right, GPRegister left);
+
+    /**
+     * Génère l'instruction de branchement en cas d'overflow.
+     * @param compiler Le compilateur
+     * @param errorLabelName Le nom du label vers lequel sauter (ex: "arithmetic_overflow")
+     */
+    protected void checkOverflow(DecacCompiler compiler, String errorLabelName) {
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            compiler.addInstruction(new BOV(
+                    new Label(errorLabelName)));
+        }
+    }
+
+    /**
+     * Vérifie le débordement si l'opération est flottante.
+     * @param compiler Le compilateur
+     */
+    protected void checkFloatOverflow(DecacCompiler compiler) {
+        if (getType().isFloat() && !compiler.getCompilerOptions().getNoCheck()) {
+            checkOverflow(compiler, "arithmetic_overflow");
+        }
+    }
 }

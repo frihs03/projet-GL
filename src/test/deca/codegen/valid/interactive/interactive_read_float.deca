@@ -1,4 +1,16 @@
-// Description: Test interactif de readFloat
+// Description :
+//    Lecture d'un flottant sur l'entrée standard et calcul du carré.
+//    Vérifie le format d'affichage WFLOAT de la machine IMA.
+//
+// Entrée attendue :
+//    3.5
+//
+// Resultats :
+//    Veuillez taper un flottant : Son carré est : 1.22500e+01
+//
+// Historique :
+//    cree le 14/01/2026
+
 {
     float f;
     print("Veuillez taper un flottant : ");

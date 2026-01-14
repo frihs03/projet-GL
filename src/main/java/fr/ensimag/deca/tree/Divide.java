@@ -28,8 +28,10 @@ public class Divide extends AbstractOpArith {
     protected void mnemo(DecacCompiler compiler, DVal left, GPRegister right) {
         if (this.getType().isInt()) {
             compiler.addInstruction(new QUO(left, right));
+            checkOverflow(compiler, "division_by_zero");
         } else {
             compiler.addInstruction(new DIV(left, right));
+            checkFloatOverflow(compiler);
         }
 
         if (!compiler.getCompilerOptions().getNoCheck()) {

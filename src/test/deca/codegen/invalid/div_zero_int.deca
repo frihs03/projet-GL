@@ -1,0 +1,13 @@
+// Description :
+//    Division par zéro sur des entiers.
+//
+// Resultats :
+//    Erreur : Division par zéro
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    int x = 5 / 0;
+    println("ERREUR : Le programme a continue.");
+}

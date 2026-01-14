@@ -30,7 +30,7 @@ public class NoOperation extends AbstractInst {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.print(";");
+        // Ne rien afficher. Le point-virgule sera ajouté par decompileInst.
     }
 
     @Override

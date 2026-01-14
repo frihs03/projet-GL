@@ -1,0 +1,15 @@
+// Description :
+//    Test du débordement (overflow) lors d'une addition de flottants.
+//    3.4e38 est proche du max. 3.4e38 + 3.4e38 = Infinity.
+//
+// Resultats :
+//    Erreur : Débordement arithmétique
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    float f = 3.4e38;
+    f = f + f;
+    println("ERREUR : Le programme ne s'est pas arrêté ! Resultat = ", f);
+}

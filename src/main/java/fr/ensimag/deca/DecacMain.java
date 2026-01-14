@@ -42,10 +42,6 @@ public class DecacMain {
             System.exit(0);
         }
         if (options.getParallel()) {
-            // A FAIRE : instancier DecacCompiler pour chaque fichier à
-            // compiler, et lancer l'exécution des méthodes compile() de chaque
-            // instance en parallèle. Il est conseillé d'utiliser
-            // java.util.concurrent de la bibliothèque standard Java.
             int cores = Runtime.getRuntime().availableProcessors();
             ExecutorService executor = Executors.newFixedThreadPool(cores);
             List<Future<Boolean>> results = new ArrayList<>();

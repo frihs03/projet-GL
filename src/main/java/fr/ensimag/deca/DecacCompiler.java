@@ -10,10 +10,8 @@ import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import fr.ensimag.deca.tree.AbstractProgram;
 import fr.ensimag.deca.tree.LocationException;
-import fr.ensimag.ima.pseudocode.AbstractLine;
-import fr.ensimag.ima.pseudocode.IMAProgram;
-import fr.ensimag.ima.pseudocode.Instruction;
-import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.*;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -116,6 +114,18 @@ public class DecacCompiler {
     public void addInstruction(Instruction instruction, String comment) {
         program.addInstruction(instruction, comment);
     }
+
+    public void addFirst(Instruction instruction) {
+        program.addFirst(instruction);
+    }
+
+    public void addFirst(Instruction instruction, String comment) {
+        program.addFirst(instruction, comment);
+    }
+
+    public void addFirst(Line l) {
+        program.addFirst(l);
+    }
     
     /**
      * @see 
@@ -197,8 +207,8 @@ public class DecacCompiler {
      *
      * @return true on error
      */
-    private boolean doCompile(String sourceName, String destName,
-            PrintStream out, PrintStream err)
+    public boolean doCompile(String sourceName, String destName,
+                             PrintStream out, PrintStream err)
             throws DecacFatalError, LocationException {
 
         this.regM.setMaxRegisters(compilerOptions.getRegisters());
@@ -222,10 +232,7 @@ public class DecacCompiler {
             return false;
         }
 
-        // Etape C
-        addComment("start main program");
         prog.codeGenProgram(this);
-        addComment("end main program");
         LOG.debug("Generated assembly code:" + nl + program.display());
         LOG.info("Output file assembly file is: " + destName);
 

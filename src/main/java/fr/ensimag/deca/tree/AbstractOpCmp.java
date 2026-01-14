@@ -6,10 +6,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.ima.pseudocode.*;
-import fr.ensimag.ima.pseudocode.instructions.CMP;
-import fr.ensimag.ima.pseudocode.instructions.LOAD;
-import fr.ensimag.ima.pseudocode.instructions.POP;
-import fr.ensimag.ima.pseudocode.instructions.PUSH;
+import fr.ensimag.ima.pseudocode.instructions.*;
 
 /**
  *
@@ -60,7 +57,8 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
         boolean spilled = false;
 
         if (rLeft == null) {
-            rLeft = Register.getR(15);
+            rLeft = compiler.getRegM().getLastRegister();
+            compiler.getRegM().incrementTempStack();
             compiler.addInstruction(new PUSH(rLeft));
             spilled = true;
         }
@@ -70,6 +68,7 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
 
         if (spilled) {
             compiler.addInstruction(new POP(rLeft));
+            compiler.getRegM().decrementTempStack();
         } else {
             compiler.getRegM().freeRegister(rLeft);
         }
@@ -78,6 +77,23 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
         } else {
             compiler.addInstruction(this.getInverseBranchInstruction(target));
         }
+    }
+
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
+
+        Label trueLabel = compiler.getLabelGenerator().newLabel("cmp_true");
+        Label endLabel = compiler.getLabelGenerator().newLabel("cmp_end");
+
+        this.codeGenBool(compiler, true, trueLabel);
+
+        compiler.addInstruction(new LOAD(0, register));
+        compiler.addInstruction(new BRA(endLabel));
+
+        compiler.addLabel(trueLabel);
+        compiler.addInstruction(new LOAD(1, register));
+
+        compiler.addLabel(endLabel);
     }
 
     protected abstract Instruction getBranchInstruction(Label l);

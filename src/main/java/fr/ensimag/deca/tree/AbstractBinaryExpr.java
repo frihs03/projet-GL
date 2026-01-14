@@ -121,12 +121,12 @@ public abstract class AbstractBinaryExpr extends AbstractExpr {
 
         } else {
             GPRegister r0 = Register.R0;
-
-            compiler.addInstruction(new PUSH(leftReg));        // Save Left value on stack
-            rightExpr.codeGenExpr(compiler, leftReg);          // Calculate Right into Left's register (reuse)
-            compiler.addInstruction(new LOAD(leftReg, r0));    // Move result to R0
-            compiler.addInstruction(new POP(leftReg));         // Restore Left value
-
+            compiler.getRegM().incrementTempStack();
+            compiler.addInstruction(new PUSH(leftReg));
+            rightExpr.codeGenExpr(compiler, leftReg);
+            compiler.addInstruction(new LOAD(leftReg, r0));
+            compiler.addInstruction(new POP(leftReg));
+            compiler.getRegM().decrementTempStack();
             this.mnemo(compiler, r0, leftReg);
         }
     }

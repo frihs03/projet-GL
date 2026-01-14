@@ -44,11 +44,10 @@ public class Program extends AbstractProgram {
 
     @Override
     public void codeGenProgram(DecacCompiler compiler) {
-        // A FAIRE: compléter ce squelette très rudimentaire de code
-        compiler.addComment("Main program");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
         addErrorLabels(compiler);
+        compiler.addComment("end main program");
     }
 
     private void addErrorLabels(DecacCompiler compiler) {
@@ -61,6 +60,11 @@ public class Program extends AbstractProgram {
 
         compiler.addLabel(new Label("division_by_zero"));
         compiler.addInstruction(new WSTR("Erreur : Division par zéro"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
+
+        compiler.addLabel(new Label("arithmetic_overflow"));
+        compiler.addInstruction(new WSTR("Erreur : Débordement arithmétique (flottants)"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
 

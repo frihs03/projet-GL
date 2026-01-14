@@ -1,0 +1,15 @@
+// Description :
+//    Vérifie le comportement modulo 2^32 des entiers.
+//    2147483647 est le max int 32-bit signé. +1 doit donner -2147483648.
+//
+// Resultats :
+//    -2147483648
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    int max = 2147483647;
+    int res = max + 1;
+    println(res);
+}

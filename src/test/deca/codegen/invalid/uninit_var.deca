@@ -1,0 +1,14 @@
+// Description :
+//    Utilisation d'une variable non initialisée.
+//    Le comportement est indéfini.
+//
+// Resultats :
+//    WINT avec R1 indefini
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    int x;
+    println(x);
+}

@@ -7,6 +7,7 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
 import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.Line;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.ADDSP;
@@ -48,12 +49,8 @@ public class Main extends AbstractMain {
     @Override
     protected void codeGenMain(DecacCompiler compiler) {
         compiler.addComment("Beginning of main instructions:");
-        int nbVariables = declVariables.size();
 
-        compiler.addInstruction(new TSTO(nbVariables));
-        compiler.addInstruction(new BOV(new Label("stack_overflow")));
 
-        compiler.addInstruction(new ADDSP(nbVariables));
 
         int offset = 1;
         for (AbstractDeclVar decl : declVariables.getList()) {
@@ -64,6 +61,19 @@ public class Main extends AbstractMain {
 
         declVariables.codeGenListDeclVar(compiler);
         insts.codeGenListInst(compiler);
+
+        int nbVars = declVariables.size();
+        int maxTemp = compiler.getRegM().getMaxTempStackOffset();
+        int stackNeeded = nbVars + maxTemp;
+
+        String detailedComment = maxTemp + " (temporary & params on stack) + "
+                + nbVars + " (variables) + 0 (registers)";
+
+        compiler.addFirst(new Line("Main program"));
+        compiler.addFirst(new ADDSP(nbVars));
+        compiler.addFirst(new BOV(new Label("stack_overflow")));
+        compiler.addFirst(new TSTO(stackNeeded), detailedComment);
+        compiler.addFirst(new Line("start main program"));
     }
     
     @Override

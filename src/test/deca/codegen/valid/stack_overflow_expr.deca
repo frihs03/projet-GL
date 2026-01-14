@@ -1,0 +1,26 @@
+// Description :
+//    Expression complexe forçant le spilling (sauvegarde registres sur pile).
+//
+// Resultats :
+//    ok
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    int a = 1;
+    int b = 1;
+    int c = 1;
+    int d = 1;
+    int e = 1;
+    int f = 1;
+    int res;
+
+    res = (a+b) * (c+d) + (e+f) * (a+c) + (b+d) * (e+f);
+
+    if (res == 12) {
+        println("ok");
+    } else {
+        println("Erreur calcul");
+    }
+}

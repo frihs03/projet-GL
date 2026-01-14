@@ -1,0 +1,22 @@
+// Description :
+//    Test de débordement de pile par une expression très complexe.
+//    Nécessite de lancer ima avec une petite pile (ex: ima -p 10 test.ass)
+//    Ce programme provoque un débordement de pile jusqu'a -p 16 pour 4 registres
+//
+// Resultats :
+//    Erreur : Débordement de la pile
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    // On déclare quelques variables pour occuper le début de la pile
+    int x1=1; int x2=1; int x3=1; int x4=1; int x5=1;
+    int res;
+
+    // Cette expression va nécessiter beaucoup d'empilements temporaires (PUSH)
+    // si le nombre de registres est limité.
+    res = (x1+(x2+(x3+(x4+(x5+(x1+(x2+(x3+(x4+(x5+(x1+(x2+(x3+x4)))))))))))));
+
+    println("Si ce message s'affiche, le test a échoué (pas de débordement)");
+}

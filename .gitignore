@@ -13,3 +13,5 @@
 global
 .idea
 .vscode
+*.ass
+**/.ass
