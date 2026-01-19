@@ -1,0 +1,22 @@
+// Description:
+//    Appel d'une méthode depuis une autre méthode de la même classe.
+//
+// Resultats:
+//    Double of 5 is 10
+
+class MathHelper {
+    int getDouble(int n) {
+        return n * 2;
+    }
+
+    void displayDouble(int n) {
+        // Appel implicite : this.getDouble(n)
+        int res = getDouble(n);
+        println("Double of ", n, " is ", res);
+    }
+}
+
+{
+    MathHelper m = new MathHelper();
+    m.displayDouble(5);
+}

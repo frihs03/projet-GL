@@ -1,5 +1,3 @@
-// Description :
-// // teste un cast  .
 {
 int a;
 a = (int) (3.5) ;  

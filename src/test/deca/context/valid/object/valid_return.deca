@@ -1,0 +1,6 @@
+//Description : return d'un booléen 
+class A{
+    boolean f(){
+        return true;
+    }
+}

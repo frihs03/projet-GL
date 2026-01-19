@@ -1,0 +1,22 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 1 elements]
+   |  []> [2, 0] DeclClass
+   |      +> [2, 6] Identifier (A)
+   |      |  definition: type defined at [2, 6], type=A
+   |      +> [2, 7] Identifier (Object)
+   |      |  definition: type (builtin), type=Object
+   |      +> [3, 4] ListDeclField [List with 0 elements]
+   |      `> [3, 4] ListDeclMethod [List with 1 elements]
+   |         []> [3, 12] DeclMethod
+   |             +> [3, 4] Identifier (boolean)
+   |             |  definition: type (builtin), type=boolean
+   |             +> [3, 12] Identifier (f)
+   |             |  definition: method defined at [3, 12], type=boolean
+   |             +> [3, 14] ListDeclParam [List with 0 elements]
+   |             `> MethodBody
+   |                +> [4, 8] ListDeclVar [List with 0 elements]
+   |                `> [4, 8] ListInst [List with 1 elements]
+   |                   []> [4, 8] Return
+   |                       +> [4, 15] BooleanLiteral (true)
+   |                       |  type: boolean
+   `> EmptyMain

@@ -1,0 +1,13 @@
+//Description : On ne peut pas déclarer un field avec le meme nom d'une méthode de la super classe ; regle 2.5
+// Resultats :
+// Erreur contextuelle
+// Ligne <10> : <L'identificateur f est déjà utilisé par une méthode dans une super-classe>
+class A {
+    int f() { return 1;}
+}
+
+class B extends A {
+    int f ;
+    //int a ;
+    //int z(){return 2;}
+}

@@ -1,0 +1,4 @@
+//Description : declaration publiques , multiples
+class A {
+    int x,y;
+}

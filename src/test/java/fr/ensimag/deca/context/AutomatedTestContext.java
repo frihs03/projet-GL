@@ -6,6 +6,7 @@ import fr.ensimag.deca.syntax.AbstractDecaLexer;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
 import fr.ensimag.deca.tools.AutomatedTestDriver;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tree.AbstractProgram;
 import fr.ensimag.deca.tree.LocationException;
 
@@ -38,10 +39,16 @@ public class AutomatedTestContext {
             }
             try {
                 prog.verifyProgram(compiler);
-                prog.prettyPrint(System.out);
+                assert(prog.checkAllLocations());
+                assert(prog.checkAllDecorations());
             } catch (LocationException e) {
                 e.display(System.err);
+                return;
+            } catch (DecacInternalError e) {
+                e.printStackTrace();
+                return;
             }
+            prog.prettyPrint(System.out);
 
         });
     }

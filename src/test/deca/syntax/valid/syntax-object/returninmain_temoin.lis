@@ -1,0 +1,7 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 0 elements]
+   `> [2, 0] Main
+      +> [3, 4] ListDeclVar [List with 0 elements]
+      `> [3, 4] ListInst [List with 1 elements]
+         []> [3, 4] Return
+             +> [3, 11] Int (1)

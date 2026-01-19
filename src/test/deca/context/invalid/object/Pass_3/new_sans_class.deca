@@ -1,0 +1,7 @@
+//Description : new est autorisée seuelement avec classe (regle 3.42)
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <int n'est pas une classe> 
+{
+    int x= new int();
+}

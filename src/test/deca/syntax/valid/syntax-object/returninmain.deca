@@ -1,0 +1,4 @@
+//Description : utilisation de return dans le main 
+{
+    return 1;
+}

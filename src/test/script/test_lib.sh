@@ -72,11 +72,26 @@ run_test_suite() {
         return
     fi
 
-    # On utilise find pour la récursivité
-    # On redirige vers une boucle while read pour gérer les espaces dans les noms
+#     # Pour JACOCO
+#     N=12
+#     # On utilise find pour la récursivité
+#     # On redirige vers une boucle while read pour gérer les espaces dans les noms
+#     while read -r fichier; do
+#            # On limite le nombre de jobs en parallèle pour ne pas saturer la RAM/CPU
+#            ((i=i%N)); ((i++==0)) && wait
+#
+#                # On lance run_test_file en arrière-plan
+#                # On redirige vers /dev/null pour éviter de polluer la console
+#                run_test_file "$executable" "$fichier" > /dev/null 2>&1 &
+#
+#            done < <(find "$dossier" -name "*.deca" | sort)
+#
+#             # On attend que tous les derniers tests soient finis
+#            wait
     while read -r fichier; do
-        run_test_file "$executable" "$fichier"
-    done < <(find "$dossier" -name "*.deca" | sort)
+            run_test_file "$executable" "$fichier"
+        done < <(find "$dossier" -name "*.deca" | sort)
+
 }
 
 print_summary() {

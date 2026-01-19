@@ -1,0 +1,7 @@
+//DEscription: on peut pas retourner dans le main
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <return type ne doit pas etre utilise en main > 
+{
+    return 1;
+}

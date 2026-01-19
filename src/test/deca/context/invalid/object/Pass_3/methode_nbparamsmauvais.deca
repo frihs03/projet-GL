@@ -1,0 +1,13 @@
+//Description : mauvais nombre d'arguemts dans une méthode interdit : regle 3.7
+// Resultats :
+// Erreur contextuelle
+// Ligne <12> : <Nombre d'arguments invalide dans l'appel de méthode> 
+class A {
+    int methode (int x){
+        return x;
+    }
+}
+{
+    A a=new A ();
+    int x=a.methode();
+}

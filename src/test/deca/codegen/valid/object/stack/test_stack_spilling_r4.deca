@@ -1,0 +1,21 @@
+// Description:
+//    Test du calcul TSTO avec spilling intensif.
+//    L'expression est tellement profonde qu'elle force de nombreux PUSH.
+//    A compiler avec decac -r 4
+//
+// Resultats:
+//    SUCCESS
+
+class Spiller {
+    void deepCalc(int x) {
+        // Cette expression demande bcp de registres temporaires
+        if (x + (x + (x + (x + (x + (x + x))))) == 7) {
+            println("SUCCESS");
+        }
+    }
+}
+
+{
+    Spiller s = new Spiller();
+    s.deepCalc(1);
+}

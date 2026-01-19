@@ -1,0 +1,10 @@
+//Description : utilisation de selection methode
+class A {
+    int methode (){
+        return 1;
+    }
+}
+{
+    a= new A();
+     a.methode();
+}

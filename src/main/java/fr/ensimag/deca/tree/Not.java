@@ -7,6 +7,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.SEQ;
 
 /**
  *
@@ -40,8 +42,8 @@ public class Not extends AbstractUnaryExpr {
     protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
         getOperand().codeGenExpr(compiler, register);
 
-        compiler.addInstruction(new fr.ensimag.ima.pseudocode.instructions.CMP(0, register));
-        compiler.addInstruction(new fr.ensimag.ima.pseudocode.instructions.SEQ(register));
+        compiler.addInstruction(new CMP(0, register));
+        compiler.addInstruction(new SEQ(register));
     }
 
     @Override

@@ -1,0 +1,21 @@
+// Description:
+//    Test de robustesse du TSTO pour les variables locales.
+//    On déclare 15 variables pour saturer la pile locale.
+//
+// Resultats:
+//    15
+
+class StackTest {
+    void manyLocals() {
+        int v1=1, v2=1, v3=1, v4=1, v5=1;
+        int v6=1, v7=1, v8=1, v9=1, v10=1;
+        int v11=1, v12=1, v13=1, v14=1, v15=1;
+
+        println(v1+v2+v3+v4+v5+v6+v7+v8+v9+v10+v11+v12+v13+v14+v15);
+    }
+}
+
+{
+    StackTest s = new StackTest();
+    s.manyLocals();
+}

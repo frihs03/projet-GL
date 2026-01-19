@@ -1,0 +1,21 @@
+//Description : vérification des pass
+class A{
+    B b;
+}
+
+class B{
+    A a;
+}
+
+class Parcours {
+    void ParcoursA(A a){
+        if (a != null) {
+           ParcoursB(a.b) ;
+        }
+    }
+    void ParcoursB(B b){
+        if (b != null) {
+            ParcoursA(b.a) ;
+            }
+   }
+}

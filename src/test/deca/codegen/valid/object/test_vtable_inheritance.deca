@@ -1,0 +1,17 @@
+// Description:
+//    Test de l'héritage simple A extends Object, B extends A
+//
+// Resultats:
+//    Compilation OK
+
+class A {
+    int x;
+}
+
+class B extends A {
+    int y;
+}
+
+{
+    println("Héritage A -> B OK");
+}

@@ -1,0 +1,11 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 0 elements]
+   `> [2, 0] Main
+      +> [3, 4] ListDeclVar [List with 1 elements]
+      |  []> [3, 8] DeclVar
+      |      +> [3, 4] Identifier (int)
+      |      +> [3, 8] Identifier (x)
+      |      `> [3, 9] Initialization
+      |         `> [3, 11] New
+      |            +> [3, 15] Identifier (int)
+      `> [4, 0] ListInst [List with 0 elements]

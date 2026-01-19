@@ -1,19 +1,13 @@
 package fr.ensimag.deca.codegen;
 
-import fr.ensimag.deca.CompilerOptions;
-import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.syntax.AbstractDecaLexer;
-import fr.ensimag.deca.syntax.DecaLexer;
-import fr.ensimag.deca.syntax.DecaParser;
-import fr.ensimag.deca.tree.AbstractProgram;
-import fr.ensimag.deca.tree.LocationException;
 import java.io.*;
 import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-import org.antlr.v4.runtime.CommonTokenStream;
+import fr.ensimag.deca.CompilerOptions;
+import fr.ensimag.deca.DecacCompiler;
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 
@@ -36,9 +30,6 @@ public class MakeWitnessCodeGen {
             Files.walk(root)
                     .filter(p -> p.toString().endsWith(".deca"))
                     .filter(p -> !p.toString().contains("_temoin"))
-                    .filter(p -> !p.toString().contains("interactive")) // On ignore les tests interactifs ln2_fct
-                    .filter(p -> !p.toString().contains("ln2_fct")) // Temporaire pour sans objet
-                    .filter(p -> !p.toString().contains("doc")) // Temporaire pour sans objet
                     .forEach(MakeWitnessCodeGen::generate);
         } else {
             generate(root);
@@ -114,8 +105,16 @@ public class MakeWitnessCodeGen {
         pb.redirectOutput(new File(resPath));
 
         Process p = pb.start();
-        boolean finished = p.waitFor(5, TimeUnit.SECONDS);
 
+        if (assPath.contains("interactive")) {
+            String dummyInput = assPath.toLowerCase().contains("read_float") ? "3.14\n" : "42\n";
+            try (OutputStream os = p.getOutputStream()) {
+                os.write(dummyInput.getBytes());
+                os.flush();
+            }
+        }
+
+        boolean finished = p.waitFor(5, TimeUnit.SECONDS);
         if (!finished) {
             p.destroy();
             try (PrintWriter writer = new PrintWriter(new FileOutputStream(resPath, true))) {

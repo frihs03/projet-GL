@@ -1,0 +1,5 @@
+//Description : La classe super n'est pas défini ; regle 1.3
+// Resultats :
+// Erreur contextuelle
+// Ligne <5> : <la classe mère B est inconnue>
+class A extends B {} 

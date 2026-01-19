@@ -1,0 +1,18 @@
+// Description:
+//    Appel d'une méthode void sans argument.
+//
+// Resultats:
+//    Hello from A
+//    Back in Main
+
+class A {
+    void hello() {
+        println("Hello from A");
+    }
+}
+
+{
+    A a = new A();
+    a.hello();
+    println("Back in Main");
+}

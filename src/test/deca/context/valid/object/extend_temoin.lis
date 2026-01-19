@@ -1,0 +1,17 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 2 elements]
+   |  []> [2, 0] DeclClass
+   |  ||  +> [2, 6] Identifier (A)
+   |  ||  |  definition: type defined at [2, 6], type=A
+   |  ||  +> [2, 8] Identifier (Object)
+   |  ||  |  definition: type (builtin), type=Object
+   |  ||  +> [3, 0] ListDeclField [List with 0 elements]
+   |  ||  `> [3, 0] ListDeclMethod [List with 0 elements]
+   |  []> [4, 0] DeclClass
+   |      +> [4, 6] Identifier (B)
+   |      |  definition: type defined at [4, 6], type=B
+   |      +> [4, 16] Identifier (A)
+   |      |  definition: type defined at [2, 6], type=A
+   |      +> [6, 0] ListDeclField [List with 0 elements]
+   |      `> [6, 0] ListDeclMethod [List with 0 elements]
+   `> EmptyMain

@@ -1,0 +1,7 @@
+//Description : une variable ne peut pas etre de type void : regle 3.17
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <impossible de déclarer une variable de type void> 
+{
+    void x; 
+}

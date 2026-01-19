@@ -1,0 +1,7 @@
+//Description : utilisation de 2 attributs de meme nom ; erreur contextuelle  ; Règle 3.17
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <L'identificateur x est déjà défini dans cette classe comme un champ> 
+class A {
+    int x,x ;
+}

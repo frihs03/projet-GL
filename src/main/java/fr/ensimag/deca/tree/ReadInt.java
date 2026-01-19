@@ -1,5 +1,6 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.codegen.LabelErrors;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
@@ -35,7 +36,7 @@ public class ReadInt extends AbstractReadExpr {
         compiler.addInstruction(new RINT());
 
         if (!compiler.getCompilerOptions().getNoCheck()) {
-            compiler.addInstruction(new BOV(new Label("io_error")));
+            compiler.addInstruction(new BOV(LabelErrors.IO_ERROR));
         }
 
         compiler.addInstruction(new LOAD(Register.R1, register));

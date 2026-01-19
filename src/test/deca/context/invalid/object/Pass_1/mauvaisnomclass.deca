@@ -1,0 +1,7 @@
+//Description : utilisation de int comme nom de type ; erreur contextuellement ; Règle 1.3 
+// Resultats :
+// Erreur contextuelle
+// Ligne <5> : <la classe int est déjà définie>
+class int {
+    
+}

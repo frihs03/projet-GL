@@ -1,0 +1,11 @@
+//Description : utilisation de champ protected dans une sous classe
+
+class A {
+    protected int x=1;
+}
+
+class B extends A{
+    void m(){
+        println(x) ;
+    }
+}

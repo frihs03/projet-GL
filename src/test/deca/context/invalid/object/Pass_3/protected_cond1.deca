@@ -1,0 +1,13 @@
+//Description : héritage des champs protected
+// Resultats :
+// Erreur contextuelle
+// Ligne <11> : <On ne peut pas accèder à un champs de visibilité protected si les classes ne sont pas liées> 
+class A {
+    protected int x ;
+}
+
+class B extends A {
+    int get(A a) {
+        return a.x ;
+    }
+}

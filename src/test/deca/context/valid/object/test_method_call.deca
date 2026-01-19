@@ -1,0 +1,16 @@
+// Description:
+//    Vérifie la décoration d'un appel de méthode simple.
+//
+// Resultats:
+//    Arbre décoré sans erreur.
+
+class A {
+    void hello() {
+        println("Hello");
+    }
+}
+
+{
+    A a = new A();
+    a.hello();
+}

@@ -1,0 +1,21 @@
+// Description:
+//    Test d'initialisation en cascade via héritage
+//
+// Resultats:
+//    Compilation OK
+
+class A {
+    int x = 1;
+}
+
+class B extends A {
+    int y = 2;
+}
+
+class C extends B {
+    int z = 3;
+}
+
+{
+    println("Init héritage OK");
+}

@@ -1,0 +1,5 @@
+//Description : utilisation de class non definie ; erreur contextuelle non syntaxique 
+class A {}
+{
+    B a = new B ();
+}

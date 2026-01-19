@@ -1,0 +1,10 @@
+//DEscription : return de type different ; erreur contextuelle ; Règle 3.28
+// Resultats :
+// Erreur contextuelle
+// Ligne <8> : <on ne peut pas retourner un type void > 
+class A {
+    void methode () {
+        int x;
+        return x;
+    }
+}

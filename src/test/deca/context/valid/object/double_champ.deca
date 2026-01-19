@@ -1,0 +1,8 @@
+//Description : écraser un field dans une sous classe 
+class A {
+    int x;
+}
+class B extends A{
+    float x;
+    int y;
+}

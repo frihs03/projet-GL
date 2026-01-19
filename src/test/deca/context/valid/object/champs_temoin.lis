@@ -1,0 +1,16 @@
+`> [3, 0] Program
+   +> [3, 0] ListDeclClass [List with 1 elements]
+   |  []> [3, 0] DeclClass
+   |      +> [3, 6] Identifier (A)
+   |      |  definition: type defined at [3, 6], type=A
+   |      +> [3, 8] Identifier (Object)
+   |      |  definition: type (builtin), type=Object
+   |      +> [4, 4] ListDeclField [List with 1 elements]
+   |      |  []> [4, 8] [visibility=PUBLIC] DeclField
+   |      |      +> [4, 4] Identifier (int)
+   |      |      |  definition: type (builtin), type=int
+   |      |      +> [4, 8] Identifier (x)
+   |      |      |  definition: field defined at [4, 8], type=int
+   |      |      `> NoInitialization
+   |      `> [4, 4] ListDeclMethod [List with 0 elements]
+   `> EmptyMain

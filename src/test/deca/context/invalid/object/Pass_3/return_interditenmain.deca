@@ -1,0 +1,7 @@
+//Description : this est interdit dans main : régle 3.24
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <return type ne doit pas etre utilise en main > 
+{
+    return 1;
+}

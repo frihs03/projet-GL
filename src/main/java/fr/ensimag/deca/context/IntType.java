@@ -22,6 +22,9 @@ public class IntType extends Type {
 
     @Override
     public boolean sameType(Type otherType) {
+        if (otherType == null){
+            return false;
+        }
         return otherType.isInt();
     }
 

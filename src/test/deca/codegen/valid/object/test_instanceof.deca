@@ -1,0 +1,40 @@
+// Description :
+//    Vérification de l'opérateur instanceof.
+//    Teste la remontée de la hiérarchie (B est un A), les classes
+//    non liées (A n'est pas un C) et le comportement de null.
+//
+// Resultats :
+//    B instance of A: OK
+//    A instance of B: FALSE OK
+//    null instance of A: FALSE OK
+//
+// Historique :
+//    cree le 14/01/2026
+
+class A {}
+class B extends A {}
+class C {}
+
+{
+    A a = new A();
+    B b = new B();
+    C c = new C();
+
+    if (b instanceof A) {
+        println("B instance of A: OK");
+    } else {
+        println("B instance of A: FAILURE");
+    }
+
+    if (a instanceof B) {
+        println("A instance of B: FAILURE");
+    } else {
+        println("A instance of B: FALSE OK");
+    }
+
+    if (null instanceof A) {
+        println("null instance of A: FAILURE");
+    } else {
+        println("null instance of A: FALSE OK");
+    }
+}

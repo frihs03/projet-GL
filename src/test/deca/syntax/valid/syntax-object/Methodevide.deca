@@ -1,0 +1,4 @@
+//Description : declaration de méthode sans return 
+class A {
+    int methode (){}
+}

@@ -1,0 +1,28 @@
+// Description :
+//    Test de débordement de pile lors de la déclaration des variables.
+//    Ce test doit déclencher l'erreur "stack_overflow" gérée par le compilateur (TSTO).
+//    À lancer avec une pile très petite : ima -p 10
+//
+// Resultats :
+//    Si ce message s'affiche, le TSTO n'a pas fonctionné.
+//
+// Historique :
+//    cree le 13/01/2026
+
+{
+    // On déclare assez de variables pour saturer une pile de taille 5
+    // Chaque int prend 1 mot.
+    int v1;
+    int v2;
+    int v3;
+    int v4;
+    int v5;
+    int v6;
+    int v7;
+    int v8;
+    int v9;
+    int v10;
+    int v11;
+
+    println("Si ce message s'affiche, le TSTO n'a pas fonctionné.");
+}

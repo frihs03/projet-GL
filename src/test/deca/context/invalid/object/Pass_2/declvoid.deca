@@ -1,0 +1,7 @@
+//Description : On ne peut pas déclarer un field de type void ; regle 2.5
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <un champ ne peut pas être de type Void>
+class A {
+    void x ;
+}

@@ -1,0 +1,12 @@
+//Description : utilisation de protected sans heritage : erreur contextuelle ; Règle 3.66
+// Resultats :
+// Erreur contextuelle
+// Ligne <11> : <On ne peut pas accèder à un champs de visibilité protected dans le main> 
+
+class A {
+    protected int x;
+}
+{
+    A a= new A ();
+    a.x;
+}

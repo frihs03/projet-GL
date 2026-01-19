@@ -1,0 +1,9 @@
+//Description : type de return incompatible
+// Resultats :
+// Erreur contextuelle
+// Ligne <7> : <identificateur non déclaré> 
+class A{
+    string f(){
+        return true;
+    }
+}

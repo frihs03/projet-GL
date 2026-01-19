@@ -1,0 +1,9 @@
+//Description : methode avec type de retour invalid
+// Resultats :
+// Erreur contextuelle
+// Ligne <7> : <Type incompatible : impossible de convertir float en int > 
+class A {
+    int methode(){
+        return 5.5;
+    }
+}

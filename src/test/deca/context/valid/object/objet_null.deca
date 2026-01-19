@@ -1,0 +1,8 @@
+//Description : Initialization d'objet null
+class A {
+
+}
+
+class B {
+    A a = null ;
+}

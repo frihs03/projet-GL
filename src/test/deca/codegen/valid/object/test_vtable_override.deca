@@ -1,0 +1,25 @@
+// Description:
+//    Test de redéfinition de méthode
+//
+// Resultats:
+//    B.m
+//    B.m
+
+class A {
+    void m() {
+        println("A.m");
+    }
+}
+
+class B extends A {
+    void m() {
+        println("B.m");
+    }
+}
+
+{
+    B b = new B();
+    A c = new B();
+    b.m();
+    c.m();
+}

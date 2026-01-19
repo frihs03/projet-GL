@@ -1,0 +1,4 @@
+//Description : utlisation de methode ASM 
+class A {
+    int methode ( ) asm ("LOAD R1,R2");
+}

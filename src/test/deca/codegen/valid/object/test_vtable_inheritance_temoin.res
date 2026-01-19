@@ -1,0 +1,1 @@
+Héritage A -> B OK

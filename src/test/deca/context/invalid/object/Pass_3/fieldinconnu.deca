@@ -1,0 +1,11 @@
+//Description : utilisation de field inconnu 
+// Resultats :
+// Erreur contextuelle
+// Ligne <10> : <identificateur non déclaré> 
+class A {
+
+}
+{
+A a= new A ();
+a.x;
+}

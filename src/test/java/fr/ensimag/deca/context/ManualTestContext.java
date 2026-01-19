@@ -29,10 +29,12 @@ public class ManualTestContext {
         if (prog != null) {
             try {
                 prog.verifyProgram(compiler);
-                prog.prettyPrint(System.out);
+                assert(prog.checkAllLocations());
+                assert(prog.checkAllDecorations());
             } catch (LocationException e) {
                 e.display(System.err);
             }
+            prog.prettyPrint(System.out);
         }
     }
 }

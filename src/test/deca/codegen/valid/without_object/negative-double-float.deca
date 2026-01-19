@@ -1,0 +1,10 @@
+// Description :
+// test d'affectation de flottants avec double moins
+//
+// Resultats :
+// 5.00000e-01
+{
+    float x;
+    x=--0.5;
+    println(x);
+}

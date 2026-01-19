@@ -1,0 +1,7 @@
+//Description : entier initialisé comme null
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <Type incompatible : impossible de convertir null en int> 
+{
+    int a = null;
+}

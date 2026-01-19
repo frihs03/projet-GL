@@ -1,0 +1,11 @@
+//Description ; appel a l'attribut en tant que methode ;erreur contextuelle
+// Resultats :
+// Erreur contextuelle
+// Ligne <10> : <L'identificateur x n'est pas une méthode> 
+class A { 
+    int x;
+}
+{
+    A a = new A ();
+    a.x();
+}

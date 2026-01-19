@@ -1,0 +1,10 @@
+//Description : héritage des champs protected
+class A {
+    protected int x ;
+}
+
+class B extends A {
+    int get(B b) {
+        return b.x ;
+    }
+}

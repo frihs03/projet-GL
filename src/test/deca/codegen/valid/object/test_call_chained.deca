@@ -1,0 +1,22 @@
+// Description:
+//    Appels de méthodes chaînés.
+//
+// Resultats:
+//    Final value: 10
+
+class Counter {
+    int val = 0;
+    Counter increment() {
+        val = val + 1;
+        return this;
+    }
+    void printVal() {
+        println("Final value: ", val);
+    }
+}
+
+{
+    Counter c = new Counter();
+    // c.increment() renvoie 'this', sur lequel on appelle à nouveau increment()
+    c.increment().increment().increment().increment().increment().increment().increment().increment().increment().increment().printVal();
+}

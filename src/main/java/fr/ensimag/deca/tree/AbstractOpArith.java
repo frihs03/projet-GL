@@ -1,5 +1,6 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.codegen.LabelErrors;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
@@ -35,14 +36,17 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
 
         if (leftType.isFloat() && rightType.isInt()) {
             AbstractExpr convRight = new ConvFloat(getRightOperand());
+            convRight.setLocation(getRightOperand().getLocation());
             convRight.verifyExpr(compiler, localEnv, currentClass);
             setRightOperand(convRight);
+
 
             setType(compiler.environmentType.FLOAT);
             return compiler.environmentType.FLOAT;
 
         } else if (leftType.isInt() && rightType.isFloat()) {
             AbstractExpr convLeft = new ConvFloat(getLeftOperand());
+            convLeft.setLocation(getRightOperand().getLocation());
             convLeft.verifyExpr(compiler, localEnv, currentClass);
             setLeftOperand(convLeft);
 
@@ -73,12 +77,11 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
     /**
      * Génère l'instruction de branchement en cas d'overflow.
      * @param compiler Le compilateur
-     * @param errorLabelName Le nom du label vers lequel sauter (ex: "arithmetic_overflow")
+     * @param errorLabel Le label vers lequel sauter (ex: "arithmetic_overflow")
      */
-    protected void checkOverflow(DecacCompiler compiler, String errorLabelName) {
+    protected void checkOverflow(DecacCompiler compiler, Label errorLabel) {
         if (!compiler.getCompilerOptions().getNoCheck()) {
-            compiler.addInstruction(new BOV(
-                    new Label(errorLabelName)));
+            compiler.addInstruction(new BOV(errorLabel));
         }
     }
 
@@ -88,7 +91,7 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
      */
     protected void checkFloatOverflow(DecacCompiler compiler) {
         if (getType().isFloat() && !compiler.getCompilerOptions().getNoCheck()) {
-            checkOverflow(compiler, "arithmetic_overflow");
+            checkOverflow(compiler, LabelErrors.ARITH_OVERFLOW);
         }
     }
 }

@@ -1,0 +1,4 @@
+//Description : declaration d'une méthode 
+class A{
+    void methode(){}
+}

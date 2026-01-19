@@ -1,0 +1,27 @@
+// Description:
+//    Test combiné : Héritage + Appels + Spilling.
+//
+// Resultats:
+//    42
+class Mother {
+    int getBase() {
+        return 2;
+    }
+}
+
+class Daughter extends Mother {
+    int x = 10;
+
+    int compute(int a) {
+        // Un calcul complexe pour forcer le spilling (avec -r 4)
+        int temp = a + (x + (x + (x + x)));
+
+        // Appel d'une méthode héritée (this.getBase() implicite)
+        return temp + getBase();
+    }
+}
+
+{
+    Daughter d = new Daughter();
+    println(d.compute(0));
+}

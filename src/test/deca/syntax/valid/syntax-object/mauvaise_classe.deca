@@ -1,0 +1,4 @@
+//Descriptions : utilisation de int comme nom de classe doit etre accepté syntaxiquement 
+{
+    int x= new int ();
+}

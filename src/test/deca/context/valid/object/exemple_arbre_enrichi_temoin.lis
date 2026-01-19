@@ -1,0 +1,84 @@
+`> [1, 0] Program
+   +> [1, 0] ListDeclClass [List with 1 elements]
+   |  []> [1, 0] DeclClass
+   |      +> [1, 6] Identifier (A)
+   |      |  definition: type defined at [1, 6], type=A
+   |      +> [1, 8] Identifier (Object)
+   |      |  definition: type (builtin), type=Object
+   |      +> [2, 4] ListDeclField [List with 1 elements]
+   |      |  []> [2, 18] [visibility=PROTECTED] DeclField
+   |      |      +> [2, 14] Identifier (int)
+   |      |      |  definition: type (builtin), type=int
+   |      |      +> [2, 18] Identifier (x)
+   |      |      |  definition: field defined at [2, 18], type=int
+   |      |      `> NoInitialization
+   |      `> [2, 4] ListDeclMethod [List with 2 elements]
+   |         []> [3, 8] DeclMethod
+   |         ||  +> [3, 4] Identifier (int)
+   |         ||  |  definition: type (builtin), type=int
+   |         ||  +> [3, 8] Identifier (getX)
+   |         ||  |  definition: method defined at [3, 8], type=int
+   |         ||  +> [3, 13] ListDeclParam [List with 0 elements]
+   |         ||  `> MethodBody
+   |         ||     +> [4, 8] ListDeclVar [List with 0 elements]
+   |         ||     `> [4, 8] ListInst [List with 1 elements]
+   |         ||        []> [4, 8] Return
+   |         ||            +> [4, 15] Identifier (x)
+   |         ||            |  definition: field defined at [2, 18], type=int
+   |         []> [6, 9] DeclMethod
+   |             +> [6, 4] Identifier (void)
+   |             |  definition: type (builtin), type=void
+   |             +> [6, 9] Identifier (setX)
+   |             |  definition: method defined at [6, 9], type=void
+   |             +> [6, 14] ListDeclParam [List with 1 elements]
+   |             |  []> [6, 14] DeclParam
+   |             |      +> [6, 14] Identifier (int)
+   |             |      |  definition: type (builtin), type=int
+   |             |      `> [6, 18] Identifier (x)
+   |             |         definition: parameter defined at [6, 18], type=int
+   |             `> MethodBody
+   |                +> [7, 8] ListDeclVar [List with 0 elements]
+   |                `> [7, 8] ListInst [List with 1 elements]
+   |                   []> [7, 8] Assign
+   |                       type: int
+   |                       +> [7, 12] Selection
+   |                       |  type: int
+   |                       |  +> [7, 8] This (false)
+   |                       |  |  type: A
+   |                       |  `> [7, 13] Identifier (x)
+   |                       |     definition: field defined at [2, 18], type=int
+   |                       `> [7, 17] Identifier (x)
+   |                          definition: parameter defined at [6, 18], type=int
+   `> [11, 0] Main
+      +> [12, 4] ListDeclVar [List with 1 elements]
+      |  []> [12, 6] DeclVar
+      |      +> [12, 4] Identifier (A)
+      |      |  definition: type defined at [1, 6], type=A
+      |      +> [12, 6] Identifier (a)
+      |      |  definition: variable defined at [12, 6], type=A
+      |      `> [12, 8] Initialization
+      |         `> [12, 10] New
+      |            type: A
+      |            +> [12, 14] Identifier (A)
+      |            |  definition: type defined at [1, 6], type=A
+      `> [13, 4] ListInst [List with 2 elements]
+         []> [13, 4] MethodCall
+         ||  type: void
+         ||  +> [13, 4] Identifier (a)
+         ||  |  definition: variable defined at [12, 6], type=A
+         ||  +> [13, 6] Identifier (setX)
+         ||  |  definition: method defined at [6, 9], type=void
+         ||  `> [13, 11] ListExpr [List with 1 elements]
+         ||     []> [13, 11] Int (1)
+         ||         type: int
+         []> [14, 4] Println
+             `> [14, 12] ListExpr [List with 2 elements]
+                []> [14, 12] StringLiteral ("a.getX() = ")
+                ||  type: string
+                []> [14, 34] MethodCall
+                    type: int
+                    +> [14, 28] Identifier (a)
+                    |  definition: variable defined at [12, 6], type=A
+                    +> [14, 30] Identifier (getX)
+                    |  definition: method defined at [3, 8], type=int
+                    `> [14, 35] ListExpr [List with 0 elements]

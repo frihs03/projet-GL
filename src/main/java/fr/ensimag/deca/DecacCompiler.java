@@ -1,5 +1,6 @@
 package fr.ensimag.deca;
 
+import fr.ensimag.deca.codegen.CodeGenHelper;
 import fr.ensimag.deca.codegen.LabelGenerator;
 import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.EnvironmentType;
@@ -8,6 +9,7 @@ import fr.ensimag.deca.syntax.DecaParser;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.deca.tree.AbstractExpr;
 import fr.ensimag.deca.tree.AbstractProgram;
 import fr.ensimag.deca.tree.LocationException;
 import fr.ensimag.ima.pseudocode.*;
@@ -17,6 +19,10 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.instructions.POP;
+import fr.ensimag.ima.pseudocode.instructions.PUSH;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.apache.log4j.Logger;
@@ -34,9 +40,9 @@ import org.apache.log4j.Logger;
  * compiler.addInstruction() instead of compiler.getProgram().addInstruction()).
  *
  * @author gl17
- * @date 01/01/2026
  */
 public class DecacCompiler {
+
     private static final Logger LOG = Logger.getLogger(DecacCompiler.class);
     
     /**
@@ -45,7 +51,23 @@ public class DecacCompiler {
     private static final String nl = System.getProperty("line.separator", "\n");
     private final RegisterManager regM = new RegisterManager();
     private final LabelGenerator labelGenerator = new LabelGenerator();
+    private Label currentReturnLabel;
+    private final CodeGenHelper codeGenHelper = new CodeGenHelper(this);
 
+    // NOUVEAU : Pour gérer l'offset des variables globales après les VTables
+    private int nextGlobalOffset = 1; // 1 par défaut (si pas d'objet, on commence à 1(GB))
+
+    public int getNextGlobalOffset() {
+        return nextGlobalOffset;
+    }
+
+    public void setNextGlobalOffset(int nextGlobalOffset) {
+        this.nextGlobalOffset = nextGlobalOffset;
+    }
+
+    public CodeGenHelper getCodeGenHelper() {
+        return codeGenHelper;
+    }
 
     public RegisterManager getRegM() {
         return regM;
@@ -58,6 +80,14 @@ public class DecacCompiler {
         super();
         this.compilerOptions = compilerOptions;
         this.source = source;
+    }
+
+    public void setCurrentReturnLabel(Label label) {
+        this.currentReturnLabel = label;
+    }
+
+    public Label getCurrentReturnLabel() {
+        return this.currentReturnLabel;
     }
 
     /**
@@ -140,7 +170,7 @@ public class DecacCompiler {
     /**
      * The main program. Every instruction generated will eventually end up here.
      */
-    private final IMAProgram program = new IMAProgram();
+    private IMAProgram program = new IMAProgram();
  
 
     /** The global environment for types (and the symbolTable) */
@@ -154,6 +184,46 @@ public class DecacCompiler {
     public SymbolTable getSymbolTable(){
         return symbolTable;
     }
+
+    /**
+     * Temporarily replaces the current assembly program buffer with a new one.
+     * <p>
+     * This method is a core architectural utility designed for <b>instruction buffering</b>.
+     * It allows the compiler to redirect the generated assembly flow to a temporary
+     * {@link IMAProgram} instead of the main output file.
+     * </p>
+     * <p>
+     * <b>Rationale:</b> In the IMA abstract machine, certain instructions such as {@code TSTO}
+     * (stack reservation) or {@code PUSH} (register preservation) must be placed at the
+     * very beginning of a code block (Main, Method, or Init). However, the exact values for
+     * these instructions are only known <i>after</i> the entire body of the block has been
+     * generated.
+     * </p>
+     * <p>
+     * <b>Usage Pattern:</b>
+     * <ol>
+     *   <li>Call {@code swapProgram(new IMAProgram())} to start buffering.</li>
+     *   <li>Generate the body of the block (instructions will be stored in the buffer).</li>
+     *   <li>Call {@code swapProgram(original)} to restore the main flow.</li>
+     *   <li>Generate the prologue (TSTO, PUSH) in the main flow using the statistics collected.</li>
+     *   <li>Append the buffer to the main flow using {@link #appendToCurrentProgram(IMAProgram)}.</li>
+     * </ol>
+     * </p>
+     *
+     * @param newProgram The new {@link IMAProgram} instance to use as the current instruction buffer.
+     * @return The previous {@link IMAProgram} instance, which must be restored later to ensure code continuity.
+     * @author gl17
+     */
+    public IMAProgram swapProgram(IMAProgram newProgram) {
+        IMAProgram old = this.program;
+        this.program = newProgram;
+        return old;
+    }
+
+    public void appendToCurrentProgram(IMAProgram other) {
+        this.program.append(other);
+    }
+
     /**
      * Run the compiler (parse source file, generate code)
      *
@@ -219,6 +289,8 @@ public class DecacCompiler {
             return true;
         }
 
+        assert(prog.checkAllLocations());
+
         if (compilerOptions.getParse()){
             prog.decompile(out);
             return false;
@@ -277,5 +349,6 @@ public class DecacCompiler {
         parser.setDecacCompiler(this);
         return parser.parseProgramAndManageErrors(err);
     }
+
 
 }

@@ -1,0 +1,5 @@
+//Description : test de l'utilisation new 
+class A { }
+{
+    A a = new A ();
+}

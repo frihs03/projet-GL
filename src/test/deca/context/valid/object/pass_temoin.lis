@@ -1,0 +1,108 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 3 elements]
+   |  []> [2, 0] DeclClass
+   |  ||  +> [2, 6] Identifier (A)
+   |  ||  |  definition: type defined at [2, 6], type=A
+   |  ||  +> [2, 7] Identifier (Object)
+   |  ||  |  definition: type (builtin), type=Object
+   |  ||  +> [3, 4] ListDeclField [List with 1 elements]
+   |  ||  |  []> [3, 6] [visibility=PUBLIC] DeclField
+   |  ||  |      +> [3, 4] Identifier (B)
+   |  ||  |      |  definition: type defined at [6, 6], type=B
+   |  ||  |      +> [3, 6] Identifier (b)
+   |  ||  |      |  definition: field defined at [3, 6], type=B
+   |  ||  |      `> NoInitialization
+   |  ||  `> [3, 4] ListDeclMethod [List with 0 elements]
+   |  []> [6, 0] DeclClass
+   |  ||  +> [6, 6] Identifier (B)
+   |  ||  |  definition: type defined at [6, 6], type=B
+   |  ||  +> [6, 7] Identifier (Object)
+   |  ||  |  definition: type (builtin), type=Object
+   |  ||  +> [7, 4] ListDeclField [List with 1 elements]
+   |  ||  |  []> [7, 6] [visibility=PUBLIC] DeclField
+   |  ||  |      +> [7, 4] Identifier (A)
+   |  ||  |      |  definition: type defined at [2, 6], type=A
+   |  ||  |      +> [7, 6] Identifier (a)
+   |  ||  |      |  definition: field defined at [7, 6], type=A
+   |  ||  |      `> NoInitialization
+   |  ||  `> [7, 4] ListDeclMethod [List with 0 elements]
+   |  []> [10, 0] DeclClass
+   |      +> [10, 6] Identifier (Parcours)
+   |      |  definition: type defined at [10, 6], type=Parcours
+   |      +> [10, 15] Identifier (Object)
+   |      |  definition: type (builtin), type=Object
+   |      +> [11, 4] ListDeclField [List with 0 elements]
+   |      `> [11, 4] ListDeclMethod [List with 2 elements]
+   |         []> [11, 9] DeclMethod
+   |         ||  +> [11, 4] Identifier (void)
+   |         ||  |  definition: type (builtin), type=void
+   |         ||  +> [11, 9] Identifier (ParcoursA)
+   |         ||  |  definition: method defined at [11, 9], type=void
+   |         ||  +> [11, 19] ListDeclParam [List with 1 elements]
+   |         ||  |  []> [11, 19] DeclParam
+   |         ||  |      +> [11, 19] Identifier (A)
+   |         ||  |      |  definition: type defined at [2, 6], type=A
+   |         ||  |      `> [11, 21] Identifier (a)
+   |         ||  |         definition: parameter defined at [11, 21], type=A
+   |         ||  `> MethodBody
+   |         ||     +> [12, 8] ListDeclVar [List with 0 elements]
+   |         ||     `> [12, 8] ListInst [List with 1 elements]
+   |         ||        []> [12, 8] IfThenElse
+   |         ||            +> [12, 12] NotEquals
+   |         ||            |  type: boolean
+   |         ||            |  +> [12, 12] Identifier (a)
+   |         ||            |  |  definition: parameter defined at [11, 21], type=A
+   |         ||            |  `> [12, 17] Null
+   |         ||            |     type: null
+   |         ||            +> [13, 11] ListInst [List with 1 elements]
+   |         ||            |  []> [13, 11] MethodCall
+   |         ||            |      type: void
+   |         ||            |      +> [13, 11] This (true)
+   |         ||            |      |  type: Parcours
+   |         ||            |      +> [13, 11] Identifier (ParcoursB)
+   |         ||            |      |  definition: method defined at [16, 9], type=void
+   |         ||            |      `> [13, 21] ListExpr [List with 1 elements]
+   |         ||            |         []> [13, 22] Selection
+   |         ||            |             type: B
+   |         ||            |             +> [13, 21] Identifier (a)
+   |         ||            |             |  definition: parameter defined at [11, 21], type=A
+   |         ||            |             `> [13, 23] Identifier (b)
+   |         ||            |                definition: field defined at [3, 6], type=B
+   |         ||            `> ListInst [List with 0 elements]
+   |         []> [16, 9] DeclMethod
+   |             +> [16, 4] Identifier (void)
+   |             |  definition: type (builtin), type=void
+   |             +> [16, 9] Identifier (ParcoursB)
+   |             |  definition: method defined at [16, 9], type=void
+   |             +> [16, 19] ListDeclParam [List with 1 elements]
+   |             |  []> [16, 19] DeclParam
+   |             |      +> [16, 19] Identifier (B)
+   |             |      |  definition: type defined at [6, 6], type=B
+   |             |      `> [16, 21] Identifier (b)
+   |             |         definition: parameter defined at [16, 21], type=B
+   |             `> MethodBody
+   |                +> [17, 8] ListDeclVar [List with 0 elements]
+   |                `> [17, 8] ListInst [List with 1 elements]
+   |                   []> [17, 8] IfThenElse
+   |                       +> [17, 12] NotEquals
+   |                       |  type: boolean
+   |                       |  +> [17, 12] Identifier (b)
+   |                       |  |  definition: parameter defined at [16, 21], type=B
+   |                       |  `> [17, 17] Null
+   |                       |     type: null
+   |                       +> [18, 12] ListInst [List with 1 elements]
+   |                       |  []> [18, 12] MethodCall
+   |                       |      type: void
+   |                       |      +> [18, 12] This (true)
+   |                       |      |  type: Parcours
+   |                       |      +> [18, 12] Identifier (ParcoursA)
+   |                       |      |  definition: method defined at [11, 9], type=void
+   |                       |      `> [18, 22] ListExpr [List with 1 elements]
+   |                       |         []> [18, 23] Selection
+   |                       |             type: A
+   |                       |             +> [18, 22] Identifier (b)
+   |                       |             |  definition: parameter defined at [16, 21], type=B
+   |                       |             `> [18, 24] Identifier (a)
+   |                       |                definition: field defined at [7, 6], type=A
+   |                       `> ListInst [List with 0 elements]
+   `> EmptyMain

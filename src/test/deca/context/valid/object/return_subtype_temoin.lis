@@ -1,0 +1,67 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 4 elements]
+   |  []> [2, 0] DeclClass
+   |  ||  +> [2, 6] Identifier (A)
+   |  ||  |  definition: type defined at [2, 6], type=A
+   |  ||  +> [2, 8] Identifier (Object)
+   |  ||  |  definition: type (builtin), type=Object
+   |  ||  +> [3, 0] ListDeclField [List with 0 elements]
+   |  ||  `> [3, 0] ListDeclMethod [List with 0 elements]
+   |  []> [5, 0] DeclClass
+   |  ||  +> [5, 6] Identifier (B)
+   |  ||  |  definition: type defined at [5, 6], type=B
+   |  ||  +> [5, 16] Identifier (A)
+   |  ||  |  definition: type defined at [2, 6], type=A
+   |  ||  +> [6, 0] ListDeclField [List with 0 elements]
+   |  ||  `> [6, 0] ListDeclMethod [List with 0 elements]
+   |  []> [8, 0] DeclClass
+   |  ||  +> [8, 6] Identifier (C)
+   |  ||  |  definition: type defined at [8, 6], type=C
+   |  ||  +> [8, 8] Identifier (Object)
+   |  ||  |  definition: type (builtin), type=Object
+   |  ||  +> [9, 2] ListDeclField [List with 0 elements]
+   |  ||  `> [9, 2] ListDeclMethod [List with 1 elements]
+   |  ||     []> [9, 4] DeclMethod
+   |  ||         +> [9, 2] Identifier (A)
+   |  ||         |  definition: type defined at [2, 6], type=A
+   |  ||         +> [9, 4] Identifier (f)
+   |  ||         |  definition: method defined at [9, 4], type=A
+   |  ||         +> [9, 6] ListDeclParam [List with 0 elements]
+   |  ||         `> MethodBody
+   |  ||            +> [10, 4] ListDeclVar [List with 1 elements]
+   |  ||            |  []> [10, 6] DeclVar
+   |  ||            |      +> [10, 4] Identifier (A)
+   |  ||            |      |  definition: type defined at [2, 6], type=A
+   |  ||            |      +> [10, 6] Identifier (a)
+   |  ||            |      |  definition: variable defined at [10, 6], type=A
+   |  ||            |      `> NoInitialization
+   |  ||            `> [11, 4] ListInst [List with 1 elements]
+   |  ||               []> [11, 4] Return
+   |  ||                   +> [11, 11] Identifier (a)
+   |  ||                   |  definition: variable defined at [10, 6], type=A
+   |  []> [16, 0] DeclClass
+   |      +> [16, 6] Identifier (D)
+   |      |  definition: type defined at [16, 6], type=D
+   |      +> [16, 16] Identifier (C)
+   |      |  definition: type defined at [8, 6], type=C
+   |      +> [17, 4] ListDeclField [List with 0 elements]
+   |      `> [17, 4] ListDeclMethod [List with 1 elements]
+   |         []> [17, 6] DeclMethod
+   |             +> [17, 4] Identifier (B)
+   |             |  definition: type defined at [5, 6], type=B
+   |             +> [17, 6] Identifier (f)
+   |             |  definition: method defined at [17, 6], type=B
+   |             +> [17, 8] ListDeclParam [List with 0 elements]
+   |             `> MethodBody
+   |                +> [18, 8] ListDeclVar [List with 1 elements]
+   |                |  []> [18, 10] DeclVar
+   |                |      +> [18, 8] Identifier (B)
+   |                |      |  definition: type defined at [5, 6], type=B
+   |                |      +> [18, 10] Identifier (b)
+   |                |      |  definition: variable defined at [18, 10], type=B
+   |                |      `> NoInitialization
+   |                `> [19, 8] ListInst [List with 1 elements]
+   |                   []> [19, 8] Return
+   |                       +> [19, 15] Identifier (b)
+   |                       |  definition: variable defined at [18, 10], type=B
+   `> EmptyMain

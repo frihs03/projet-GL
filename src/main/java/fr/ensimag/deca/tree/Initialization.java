@@ -63,8 +63,9 @@ public class Initialization extends AbstractInitialization {
 
     @Override
     protected void codeGenInit(DecacCompiler compiler, DAddr addr) {
-        AbstractExpr expr = this.getExpression();
-        expr.codeGenExpr(compiler, Register.R0);
-        compiler.addInstruction(new STORE(Register.R0, addr));
+        compiler.getCodeGenHelper().evalAndStore(
+                expression::codeGenExpr,
+                addr
+        );
     }
 }

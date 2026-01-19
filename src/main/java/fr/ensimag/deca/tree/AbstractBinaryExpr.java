@@ -112,23 +112,11 @@ public abstract class AbstractBinaryExpr extends AbstractExpr {
             return;
         }
 
-        GPRegister rightReg = compiler.getRegM().allocateRegister();
-
-        if (rightReg != null) {
-            rightExpr.codeGenExpr(compiler, rightReg);
-            this.mnemo(compiler, rightReg, leftReg);
-            compiler.getRegM().freeRegister(rightReg);
-
-        } else {
-            GPRegister r0 = Register.R0;
-            compiler.getRegM().incrementTempStack();
-            compiler.addInstruction(new PUSH(leftReg));
-            rightExpr.codeGenExpr(compiler, leftReg);
-            compiler.addInstruction(new LOAD(leftReg, r0));
-            compiler.addInstruction(new POP(leftReg));
-            compiler.getRegM().decrementTempStack();
-            this.mnemo(compiler, r0, leftReg);
-        }
+        compiler.getCodeGenHelper().evalBinaryOp(
+                rightExpr::codeGenExpr,
+                leftReg,
+                this::mnemo
+        );
     }
 
     /**

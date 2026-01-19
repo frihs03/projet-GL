@@ -20,6 +20,8 @@ import java.io.PrintStream;
 
 import fr.ensimag.ima.pseudocode.DAddr;
 import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
@@ -239,8 +241,22 @@ public class Identifier extends AbstractIdentifier {
 
     @Override
     protected void codeGenExpr(DecacCompiler compiler, GPRegister register) {
-        DAddr addr = getExpDefinition().getOperand();
-        compiler.addInstruction(new LOAD(addr, register));
+        ExpDefinition def = getExpDefinition();
+
+        if (def.isField()) {
+            // Cas d'un accès implicite à un champ (ex: println(val))
+            FieldDefinition fieldDef = (FieldDefinition) def;
+            int index = fieldDef.getIndex();
+
+            // On récupère l'adresse de l'objet courant 'this' (-2(LB))
+            compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), register));
+
+            // On charge la valeur du champ depuis l'objet
+            compiler.addInstruction(new LOAD(new RegisterOffset(index, register), register));
+        } else{
+            DAddr addr = getExpDefinition().getOperand();
+            compiler.addInstruction(new LOAD(addr, register));
+        }
 
     }
 

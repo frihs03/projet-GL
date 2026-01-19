@@ -1,0 +1,7 @@
+//Description : utilisation de selection sans identifiant
+class A {
+    int methode () {}
+}
+{
+    new A().();
+}

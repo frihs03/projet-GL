@@ -1,14 +1,13 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.codegen.LabelErrors;
+import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ClassDefinition;
-import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.Definition;
-import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.DAddr;
-import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
@@ -37,10 +36,37 @@ public class Assign extends AbstractBinaryExpr {
         AbstractLValue leftOp = this.getLeftOperand();
 
         if (leftOp instanceof Identifier id) {
-            DAddr addr = id.getExpDefinition().getOperand();
-            compiler.addInstruction(new STORE(register, addr));
+            ExpDefinition def = id.getExpDefinition();
+
+            if (def.isField()) {
+                // Cas : affectation d'un champ implicite (ex: val = 1)
+                FieldDefinition fieldDef = (FieldDefinition) def;
+                // On utilise executeWithManagedRegister pour avoir un registre temporaire pour 'this'
+                compiler.getCodeGenHelper().executeWithManagedRegister((comp, regThis) -> {
+                    // Charger 'this'
+                    comp.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), regThis));
+                    // Stocker la valeur (qui est dans registre) dans le champ
+                    comp.addInstruction(new STORE(register, new RegisterOffset(fieldDef.getIndex(), regThis)));
+                });
+            } else {
+                // Cas : variable locale ou paramètre
+                DAddr addr = def.getOperand();
+                compiler.addInstruction(new STORE(register, addr));
+            }
+        } else if (leftOp instanceof Selection selection) {
+            compiler.getCodeGenHelper().executeWithManagedRegister((comp, regObject) -> {
+                selection.getExpr().codeGenExpr(comp, regObject);
+
+                if (!comp.getCompilerOptions().getNoCheck()) {
+                    comp.addInstruction(new CMP(new NullOperand(), regObject));
+                    comp.addInstruction(new BEQ(LabelErrors.NULL_DEREFERENCE));
+                }
+
+                int fieldIndex = selection.getId().getFieldDefinition().getIndex();
+                comp.addInstruction(new STORE(register, new RegisterOffset(fieldIndex, regObject)));
+            });
         }
-        // TODO : Plus tard (Partie Objet), il faudra gérer le cas où leftOp est une Selection (a.x)
+
     }
 
     @Override

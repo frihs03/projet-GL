@@ -1,0 +1,17 @@
+// Description:
+//    Vérification de la récupération de la valeur de retour (registre R0).
+//
+// Resultats:
+//    Value: 42
+
+class Provider {
+    int getValue() {
+        return 42;
+    }
+}
+
+{
+    Provider p = new Provider();
+    int x = p.getValue();
+    println("Value: ", x);
+}

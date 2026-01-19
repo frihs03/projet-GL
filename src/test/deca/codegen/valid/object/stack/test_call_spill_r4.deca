@@ -1,0 +1,18 @@
+// Description:
+//    Test de robustesse : arguments complexes forçant le spilling.
+//    A compiler avec decac -r 4
+//
+// Resultats:
+//    Result: 9
+
+class Logic {
+    int compute(int a, int b) {
+        return a + b;
+    }
+}
+
+{
+    Logic l = new Logic();
+    int x = 1;
+    println("Result: ", l.compute( (x + (x + (x + x))) , (x + (x + (x + (x + x)))) ));
+}

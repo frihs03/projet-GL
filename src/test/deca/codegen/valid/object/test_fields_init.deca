@@ -1,0 +1,23 @@
+// Description:
+//    Test de redéfinition de méthode
+//
+// Resultats:
+//    Compilation OK
+//    Vérification manuelle .ass :
+//    Dans la table de B, l'adresse à l'index de 'm' doit être code.B.m
+
+class A {
+    void m() {
+        println("A.m");
+    }
+}
+
+class B extends A {
+    void m() {
+        println("B.m");
+    }
+}
+
+{
+    println("Override OK");
+}

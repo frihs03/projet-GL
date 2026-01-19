@@ -1,0 +1,79 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 2 elements]
+   |  []> [2, 0] DeclClass
+   |  ||  +> [2, 6] Identifier (A)
+   |  ||  |  definition: type defined at [2, 6], type=A
+   |  ||  +> [2, 8] Identifier (Object)
+   |  ||  |  definition: type (builtin), type=Object
+   |  ||  +> [3, 4] ListDeclField [List with 0 elements]
+   |  ||  `> [3, 4] ListDeclMethod [List with 1 elements]
+   |  ||     []> [3, 9] DeclMethod
+   |  ||         +> [3, 4] Identifier (void)
+   |  ||         |  definition: type (builtin), type=void
+   |  ||         +> [3, 9] Identifier (method)
+   |  ||         |  definition: method defined at [3, 9], type=void
+   |  ||         +> [3, 16] ListDeclParam [List with 0 elements]
+   |  ||         `> MethodBody
+   |  ||            +> [4, 8] ListDeclVar [List with 0 elements]
+   |  ||            `> [4, 8] ListInst [List with 1 elements]
+   |  ||               []> [4, 8] Println
+   |  ||                   `> [4, 16] ListExpr [List with 1 elements]
+   |  ||                      []> [4, 16] StringLiteral ("methode de A")
+   |  ||                          type: string
+   |  []> [7, 0] DeclClass
+   |      +> [7, 6] Identifier (B)
+   |      |  definition: type defined at [7, 6], type=B
+   |      +> [7, 16] Identifier (A)
+   |      |  definition: type defined at [2, 6], type=A
+   |      +> [8, 4] ListDeclField [List with 0 elements]
+   |      `> [8, 4] ListDeclMethod [List with 1 elements]
+   |         []> [8, 9] DeclMethod
+   |             +> [8, 4] Identifier (void)
+   |             |  definition: type (builtin), type=void
+   |             +> [8, 9] Identifier (method)
+   |             |  definition: method defined at [8, 9], type=void
+   |             +> [8, 16] ListDeclParam [List with 0 elements]
+   |             `> MethodBody
+   |                +> [9, 8] ListDeclVar [List with 0 elements]
+   |                `> [9, 8] ListInst [List with 1 elements]
+   |                   []> [9, 8] Println
+   |                       `> [9, 16] ListExpr [List with 1 elements]
+   |                          []> [9, 16] StringLiteral ("methode de B")
+   |                              type: string
+   `> [13, 0] Main
+      +> [14, 4] ListDeclVar [List with 2 elements]
+      |  []> [14, 6] DeclVar
+      |  ||  +> [14, 4] Identifier (A)
+      |  ||  |  definition: type defined at [2, 6], type=A
+      |  ||  +> [14, 6] Identifier (a)
+      |  ||  |  definition: variable defined at [14, 6], type=A
+      |  ||  `> [14, 8] Initialization
+      |  ||     `> [14, 10] New
+      |  ||        type: A
+      |  ||        +> [14, 14] Identifier (A)
+      |  ||        |  definition: type defined at [2, 6], type=A
+      |  []> [15, 6] DeclVar
+      |      +> [15, 4] Identifier (B)
+      |      |  definition: type defined at [7, 6], type=B
+      |      +> [15, 6] Identifier (b)
+      |      |  definition: variable defined at [15, 6], type=B
+      |      `> [15, 8] Initialization
+      |         `> [15, 10] New
+      |            type: B
+      |            +> [15, 14] Identifier (B)
+      |            |  definition: type defined at [7, 6], type=B
+      `> [16, 4] ListInst [List with 2 elements]
+         []> [16, 4] MethodCall
+         ||  type: void
+         ||  +> [16, 4] Identifier (a)
+         ||  |  definition: variable defined at [14, 6], type=A
+         ||  +> [16, 6] Identifier (method)
+         ||  |  definition: method defined at [3, 9], type=void
+         ||  `> [16, 13] ListExpr [List with 0 elements]
+         []> [17, 4] MethodCall
+             type: void
+             +> [17, 4] Identifier (b)
+             |  definition: variable defined at [15, 6], type=B
+             +> [17, 6] Identifier (method)
+             |  definition: method defined at [8, 9], type=void
+             `> [17, 13] ListExpr [List with 0 elements]

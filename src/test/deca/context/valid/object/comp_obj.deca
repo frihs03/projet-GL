@@ -1,0 +1,9 @@
+//Description: comparaison entre 2 objects
+class A{}
+{
+    A a = new A();
+    A b = new A();
+    if (a==b){
+        println("ok");
+    }
+}

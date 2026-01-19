@@ -1,0 +1,9 @@
+//Description : utilisation de New
+class A {
+}
+
+class B {
+    A methode() {
+        return new A();
+    }
+}
