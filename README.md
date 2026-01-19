@@ -2,10 +2,6 @@
 
 Bienvenue sur le dépôt du compilateur **Decac**, développé dans le cadre du projet Génie Logiciel de l'Ensimag (Janvier 2026). Ce compilateur traduit des programmes sources écrits en langage **Deca** (un sous-ensemble simplifié de Java) vers l'assembleur de la machine abstraite **IMA**.
 
-## Fonctionnalités Implémentées
-
-Notre compilateur est complet et respecte l'intégralité de la spécification ("La Bible"), y compris l'extension Objet.
-
 ### Architecture Technique
 *   **Parsing** : Analyse syntaxique robuste avec ANTLR 4.
 *   **Sémantique (Passe B)** :
