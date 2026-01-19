@@ -16,7 +16,6 @@ Bienvenue sur le dépôt du compilateur **Decac**, développé dans le cadre du 
 
 ### Points Forts / Bonus
 *   **Tests Automatisés** : Base de tests exhaustive couvrant 81% du code (Rapport JaCoCo).
-*   **Parallélisme** : Les tests d'intégration sont exécutés en parallèle pour une validation rapide.
 *   **Architecture Modulaire** : Utilisation du pattern `CodeGenHelper` pour factoriser la logique complexe d'assemblage (spilling, sauts conditionnels).
 
 ## Installation et Utilisation
