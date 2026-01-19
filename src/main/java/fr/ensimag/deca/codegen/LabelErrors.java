@@ -15,4 +15,5 @@ public class LabelErrors {
     public static final Label ARITH_OVERFLOW    = new Label("arithmetic_overflow");
     public static final Label CAST_ERROR        = new Label("cast_error");
     public static final Label IO_ERROR          = new Label("io_error");
+    public static final Label HEAP_OVERFLOW     = new Label("heap_overflow");
 }

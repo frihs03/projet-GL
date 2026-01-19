@@ -47,7 +47,7 @@ public class New extends AbstractExpr{
         compiler.addInstruction(new NEW(new ImmediateInteger(size), register));
 
         if (!compiler.getCompilerOptions().getNoCheck()) {
-            compiler.addInstruction(new BOV(LabelErrors.STACK_OVERFLOW));
+            compiler.addInstruction(new BOV(LabelErrors.HEAP_OVERFLOW));
         }
 
         // Initialisation du pointeur de VTable

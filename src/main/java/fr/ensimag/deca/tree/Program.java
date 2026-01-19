@@ -131,6 +131,11 @@ public class Program extends AbstractProgram {
         compiler.addInstruction(new WSTR("Erreur : Entrée/Sortie invalide"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
+
+        compiler.addLabel(LabelErrors.HEAP_OVERFLOW);
+        compiler.addInstruction(new WSTR("Erreur : Allocation impossible, tas plein"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
     }
 
     @Override
