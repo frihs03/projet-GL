@@ -38,8 +38,6 @@ public class MethodBody extends AbstractMethodBody {
             ClassDefinition currentClass,
             Type returnType
     ) throws ContextualError {
-        //declVariables.verifyListDeclVariable(compiler, localEnv, currentClass);
-        //insts.verifyListInst(compiler, localEnv, currentClass, returnType);
         Bloc bloc = new Bloc(declVariables , insts);
         bloc.verifyBloc(compiler , localEnv , currentClass ,returnType) ;
     }
