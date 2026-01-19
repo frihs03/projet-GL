@@ -1,0 +1,16 @@
+// Description:
+//    Test minimal de génération de VTable pour une classe simple
+//
+// Resultats:
+//    Pas de sortie, mais doit générer un fichier .ass correct
+//    Vérifier dans le .ass :
+//    - La présence de la construction de la table de A
+//    - Le lien vers Object.equals à l'index 0
+
+class A {
+    // Rien
+}
+
+{
+    println("Compilation de classe vide OK");
+}

@@ -1,0 +1,1 @@
+src/test/deca/context/invalid/object/Pass_3/protected_cond1.deca:11:16: On ne peut pas accèder à un champs de visibilité protected si les classes ne sont pas liées

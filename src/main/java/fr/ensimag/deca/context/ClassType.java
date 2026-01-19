@@ -53,14 +53,24 @@ public class ClassType extends Type {
 
     @Override
     public boolean sameType(Type otherType) {
-        throw new UnsupportedOperationException("not yet implemented");
+        if (!(otherType instanceof ClassType)){
+            return false;
+        }
+        return this.getName().equals(otherType.getName());
     }
 
     /**
      * Return true if potentialSuperClass is a superclass of this class.
      */
     public boolean isSubClassOf(ClassType potentialSuperClass) {
-        throw new UnsupportedOperationException("not yet implemented"); 
+        ClassDefinition current = this.getDefinition().getSuperClass();
+        while(current != null){
+            if (current.getType().sameType(potentialSuperClass)){
+                return true;
+            }
+            current = current.getSuperClass();
+        }
+        return false;
     }
 
 

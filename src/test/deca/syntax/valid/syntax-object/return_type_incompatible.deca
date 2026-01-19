@@ -1,0 +1,6 @@
+//Description : incompatibilité entre type de retour de classe et le return ; erreur contextuelle mais pas syntaxique 
+class A {
+    void methode (){
+        return 1;
+    }
+}

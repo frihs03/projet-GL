@@ -1,0 +1,6 @@
+//Description : utilisation de mauvaise signature 
+class A {
+    int methode (x){
+        return 1;
+    }
+}

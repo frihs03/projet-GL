@@ -1,0 +1,15 @@
+// Description:
+//    Test de génération de code pour une déclaration de classe simple.
+//    Vérifie la présence de la VTable et du sous-programme d'initialisation.
+//
+// Date:
+//    14/01/2026
+
+class A {
+    int x;
+    void m() {}
+}
+
+{
+    println("Classe A declaree (mais non instanciee)");
+}

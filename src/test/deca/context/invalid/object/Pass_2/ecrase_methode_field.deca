@@ -1,0 +1,11 @@
+//Description : On ne peut pas déclarer une méthode avec le meme nom d'un field de la super classe ; regle 2.7
+// Resultats :
+// Erreur contextuelle
+// Ligne <10> : <L'identificateur f est déjà utilisé par un champ dans une méthode super-classe>
+class A {
+    int f ;
+}
+
+class B extends A {
+   void f(){}
+}

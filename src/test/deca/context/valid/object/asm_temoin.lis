@@ -1,0 +1,53 @@
+`> [12, 0] Program
+   +> [12, 0] ListDeclClass [List with 1 elements]
+   |  []> [12, 0] DeclClass
+   |      +> [12, 6] Identifier (Math)
+   |      |  definition: type defined at [12, 6], type=Math
+   |      +> [12, 11] Identifier (Object)
+   |      |  definition: type (builtin), type=Object
+   |      +> [17, 4] ListDeclField [List with 0 elements]
+   |      `> [17, 4] ListDeclMethod [List with 1 elements]
+   |         []> [17, 8] DeclMethod
+   |             +> [17, 4] Identifier (int)
+   |             |  definition: type (builtin), type=int
+   |             +> [17, 8] Identifier (square)
+   |             |  definition: method defined at [17, 8], type=int
+   |             +> [17, 15] ListDeclParam [List with 1 elements]
+   |             |  []> [17, 15] DeclParam
+   |             |      +> [17, 15] Identifier (int)
+   |             |      |  definition: type (builtin), type=int
+   |             |      `> [17, 19] Identifier (n)
+   |             |         definition: parameter defined at [17, 19], type=int
+   |             `> [18, 8] MethodAsmBody (LOAD -3(LB), R0 MUL -3(LB), R0 RTS)
+   `> [24, 0] Main
+      +> [25, 4] ListDeclVar [List with 2 elements]
+      |  []> [25, 9] DeclVar
+      |  ||  +> [25, 4] Identifier (Math)
+      |  ||  |  definition: type defined at [12, 6], type=Math
+      |  ||  +> [25, 9] Identifier (m)
+      |  ||  |  definition: variable defined at [25, 9], type=Math
+      |  ||  `> [25, 11] Initialization
+      |  ||     `> [25, 13] New
+      |  ||        type: Math
+      |  ||        +> [25, 17] Identifier (Math)
+      |  ||        |  definition: type defined at [12, 6], type=Math
+      |  []> [26, 8] DeclVar
+      |      +> [26, 4] Identifier (int)
+      |      |  definition: type (builtin), type=int
+      |      +> [26, 8] Identifier (result)
+      |      |  definition: variable defined at [26, 8], type=int
+      |      `> NoInitialization
+      `> [30, 4] ListInst [List with 1 elements]
+         []> [30, 4] Assign
+             type: int
+             +> [30, 4] Identifier (result)
+             |  definition: variable defined at [26, 8], type=int
+             `> [30, 21] MethodCall
+                type: int
+                +> [30, 13] Identifier (m)
+                |  definition: variable defined at [25, 9], type=Math
+                +> [30, 15] Identifier (square)
+                |  definition: method defined at [17, 8], type=int
+                `> [30, 22] ListExpr [List with 1 elements]
+                   []> [30, 22] Int (5)
+                       type: int

@@ -1,0 +1,22 @@
+// Description:
+//    Test du calcul TSTO pour la place des paramètres d'appels (ADDSP).
+//
+// Resultats:
+//    15
+
+class CallStack {
+    int sumMany(int a, int b, int c, int d, int e) {
+        return a + b + c + d + e;
+    }
+
+    void test() {
+        // Cet appel nécessite : 1(this) + 5(args) + 2(BSR) = 8 mots.
+        // Le TSTO de test() doit inclure ce 8.
+        println(sumMany(1, 2, 3, 4, 5));
+    }
+}
+
+{
+    CallStack c = new CallStack();
+    c.test();
+}

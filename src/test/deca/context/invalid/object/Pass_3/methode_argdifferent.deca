@@ -1,0 +1,13 @@
+//Description : mauvais type d'arguemt dans une methode interdit (regle 3.7)
+// Resultats :
+// Erreur contextuelle
+// Ligne <12> : <Type incompatible : impossible de convertir string en int> 
+class A {
+    int methode (int x){
+        return x;
+    }
+}
+{
+    A a = new A ();
+    int x = a.methode("interdit");
+}

@@ -4,6 +4,7 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.ClassType;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
@@ -96,8 +97,20 @@ public abstract class AbstractExpr extends AbstractInst {
             conversion.verifyExpr(compiler, localEnv, currentClass);
             return conversion;
         }
+        //cas subtype
+        if (actualType.isNull() && expectedType.isClass()){
+             return this ;
+        }
+        if (actualType.isClass() && expectedType.isClass())
+        {
+            ClassType exprClass = actualType.asClassType("return expression not classe", getLocation());
+            ClassType returnClass = expectedType.asClassType("return type non classe", getLocation());
+            if (exprClass.isSubClassOf(returnClass)){
+                return this ;
+            }
+        }
         // Tous les autres cas sont interdits
-        throw new ContextualError("Type incompatible pour l'affectation : impossible de convertir "
+        throw new ContextualError("Type incompatible : impossible de convertir "
                 + actualType + " en " + expectedType, this.getLocation());
     }
     

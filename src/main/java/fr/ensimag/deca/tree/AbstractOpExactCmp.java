@@ -25,13 +25,24 @@ public abstract class AbstractOpExactCmp extends AbstractOpCmp {
         Type leftType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
         Type rightType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
 
-        if (leftType.isBoolean() && rightType.isBoolean()) {
-            Type resultType = compiler.environmentType.BOOLEAN;
-            setType(resultType);
-            return resultType;
+        boolean valid = false;
+        if ((leftType.isInt() || leftType.isFloat()) && (rightType.isInt() || rightType.isFloat())) {
+            return super.verifyExpr(compiler, localEnv, currentClass);
+        }
+        else if (leftType.isBoolean() && rightType.isBoolean()) {
+            valid = true;
+        }
+        else if ((leftType.isClass() || leftType.isNull()) && (rightType.isClass() || rightType.isNull())) {
+            valid = true;
         }
 
-        return super.verifyExpr(compiler, localEnv, currentClass);
+        if (!valid) {
+            throw new ContextualError("Comparaison invalide entre les types "
+                    + leftType + " et " + rightType, getLocation());
+        }
+
+        setType(compiler.environmentType.BOOLEAN);
+        return compiler.environmentType.BOOLEAN;
     }
 
 }

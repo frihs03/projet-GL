@@ -1,0 +1,8 @@
+//Description : affectation a this correcte
+class A {
+    int x;
+
+    void f() {
+        this.x = 3;
+    }
+}

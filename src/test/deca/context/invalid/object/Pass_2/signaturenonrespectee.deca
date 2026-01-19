@@ -1,0 +1,11 @@
+//Description : la signature des méthodes des sous classes doit respecter celle de la super classe  ; regle 2.7
+// Resultats :
+// Erreur contextuelle
+// Ligne <10> : <Signature incompatible lors de la redéfinition de la méthode f>
+class A {
+    void f(int x){}
+}
+
+class B extends A {
+    void f() {}
+}

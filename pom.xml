@@ -75,7 +75,7 @@
             <artifactId>org.jacoco.agent</artifactId>
             <classifier>runtime</classifier>
             <version>0.8.13</version>
-            <scope>test</scope>
+            <scope>compile</scope>
         </dependency>        
     </dependencies>
     <build>
@@ -137,6 +137,7 @@
                         <configuration>
                             <outputFile>target/generated-sources/classpath.txt</outputFile>
                             <outputProperty>maven.compile.classpath</outputProperty>
+
                         </configuration>
                     </execution>
                 </executions>
@@ -203,6 +204,9 @@
                     <execution>
                         <id>run-lex</id>
                         <configuration>
+                            <environmentVariables>
+                                <PATH>${project.basedir}/tools/bin:${env.PATH}</PATH>
+                            </environmentVariables>
                             <skip>${skipLexer}</skip>
                             <executable>./src/test/script/run-lex.sh</executable>
                             <!-- If we need to pass arguments :
@@ -232,14 +236,20 @@
                         function -->
                         <!-- warning: java assertions are not enabled -->
                         <id>unit-test-symbol</id>
-                        <configuration>
-                            <mainClass>fr.ensimag.deca.tools.ManualTestSymbol</mainClass>
-                            <classpathScope>test</classpathScope>
-                        </configuration>
                         <phase>test</phase>
                         <goals>
-                            <goal>java</goal>
+                            <goal>exec</goal>
                         </goals>
+                        <configuration>
+                            <executable>java</executable>
+                            <classpathScope>test</classpathScope>
+                            <arguments>
+                                <argument>-enableassertions</argument>
+                                <argument>-classpath</argument>
+                                <classpath/> <!-- Maven remplace ceci par le vrai classpath -->
+                                <argument>fr.ensimag.deca.tools.ManualTestSymbol</argument>
+                            </arguments>
+                        </configuration>
                     </execution>
                     <execution>
                         <id>run-context</id>
@@ -286,6 +296,14 @@
                         </goals>
                     </execution>
                 </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>org.jacoco.agent</artifactId>
+                        <version>0.8.13</version>
+                        <classifier>runtime</classifier>
+                    </dependency>
+                </dependencies>
             </plugin>
 
             <plugin>

@@ -24,4 +24,29 @@ public class Signature {
         return args.size();
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Signature)) {
+            return false;
+        }
+        Signature other = (Signature) obj;
+        if (this.size() != other.size()) {
+            return false;
+        }
+        for (int i = 0; i < this.size(); i++) {
+            if (!this.paramNumber(i).sameType(other.paramNumber(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        return args.hashCode();
+    }
+
 }

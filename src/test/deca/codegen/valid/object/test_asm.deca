@@ -1,0 +1,33 @@
+// Description :
+//    Test robuste pour les méthodes assembleur (asm).
+//    Vérifie l'accès aux paramètres (-3(LB)), à 'this' (-2(LB)),
+//    l'accès aux champs (offset 1) et le retour de valeur via R0.
+//    L'utilisateur est responsable du RTS.
+//
+// Resultats :
+//    Result: 52
+//
+// Historique :
+//    cree le 14/01/2026
+
+class Calculator {
+    int offset = 10;
+
+    /**
+     * Calcule (val * 2) + offset en assembleur pur.
+     */
+    int magicOp(int val) asm(
+        "LOAD -2(LB), R1    ; Charge 'this'
+         LOAD 1(R1), R1     ; Charge le champ 'offset' (index 1)
+         LOAD -3(LB), R0    ; Charge le parametre 'val'
+         MUL #2, R0         ; R0 = val * 2
+         ADD R1, R0         ; R0 = R0 + offset
+         RTS                ; Retour obligatoire"
+    );
+}
+
+{
+    Calculator c = new Calculator();
+    // (21 * 2) + 10 = 52
+    println("Result: ", c.magicOp(21));
+}

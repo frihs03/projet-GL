@@ -1,0 +1,5 @@
+//Description : declaration basique d'une classe et un attribut
+
+class A {
+    int x;
+}

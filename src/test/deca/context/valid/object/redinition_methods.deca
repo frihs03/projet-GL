@@ -1,0 +1,18 @@
+//Description : redéfinition de méthode et vérification des appels dans le main
+class A {
+    void method(){
+        println("methode de A");
+    }
+}
+class B extends A {
+    void method(){
+        println("methode de B");
+    }
+}
+
+{
+    A a = new A();
+    B b = new B();
+    a.method();
+    b.method();
+}

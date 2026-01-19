@@ -1,5 +1,5 @@
 `> [4, 0] Program
-   +> ListDeclClass [List with 0 elements]
+   +> [4, 0] ListDeclClass [List with 0 elements]
    `> [4, 0] Main
       +> [5, 4] ListDeclVar [List with 3 elements]
       |  []> [5, 12] DeclVar

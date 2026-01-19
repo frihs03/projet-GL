@@ -1,0 +1,11 @@
+//Description : comparaison entre classe et objet interdite ; erreur contextuelle 
+// Resultats :
+// Erreur contextuelle
+// Ligne <8> : <identificateur non déclaré> 
+class A {}
+{ 
+    A a =new A ();
+    if (a==A ){
+        println("not ok");
+    }
+}

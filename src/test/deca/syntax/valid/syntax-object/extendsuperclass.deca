@@ -1,0 +1,4 @@
+//Description : utilisation de extends de float ; erreur contextuelle non syntaxique 
+class A extends float {
+
+}

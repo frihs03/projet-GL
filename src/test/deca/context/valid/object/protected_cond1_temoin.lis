@@ -1,0 +1,44 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 2 elements]
+   |  []> [2, 0] DeclClass
+   |  ||  +> [2, 6] Identifier (A)
+   |  ||  |  definition: type defined at [2, 6], type=A
+   |  ||  +> [2, 8] Identifier (Object)
+   |  ||  |  definition: type (builtin), type=Object
+   |  ||  +> [3, 4] ListDeclField [List with 1 elements]
+   |  ||  |  []> [3, 18] [visibility=PROTECTED] DeclField
+   |  ||  |      +> [3, 14] Identifier (int)
+   |  ||  |      |  definition: type (builtin), type=int
+   |  ||  |      +> [3, 18] Identifier (x)
+   |  ||  |      |  definition: field defined at [3, 18], type=int
+   |  ||  |      `> NoInitialization
+   |  ||  `> [3, 4] ListDeclMethod [List with 0 elements]
+   |  []> [6, 0] DeclClass
+   |      +> [6, 6] Identifier (B)
+   |      |  definition: type defined at [6, 6], type=B
+   |      +> [6, 16] Identifier (A)
+   |      |  definition: type defined at [2, 6], type=A
+   |      +> [7, 4] ListDeclField [List with 0 elements]
+   |      `> [7, 4] ListDeclMethod [List with 1 elements]
+   |         []> [7, 8] DeclMethod
+   |             +> [7, 4] Identifier (int)
+   |             |  definition: type (builtin), type=int
+   |             +> [7, 8] Identifier (get)
+   |             |  definition: method defined at [7, 8], type=int
+   |             +> [7, 12] ListDeclParam [List with 1 elements]
+   |             |  []> [7, 12] DeclParam
+   |             |      +> [7, 12] Identifier (B)
+   |             |      |  definition: type defined at [6, 6], type=B
+   |             |      `> [7, 14] Identifier (b)
+   |             |         definition: parameter defined at [7, 14], type=B
+   |             `> MethodBody
+   |                +> [8, 8] ListDeclVar [List with 0 elements]
+   |                `> [8, 8] ListInst [List with 1 elements]
+   |                   []> [8, 8] Return
+   |                       +> [8, 16] Selection
+   |                       |  type: int
+   |                       |  +> [8, 15] Identifier (b)
+   |                       |  |  definition: parameter defined at [7, 14], type=B
+   |                       |  `> [8, 17] Identifier (x)
+   |                       |     definition: field defined at [3, 18], type=int
+   `> EmptyMain

@@ -1,0 +1,9 @@
+//DEscription : utilisation de methode non declarée ; erreur contextuelle 
+// Resultats :
+// Erreur contextuelle
+// Ligne <8> : <La méthode methode n'est pas définie dans la classe A> 
+class A {}
+{ 
+    A a= new A ();
+    a.methode();
+}

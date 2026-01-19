@@ -1,0 +1,42 @@
+`> [7, 0] Program
+   +> [7, 0] ListDeclClass [List with 1 elements]
+   |  []> [7, 0] DeclClass
+   |      +> [7, 6] Identifier (A)
+   |      |  definition: type defined at [7, 6], type=A
+   |      +> [7, 8] Identifier (Object)
+   |      |  definition: type (builtin), type=Object
+   |      +> [8, 4] ListDeclField [List with 0 elements]
+   |      `> [8, 4] ListDeclMethod [List with 1 elements]
+   |         []> [8, 9] DeclMethod
+   |             +> [8, 4] Identifier (void)
+   |             |  definition: type (builtin), type=void
+   |             +> [8, 9] Identifier (hello)
+   |             |  definition: method defined at [8, 9], type=void
+   |             +> [8, 15] ListDeclParam [List with 0 elements]
+   |             `> MethodBody
+   |                +> [9, 8] ListDeclVar [List with 0 elements]
+   |                `> [9, 8] ListInst [List with 1 elements]
+   |                   []> [9, 8] Println
+   |                       `> [9, 16] ListExpr [List with 1 elements]
+   |                          []> [9, 16] StringLiteral ("Hello")
+   |                              type: string
+   `> [13, 0] Main
+      +> [14, 4] ListDeclVar [List with 1 elements]
+      |  []> [14, 6] DeclVar
+      |      +> [14, 4] Identifier (A)
+      |      |  definition: type defined at [7, 6], type=A
+      |      +> [14, 6] Identifier (a)
+      |      |  definition: variable defined at [14, 6], type=A
+      |      `> [14, 8] Initialization
+      |         `> [14, 10] New
+      |            type: A
+      |            +> [14, 14] Identifier (A)
+      |            |  definition: type defined at [7, 6], type=A
+      `> [15, 4] ListInst [List with 1 elements]
+         []> [15, 4] MethodCall
+             type: void
+             +> [15, 4] Identifier (a)
+             |  definition: variable defined at [14, 6], type=A
+             +> [15, 6] Identifier (hello)
+             |  definition: method defined at [8, 9], type=void
+             `> [15, 12] ListExpr [List with 0 elements]

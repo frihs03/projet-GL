@@ -1,0 +1,6 @@
+//Description : première utilisation de extends 
+class A {
+}
+class B extends A{
+    
+}

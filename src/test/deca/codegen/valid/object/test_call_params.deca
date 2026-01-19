@@ -1,0 +1,17 @@
+// Description:
+//    Appel avec plusieurs paramètres pour vérifier les offsets.
+//
+// Resultats:
+//    Sum: 10
+
+class Calc {
+    void add(int a, int b) {
+        // a est à -3(LB), b est à -4(LB)
+        println("Sum: ", a/2 + b/4);
+    }
+}
+
+{
+    Calc c = new Calc();
+    c.add(10, 20);
+}

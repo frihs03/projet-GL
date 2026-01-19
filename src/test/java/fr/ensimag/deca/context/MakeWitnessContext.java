@@ -5,6 +5,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.syntax.AbstractDecaLexer;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tree.AbstractProgram;
 import fr.ensimag.deca.tree.LocationException;
 import java.io.IOException;
@@ -68,9 +69,15 @@ public class MakeWitnessContext {
                 }
                 try {
                     prog.verifyProgram(decacCompiler);
+                    assert(prog.checkAllLocations());
+                    assert(prog.checkAllDecorations());
                 } catch (LocationException e) {
                     e.display(System.err);
-                    return ;
+                    return;
+                } catch (DecacInternalError e) {
+                    System.setErr(originalErr);
+                    e.printStackTrace();
+                    return;
                 }
                 prog.prettyPrint(System.out);
 

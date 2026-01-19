@@ -1,0 +1,4 @@
+//Description : utilisation de methode 
+class A {
+    int methode (int x, int y){ }
+}

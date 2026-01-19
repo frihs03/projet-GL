@@ -1,0 +1,24 @@
+//Description : ReturnType des méthodes doit respecter le subtype ; regle 2.7
+// Resultats :
+// Erreur contextuelle
+// Ligne <22> : <Type incompatible : impossible de convertir A en B>
+class A {
+}
+
+class B extends A {
+}
+
+class C {
+  B f(){
+    B b ;
+    return b ;
+  } 
+
+}
+
+class D extends C {
+    B f(){
+        A a  ;
+        return a ;
+    }
+}

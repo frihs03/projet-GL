@@ -1,0 +1,6 @@
+//Description : utilisation de return correcte
+class A{
+    int f(){
+        return 1;
+    }
+}

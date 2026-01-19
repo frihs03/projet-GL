@@ -1,0 +1,5 @@
+//Description : mauvais nom de la super classe : erreur contextuelle : Règle 1.3
+// Resultats :
+// Erreur contextuelle
+// Ligne <5> : <float n'est pas une classe>
+class A extends float { }

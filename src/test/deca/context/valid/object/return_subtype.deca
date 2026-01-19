@@ -1,0 +1,21 @@
+//Description : ReturnType des méthodes doit respecter le subtype ; regle 2.7
+class A {
+}
+
+class B extends A {
+}
+
+class C {
+  A f(){
+    A a ;
+    return a ;
+  } 
+
+}
+
+class D extends C {
+    B f(){
+        B b  ;
+        return b ;
+    }
+}

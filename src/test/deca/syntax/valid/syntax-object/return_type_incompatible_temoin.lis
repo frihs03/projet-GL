@@ -1,0 +1,17 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 1 elements]
+   |  []> [2, 0] DeclClass
+   |      +> [2, 6] Identifier (A)
+   |      +> [2, 8] Identifier (Object)
+   |      +> [3, 4] ListDeclField [List with 0 elements]
+   |      `> [3, 4] ListDeclMethod [List with 1 elements]
+   |         []> [3, 9] DeclMethod
+   |             +> [3, 9] Identifier (methode)
+   |             +> [3, 4] Identifier (void)
+   |             +> [3, 18] ListDeclParam [List with 0 elements]
+   |             `> MethodBody
+   |                +> [4, 8] ListDeclVar [List with 0 elements]
+   |                `> [4, 8] ListInst [List with 1 elements]
+   |                   []> [4, 8] Return
+   |                       +> [4, 15] Int (1)
+   `> EmptyMain

@@ -1,0 +1,6 @@
+//Description : 2 classes avec le même nom ; regle 1.3
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <la classe A est déja définie>
+class A {}
+class A {}

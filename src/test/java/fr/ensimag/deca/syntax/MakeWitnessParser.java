@@ -2,6 +2,7 @@ package fr.ensimag.deca.syntax;
 
 import fr.ensimag.deca.CompilerOptions;
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tree.AbstractProgram;
 import java.io.File;
 import java.io.IOException;
@@ -61,6 +62,12 @@ public class MakeWitnessParser {
                             parser.setDecacCompiler(decacCompiler);
                     AbstractProgram prog = parser.parseProgramAndManageErrors(System.err);
                     if (prog != null) {
+                        try {
+                            assert (prog.checkAllLocations());
+                        } catch (DecacInternalError e) {
+                            System.setErr(originalErr);
+                            e.printStackTrace();
+                        }
                         prog.prettyPrint(System.out);
                     }
 

@@ -56,6 +56,14 @@ public class AutomatedTestCodeGen {
         pb.redirectErrorStream(true);
         Process p = pb.start();
 
+        if (assPath.contains("interactive")) {
+            String dummyInput = assPath.toLowerCase().contains("read_float") ? "3.14\n" : "42\n";
+            try (OutputStream os = p.getOutputStream()) {
+                os.write(dummyInput.getBytes());
+                os.flush();
+            }
+        }
+
         try (InputStream is = p.getInputStream()) {
             int c;
             while ((c = is.read()) != -1) {

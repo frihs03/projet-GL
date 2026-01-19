@@ -1,0 +1,6 @@
+{
+    int x = new int();
+    //this;
+    //this.x = x;    
+    this.x() ;
+}

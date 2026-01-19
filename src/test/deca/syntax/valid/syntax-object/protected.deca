@@ -1,0 +1,4 @@
+//Description : declaration en protected
+class A {
+    protected int x;
+}

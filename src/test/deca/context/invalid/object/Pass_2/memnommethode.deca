@@ -1,0 +1,8 @@
+//Description : meme nom de methode avec mauvaise signature ; Règle 2.7
+// Resultats :
+// Erreur contextuelle
+// Ligne <7> : <L'identificateur x est déjà défini dans cette classe comme une méthode>
+class A {
+    void x (int a){}
+    void x (int b,int a){}
+}

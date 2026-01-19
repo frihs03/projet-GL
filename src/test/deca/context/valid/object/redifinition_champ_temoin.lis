@@ -1,0 +1,29 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 2 elements]
+   |  []> [2, 0] DeclClass
+   |  ||  +> [2, 6] Identifier (A)
+   |  ||  |  definition: type defined at [2, 6], type=A
+   |  ||  +> [2, 8] Identifier (Object)
+   |  ||  |  definition: type (builtin), type=Object
+   |  ||  +> [3, 4] ListDeclField [List with 1 elements]
+   |  ||  |  []> [3, 8] [visibility=PUBLIC] DeclField
+   |  ||  |      +> [3, 4] Identifier (int)
+   |  ||  |      |  definition: type (builtin), type=int
+   |  ||  |      +> [3, 8] Identifier (x)
+   |  ||  |      |  definition: field defined at [3, 8], type=int
+   |  ||  |      `> NoInitialization
+   |  ||  `> [3, 4] ListDeclMethod [List with 0 elements]
+   |  []> [5, 0] DeclClass
+   |      +> [5, 6] Identifier (B)
+   |      |  definition: type defined at [5, 6], type=B
+   |      +> [5, 16] Identifier (A)
+   |      |  definition: type defined at [2, 6], type=A
+   |      +> [6, 4] ListDeclField [List with 1 elements]
+   |      |  []> [6, 8] [visibility=PUBLIC] DeclField
+   |      |      +> [6, 4] Identifier (int)
+   |      |      |  definition: type (builtin), type=int
+   |      |      +> [6, 8] Identifier (x)
+   |      |      |  definition: field defined at [6, 8], type=int
+   |      |      `> NoInitialization
+   |      `> [6, 4] ListDeclMethod [List with 0 elements]
+   `> EmptyMain

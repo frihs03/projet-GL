@@ -1,0 +1,7 @@
+//Description : cast avec type incompatible ; regle 3.39
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : <Conversion de type invalide entre string et int> 
+{
+    int x =(int) ("string");
+}

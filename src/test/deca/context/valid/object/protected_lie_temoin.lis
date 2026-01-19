@@ -1,0 +1,38 @@
+`> [3, 0] Program
+   +> [3, 0] ListDeclClass [List with 2 elements]
+   |  []> [3, 0] DeclClass
+   |  ||  +> [3, 6] Identifier (A)
+   |  ||  |  definition: type defined at [3, 6], type=A
+   |  ||  +> [3, 8] Identifier (Object)
+   |  ||  |  definition: type (builtin), type=Object
+   |  ||  +> [4, 4] ListDeclField [List with 1 elements]
+   |  ||  |  []> [4, 18] [visibility=PROTECTED] DeclField
+   |  ||  |      +> [4, 14] Identifier (int)
+   |  ||  |      |  definition: type (builtin), type=int
+   |  ||  |      +> [4, 18] Identifier (x)
+   |  ||  |      |  definition: field defined at [4, 18], type=int
+   |  ||  |      `> [4, 19] Initialization
+   |  ||  |         `> [4, 20] Int (1)
+   |  ||  |            type: int
+   |  ||  `> [4, 4] ListDeclMethod [List with 0 elements]
+   |  []> [7, 0] DeclClass
+   |      +> [7, 6] Identifier (B)
+   |      |  definition: type defined at [7, 6], type=B
+   |      +> [7, 16] Identifier (A)
+   |      |  definition: type defined at [3, 6], type=A
+   |      +> [8, 4] ListDeclField [List with 0 elements]
+   |      `> [8, 4] ListDeclMethod [List with 1 elements]
+   |         []> [8, 9] DeclMethod
+   |             +> [8, 4] Identifier (void)
+   |             |  definition: type (builtin), type=void
+   |             +> [8, 9] Identifier (m)
+   |             |  definition: method defined at [8, 9], type=void
+   |             +> [8, 11] ListDeclParam [List with 0 elements]
+   |             `> MethodBody
+   |                +> [9, 8] ListDeclVar [List with 0 elements]
+   |                `> [9, 8] ListInst [List with 1 elements]
+   |                   []> [9, 8] Println
+   |                       `> [9, 16] ListExpr [List with 1 elements]
+   |                          []> [9, 16] Identifier (x)
+   |                              definition: field defined at [4, 18], type=int
+   `> EmptyMain

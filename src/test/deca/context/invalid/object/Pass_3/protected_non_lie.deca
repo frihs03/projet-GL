@@ -1,0 +1,15 @@
+//Description : test d'un field protected dans le main ; Règle 3.66
+// Resultats :
+// Erreur contextuelle
+// Ligne <13> : <On ne peut pas accèder à un champs de visibilité protected si les classes ne sont pas liées> 
+
+class A {
+    protected int x=1;
+}
+
+class B {
+    void m(){
+        A a = new A() ;
+        println(a.x) ;
+    }
+}

@@ -1,0 +1,6 @@
+//Description : mauvais parenthésage de methode 
+class A {
+    int methode {
+        return 1;
+    }
+}

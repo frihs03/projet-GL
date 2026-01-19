@@ -1,0 +1,35 @@
+`> [2, 0] Program
+   +> [2, 0] ListDeclClass [List with 1 elements]
+   |  []> [2, 0] DeclClass
+   |      +> [2, 6] Identifier (A)
+   |      |  definition: type defined at [2, 6], type=A
+   |      +> [2, 8] Identifier (Object)
+   |      |  definition: type (builtin), type=Object
+   |      +> [3, 4] ListDeclField [List with 1 elements]
+   |      |  []> [3, 8] [visibility=PUBLIC] DeclField
+   |      |      +> [3, 4] Identifier (int)
+   |      |      |  definition: type (builtin), type=int
+   |      |      +> [3, 8] Identifier (x)
+   |      |      |  definition: field defined at [3, 8], type=int
+   |      |      `> NoInitialization
+   |      `> [3, 4] ListDeclMethod [List with 1 elements]
+   |         []> [5, 9] DeclMethod
+   |             +> [5, 4] Identifier (void)
+   |             |  definition: type (builtin), type=void
+   |             +> [5, 9] Identifier (f)
+   |             |  definition: method defined at [5, 9], type=void
+   |             +> [5, 11] ListDeclParam [List with 0 elements]
+   |             `> MethodBody
+   |                +> [6, 8] ListDeclVar [List with 0 elements]
+   |                `> [6, 8] ListInst [List with 1 elements]
+   |                   []> [6, 8] Assign
+   |                       type: int
+   |                       +> [6, 12] Selection
+   |                       |  type: int
+   |                       |  +> [6, 8] This (false)
+   |                       |  |  type: A
+   |                       |  `> [6, 13] Identifier (x)
+   |                       |     definition: field defined at [3, 8], type=int
+   |                       `> [6, 17] Int (3)
+   |                          type: int
+   `> EmptyMain

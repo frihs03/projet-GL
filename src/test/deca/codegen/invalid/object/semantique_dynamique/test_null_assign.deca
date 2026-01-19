@@ -1,0 +1,17 @@
+// Description :
+//    Vérification de l'erreur de déréférencement nul lors d'une affectation de champ.
+//
+// Resultats :
+//    Erreur : Déréférence d'un objet null
+//
+// Historique :
+//    cree le 18/01/2026
+
+class A {
+    int x;
+}
+
+{
+    A a = null;
+    a.x = 10;
+}

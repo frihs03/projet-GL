@@ -1,0 +1,1 @@
+src/test/deca/syntax/invalid/syntax-object/extends_sans_superclass.deca:2:16: missing IDENT at '{'

@@ -1,0 +1,31 @@
+// Description:
+//    Test de saturation extrême des registres pour codeGenBool.
+//    On force l'occupation de R2 et R3 par des comparaisons imbriquées.
+//    L'évaluation du membre de droite (10 == 10) déclenchera un spill de R3.
+//    Le POP R3 qui suivra écrasera le flag ZERO de l'égalité 10 == 10.
+//
+//
+// Commande : decac -r 4 test_killer_spill.deca
+// Resultat attendu : SUCCESS
+
+{
+    // On utilise une variable pour s'assurer que R3 ne contient pas 0 par hasard
+    int x = 1;
+
+    // Analyse du crash avec -r 4 :
+    // 1. On évalue la grosse comparaison (gauche == droite)
+    // 2. Gauche (x == 1) est évaluée et stockée dans R2. (R2 est occupé)
+    // 3. On commence l'évaluation de la droite. Le compilateur alloue R3. (R3 est occupé)
+    // 4. La droite est elle-même une comparaison (10 == 10).
+    //    Elle appelle codeGenBool qui demande un registre pour sa propre gauche.
+    // 5. Comme R2 et R3 sont pris, codeGenBool SPILL R3 (qui contient x=1).
+    // 6. CMP #10, #10 est fait -> Flag ZERO = 1.
+    // 7. POP R3 est fait -> Flag ZERO devient 0 car on a dépilé '1'.
+    // 8. Le branchement conditionnel voit ZERO=0 et croit que 10 != 10.
+
+    if ((x == 1) == (10 == 10)) {
+        println("SUCCESS");
+    } else {
+        println("FAILURE");
+    }
+}

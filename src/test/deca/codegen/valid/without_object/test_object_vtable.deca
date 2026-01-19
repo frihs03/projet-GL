@@ -1,0 +1,13 @@
+// Description:
+//    Test minimal pour vérifier la présence de la VTable de Object
+//    dans le code assembleur généré.
+//
+// Date:
+//    14/01/2026
+//
+// Resultats:
+//    Test VTable Object OK
+
+{
+    println("Test VTable Object OK");
+}

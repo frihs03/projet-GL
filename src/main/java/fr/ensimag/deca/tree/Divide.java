@@ -2,6 +2,7 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.LabelErrors;
 import fr.ensimag.ima.pseudocode.DVal;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
@@ -28,15 +29,12 @@ public class Divide extends AbstractOpArith {
     protected void mnemo(DecacCompiler compiler, DVal left, GPRegister right) {
         if (this.getType().isInt()) {
             compiler.addInstruction(new QUO(left, right));
-            checkOverflow(compiler, "division_by_zero");
+            checkOverflow(compiler, LabelErrors.DIV_BY_ZERO);
         } else {
             compiler.addInstruction(new DIV(left, right));
             checkFloatOverflow(compiler);
         }
 
-        if (!compiler.getCompilerOptions().getNoCheck()) {
-            compiler.addInstruction(new BOV(
-                    new Label("division_by_zero")));
-        }
+
     }
 }

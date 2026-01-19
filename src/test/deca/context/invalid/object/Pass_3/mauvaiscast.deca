@@ -1,0 +1,11 @@
+//Description : mauvais cast entre 2 classes ; erreur contextuelle 
+// Resultats :
+// Erreur contextuelle
+// Ligne <10> : <Conversion de type invalide entre A et B> 
+class A {}
+class B {}
+{
+    A a= new A ();
+    B b= new B ();
+    b =(B) (a);
+}

@@ -53,30 +53,15 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
 
     @Override
     protected void codeGenBool(DecacCompiler compiler, boolean branch, Label target) {
-        GPRegister rLeft = compiler.getRegM().allocateRegister();
-        boolean spilled = false;
+        Instruction inst = branch ? getBranchInstruction(target) : getInverseBranchInstruction(target);
 
-        if (rLeft == null) {
-            rLeft = compiler.getRegM().getLastRegister();
-            compiler.getRegM().incrementTempStack();
-            compiler.addInstruction(new PUSH(rLeft));
-            spilled = true;
-        }
-
-        getLeftOperand().codeGenExpr(compiler, rLeft);
-        this.codeGenBinaryOp(compiler, rLeft, getRightOperand());
-
-        if (spilled) {
-            compiler.addInstruction(new POP(rLeft));
-            compiler.getRegM().decrementTempStack();
-        } else {
-            compiler.getRegM().freeRegister(rLeft);
-        }
-        if (branch) {
-            compiler.addInstruction(this.getBranchInstruction(target));
-        } else {
-            compiler.addInstruction(this.getInverseBranchInstruction(target));
-        }
+        // On délègue au Helper qui gère l'ordre CMP/POP/Branch
+        compiler.getCodeGenHelper().evalCompareAndBranch(
+                getLeftOperand()::codeGenExpr,
+                getRightOperand()::codeGenExpr,
+                this::mnemo,
+                inst
+        );
     }
 
     @Override
@@ -87,13 +72,7 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
 
         this.codeGenBool(compiler, true, trueLabel);
 
-        compiler.addInstruction(new LOAD(0, register));
-        compiler.addInstruction(new BRA(endLabel));
-
-        compiler.addLabel(trueLabel);
-        compiler.addInstruction(new LOAD(1, register));
-
-        compiler.addLabel(endLabel);
+        compiler.getCodeGenHelper().loadBooleanResult(register, trueLabel, endLabel);
     }
 
     protected abstract Instruction getBranchInstruction(Label l);

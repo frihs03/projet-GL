@@ -1,0 +1,8 @@
+//Description : selection avec methode inexistante ; erreur contextuelle
+// Resultats :
+// Erreur contextuelle
+// Ligne <7> : <left-hand side of assignment is not an lvalue > 
+{
+    int x=2;
+    x.methode()=3
+}

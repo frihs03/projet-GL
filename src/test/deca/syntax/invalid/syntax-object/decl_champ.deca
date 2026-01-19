@@ -1,0 +1,4 @@
+//Description : utilisation de protected dans un mauvais endroit 
+class A {
+    int protected a ;
+}

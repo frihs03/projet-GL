@@ -1,0 +1,2 @@
+//Description : erreur syntaxique ; utilistion de extends sans classe mère 
+class B extends { }

@@ -1,0 +1,20 @@
+// Description:
+//    Test d'échec de Cast dynamique (Downcast invalide).
+//    On essaie de caster un Animal (qui est un Chat) en Chien.
+//
+// Resultats:
+//    Erreur : transtypage (cast) invalide
+
+class Animal {}
+class Chat extends Animal {}
+class Chien extends Animal {}
+
+{
+    Animal a = new Chat();
+
+    // Ceci est valide à la compilation (Animal peut être un Chien)
+    // Mais invalide à l'exécution (a est un Chat)
+    Chien c = (Chien)(a);
+
+    println("Ce message ne doit jamais s'afficher");
+}

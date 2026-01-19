@@ -1,0 +1,11 @@
+//Description : assignement a this interdit ; Règle 3.43
+// Resultats :
+// Erreur contextuelle
+// Ligne <8> : <left-hand side of assignment is not an lvalue> 
+class A {
+    int x ;
+    int methode (){
+        this =3;
+        return x ;
+    }
+}

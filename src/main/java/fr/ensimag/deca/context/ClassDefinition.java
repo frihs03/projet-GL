@@ -1,8 +1,12 @@
 package fr.ensimag.deca.context;
 
 import fr.ensimag.deca.tree.Location;
+import fr.ensimag.ima.pseudocode.DAddr;
 import fr.ensimag.ima.pseudocode.Label;
 import org.apache.commons.lang.Validate;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Definition of a class.
@@ -11,6 +15,26 @@ import org.apache.commons.lang.Validate;
  * @date 01/01/2026
  */
 public class ClassDefinition extends TypeDefinition {
+
+    private DAddr operand;
+    private final Map<Integer, Label> methodLabels = new HashMap<>();
+
+    public void setMethodLabel(int index, Label label) {
+        methodLabels.put(index, label);
+    }
+
+    public Map<Integer, Label> getMethodLabels() {
+        return methodLabels;
+    }
+
+
+    public void setOperand(DAddr operand) {
+        this.operand = operand;
+    }
+
+    public DAddr getOperand() {
+        return operand;
+    }
 
 
     public void setNumberOfFields(int numberOfFields) {
@@ -52,7 +76,7 @@ public class ClassDefinition extends TypeDefinition {
         // Cast succeeds by construction because the type has been correctly set
         // in the constructor.
         return (ClassType) super.getType();
-    };
+    }
 
     public ClassDefinition getSuperClass() {
         return superClass;
@@ -67,14 +91,23 @@ public class ClassDefinition extends TypeDefinition {
 
     public ClassDefinition(ClassType type, Location location, ClassDefinition superClass) {
         super(type, location);
-        EnvironmentExp parent;
-        if (superClass != null) {
-            parent = superClass.getMembers();
-        } else {
-            parent = null;
-        }
-        members = new EnvironmentExp(parent);
+        EnvironmentExp parent = (superClass != null) ? superClass.getMembers() : null;
+        this.members = new EnvironmentExp(parent);
         this.superClass = superClass;
+    }
+
+    /**
+     * Synchronise les compteurs et la table des méthodes à partir de la super-classe.
+     * Doit être appelé au début de la Passe 2.
+     */
+    public void cacheParentManagement() {
+        if (superClass != null) {
+            // On hérite des labels de méthodes du père
+            this.methodLabels.putAll(superClass.getMethodLabels());
+            // On hérite des compteurs
+            this.setNumberOfFields(superClass.getNumberOfFields());
+            this.setNumberOfMethods(superClass.getNumberOfMethods());
+        }
     }
     
 }

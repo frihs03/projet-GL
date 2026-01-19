@@ -21,15 +21,13 @@ import java.util.Map;
  * @date 01/01/2026
  */
 public class EnvironmentExp {
-    // A FAIRE : implémenter la structure de donnée représentant un
-    // environnement (association nom -> définition, avec possibilité
-    // d'empilement).
+
     private final Map<Symbol,ExpDefinition> env;
     EnvironmentExp parentEnvironment;
     
     public EnvironmentExp(EnvironmentExp parentEnvironment) {
         this.parentEnvironment = parentEnvironment;
-        this.env=new HashMap<>();    
+        this.env = new HashMap<>();
     }
 
     public static class DoubleDefException extends Exception {
@@ -41,11 +39,11 @@ public class EnvironmentExp {
      * symbol is undefined.
      */
     public ExpDefinition get(Symbol key) {
-        ExpDefinition def= env.get(key);
+        ExpDefinition def = env.get(key);
         if (def!=null){
             return def;
         }
-        if(parentEnvironment!=null){
+        if(parentEnvironment != null){
             return parentEnvironment.get(key);
         }
         return null;

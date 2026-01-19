@@ -1,0 +1,19 @@
+// Description:
+//    Test de la robustesse du TSTO dans le bloc init.A.
+//    Le champ 'x' est initialisé par un calcul complexe et un appel.
+//
+// Resultats:
+//    10
+
+class InitStack {
+    int x = (1 + 1) + (1 + 1) + getVal(2, 4);
+
+    int getVal(int a, int b) {
+        return a + b;
+    }
+}
+
+{
+    InitStack i = new InitStack();
+    println(i.x);
+}

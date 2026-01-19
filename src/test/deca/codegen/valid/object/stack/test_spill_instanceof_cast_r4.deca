@@ -1,0 +1,27 @@
+// Description:
+//    Test de robustesse : Spilling pendant instanceof et cast.
+//    L'expression qui calcule l'objet sature les registres R2 et R3.
+//    Le compilateur doit spiller pour faire le test de type.
+//    Option : -r 4
+//
+// Resultats:
+//    OK
+
+class A {
+    int id;
+    A set(int i) { id = i; return this; }
+}
+class B extends A {}
+
+{
+    A obj = new B();
+    int x = 0;
+    B b;
+
+    if ( (obj.set(x+1).set(x+2)) instanceof B ) {
+        b = (B)(obj.set(1).set(2));
+        println("OK");
+    } else {
+        println("KO");
+    }
+}

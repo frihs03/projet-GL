@@ -1,0 +1,16 @@
+//Description : héritage de champs et de méthodes par une sous classe
+class A {
+    int x=1 ;
+    void method(){
+        println("methode de A");
+    }
+}
+class B extends A {
+
+}
+
+{
+    B b = new B();
+    println(b.x);
+    b.method();
+}

@@ -1,0 +1,31 @@
+// Description :
+//    Vérification contextuelle d'une méthode avec un corps assembleur (asm).
+//    Le compilateur doit valider la signature de la méthode et permettre 
+//    son appel dans le programme principal.
+//
+// Resultats :
+//    Arbre décoré sans erreur.
+//
+// Historique :
+//    cree le 18/01/2026
+
+class Math {
+    /**
+     * Méthode calculant le carré en assembleur.
+     * La sémantique Deca ne vérifie pas le contenu de la chaîne.
+     */
+    int square(int n) asm(
+        "LOAD -3(LB), R0
+         MUL -3(LB), R0
+         RTS"
+    );
+}
+
+{
+    Math m = new Math();
+    int result;
+    
+    // L'analyseur doit vérifier que 'square' existe dans 'Math'
+    // et que l'argument '5' est compatible avec 'int'.
+    result = m.square(5);
+}

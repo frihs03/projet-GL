@@ -1,0 +1,19 @@
+// Description :
+//    Vérification de l'erreur de déréférencement nul lors d'un appel de méthode.
+//
+// Resultats :
+//    Erreur : Déréférence d'un objet null
+//
+// Historique :
+//    cree le 18/01/2026
+
+class A {
+    void sayHello() {
+        println("Hello");
+    }
+}
+
+{
+    A a = null;
+    a.sayHello();
+}

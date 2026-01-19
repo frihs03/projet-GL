@@ -1,0 +1,7 @@
+//Description : test de this dans le main : regle 3.43
+// Resultats :
+// Erreur contextuelle
+// Ligne <6> : 'this' ne peut pas être utilisé dans le main
+{
+    this;
+}
