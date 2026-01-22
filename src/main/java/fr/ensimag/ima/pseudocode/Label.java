@@ -22,5 +22,19 @@ public class Label extends Operand {
         Validate.isTrue(name.matches("^[a-zA-Z][a-zA-Z0-9_.]*$"), "Invalid label name " + name);
         this.name = name;
     }
+
+    /**
+     * Constructor for error labels with an associated message.
+     */
+    public Label(String name, String errorMessage) {
+        this(name);
+        this.errorMessage = errorMessage;
+    }
+
     private String name;
+    private String errorMessage;
+
+    public String getErrorMessage() {
+        return errorMessage;
+    }
 }

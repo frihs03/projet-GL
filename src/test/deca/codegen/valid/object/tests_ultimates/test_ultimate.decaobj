@@ -1,0 +1,602 @@
+; Deca Object File - Linker version 1.0
+.export_class Entity
+  .extends Object
+  .num_fields 2
+  .num_methods 4
+  .method 1 code.Object.equals
+  .method 2 code.Entity.moveTo
+  .method 3 code.Entity.getSpeed
+  .method 4 code.Entity.action
+.end_class
+
+.export_class ComplexInit
+  .extends Object
+  .num_fields 2
+  .num_methods 1
+  .method 1 code.Object.equals
+.end_class
+
+.export_class Monster
+  .extends Entity
+  .num_fields 2
+  .num_methods 5
+  .method 1 code.Object.equals
+  .method 2 code.Entity.moveTo
+  .method 3 code.Entity.getSpeed
+  .method 4 code.Entity.action
+  .method 5 code.Monster.growl
+.end_class
+
+.export_class Hero
+  .extends Entity
+  .num_fields 3
+  .num_methods 5
+  .method 1 code.Object.equals
+  .method 2 code.Entity.moveTo
+  .method 3 code.Hero.getSpeed
+  .method 4 code.Hero.action
+  .method 5 code.Hero.heal
+.end_class
+
+.export_class MathUtils
+  .extends Object
+  .num_fields 0
+  .num_methods 3
+  .method 1 code.Object.equals
+  .method 2 code.MathUtils.fastMult2
+  .method 3 code.MathUtils.fibo
+.end_class
+
+.code_methods
+; Construction de la table des methodes de MathUtils
+	LEA offset(VTABLE:Object)(GB), R0
+	STORE R0, offset(VTABLE:MathUtils)(GB)
+	LOAD offset(VTABLE:Object) + 1(GB), R0
+	STORE R0, offset(VTABLE:MathUtils) + 1(GB)
+	LOAD code.MathUtils.fastMult2, R0
+	STORE R0, 2(GB)
+	LOAD code.MathUtils.fibo, R0
+	STORE R0, 3(GB)
+; Construction de la table des methodes de Entity
+	LEA offset(VTABLE:Object)(GB), R0
+	STORE R0, offset(VTABLE:Entity)(GB)
+	LOAD offset(VTABLE:Object) + 1(GB), R0
+	STORE R0, offset(VTABLE:Entity) + 1(GB)
+	LOAD code.Entity.moveTo, R0
+	STORE R0, 2(GB)
+	LOAD code.Entity.getSpeed, R0
+	STORE R0, 3(GB)
+	LOAD code.Entity.action, R0
+	STORE R0, 4(GB)
+; Construction de la table des methodes de Hero
+	LEA offset(VTABLE:Entity)(GB), R0
+	STORE R0, offset(VTABLE:Hero)(GB)
+	LOAD offset(VTABLE:Entity) + 1(GB), R0
+	STORE R0, offset(VTABLE:Hero) + 1(GB)
+	LOAD offset(VTABLE:Entity) + 2(GB), R0
+	STORE R0, offset(VTABLE:Hero) + 2(GB)
+	LOAD offset(VTABLE:Entity) + 3(GB), R0
+	STORE R0, offset(VTABLE:Hero) + 3(GB)
+	LOAD offset(VTABLE:Entity) + 4(GB), R0
+	STORE R0, offset(VTABLE:Hero) + 4(GB)
+	LOAD code.Hero.getSpeed, R0
+	STORE R0, 3(GB)
+	LOAD code.Hero.action, R0
+	STORE R0, 4(GB)
+	LOAD code.Hero.heal, R0
+	STORE R0, 5(GB)
+; Construction de la table des methodes de Monster
+	LEA offset(VTABLE:Entity)(GB), R0
+	STORE R0, offset(VTABLE:Monster)(GB)
+	LOAD offset(VTABLE:Entity) + 1(GB), R0
+	STORE R0, offset(VTABLE:Monster) + 1(GB)
+	LOAD offset(VTABLE:Entity) + 2(GB), R0
+	STORE R0, offset(VTABLE:Monster) + 2(GB)
+	LOAD offset(VTABLE:Entity) + 3(GB), R0
+	STORE R0, offset(VTABLE:Monster) + 3(GB)
+	LOAD offset(VTABLE:Entity) + 4(GB), R0
+	STORE R0, offset(VTABLE:Monster) + 4(GB)
+	LOAD code.Monster.growl, R0
+	STORE R0, 5(GB)
+; Construction de la table des methodes de ComplexInit
+	LEA offset(VTABLE:Object)(GB), R0
+	STORE R0, offset(VTABLE:ComplexInit)(GB)
+	LOAD offset(VTABLE:Object) + 1(GB), R0
+	STORE R0, offset(VTABLE:ComplexInit) + 1(GB)
+; Initialisation des champs de MathUtils
+init.MathUtils:
+	TSTO #0	; TSTO: 0 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 0 (Params) + 0 (SavedRegs)
+	BOV stack_overflow
+	RTS
+; Code de la méthode fastMult2
+code.MathUtils.fastMult2:
+LOAD -3(LB), R0
+         ADD R0, R0
+         RTS
+; Code de la méthode fibo
+code.MathUtils.fibo:
+	TSTO #7	; TSTO: 7 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 4 (Params) + 3 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	PUSH R3
+	PUSH R4
+	LOAD -3(LB), R2
+	LOAD #1, R3
+	CMP R3, R2
+	BGT else.0
+	LOAD -3(LB), R2
+	LOAD R2, R0
+	BRA end.MathUtils.fibo
+	BRA end_if.0
+else.0:
+end_if.0:
+	ADDSP #2
+	LOAD -2(LB), R3
+	STORE R3, 0(SP)
+	LOAD -3(LB), R3
+	SUB #1, R3
+	STORE R3, -1(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 3(R0)
+	SUBSP #2
+	LOAD R0, R2
+	ADDSP #2
+	LOAD -2(LB), R4
+	STORE R4, 0(SP)
+	LOAD -3(LB), R4
+	SUB #2, R4
+	STORE R4, -1(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 3(R0)
+	SUBSP #2
+	LOAD R0, R3
+	ADD R3, R2
+	LOAD R2, R0
+	BRA end.MathUtils.fibo
+	WSTR "Erreur : sortie de la méthode MathUtils.fibo sans instruction return"
+	WNL
+	ERROR
+end.MathUtils.fibo:
+	POP R4
+	POP R3
+	POP R2
+	RTS
+; Initialisation des champs de Entity
+init.Entity:
+	TSTO #1	; TSTO: 1 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 0 (Params) + 1 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	LOAD -2(LB), R1
+	LOAD #0, R2
+	STORE R2, 1(R1)
+	LOAD -2(LB), R1
+	LOAD #0, R2
+	STORE R2, 2(R1)
+	POP R2
+	RTS
+; Code de la méthode moveTo
+code.Entity.moveTo:
+	TSTO #2	; TSTO: 2 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 0 (Params) + 2 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ null_dereference
+	STORE R2, 1(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ null_dereference
+	STORE R2, 2(R3)
+end.Entity.moveTo:
+	POP R3
+	POP R2
+	RTS
+; Code de la méthode getSpeed
+code.Entity.getSpeed:
+	TSTO #1	; TSTO: 1 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 0 (Params) + 1 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	LOAD #1, R2
+	LOAD R2, R0
+	BRA end.Entity.getSpeed
+	WSTR "Erreur : sortie de la méthode Entity.getSpeed sans instruction return"
+	WNL
+	ERROR
+end.Entity.getSpeed:
+	POP R2
+	RTS
+; Code de la méthode action
+code.Entity.action:
+	TSTO #5	; TSTO: 5 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 3 (Params) + 2 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	PUSH R3
+	WSTR "Entity bouge... (Vitesse: "
+	ADDSP #1
+	LOAD -2(LB), R3
+	STORE R3, 0(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 3(R0)
+	SUBSP #1
+	LOAD R0, R2
+	LOAD R2, R1
+	WINT
+	WSTR ")"
+	WNL
+end.Entity.action:
+	POP R3
+	POP R2
+	RTS
+; Initialisation des champs de Hero
+init.Hero:
+	TSTO #1	; TSTO: 1 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 0 (Params) + 1 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	LOAD -2(LB), R1
+	PUSH R1
+	BSR init.Entity
+	SUBSP #1
+	LOAD -2(LB), R1
+	LOAD #100, R2
+	STORE R2, 3(R1)
+	POP R2
+	RTS
+; Code de la méthode getSpeed
+code.Hero.getSpeed:
+	TSTO #1	; TSTO: 1 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 0 (Params) + 1 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	LOAD #2, R2
+	LOAD R2, R0
+	BRA end.Hero.getSpeed
+	WSTR "Erreur : sortie de la méthode Hero.getSpeed sans instruction return"
+	WNL
+	ERROR
+end.Hero.getSpeed:
+	POP R2
+	RTS
+; Code de la méthode action
+code.Hero.action:
+	TSTO #5	; TSTO: 5 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 3 (Params) + 2 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	PUSH R3
+	WSTR "Hero se deplace... "
+	WSTR "(Vitesse: "
+	ADDSP #1
+	LOAD -2(LB), R3
+	STORE R3, 0(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 3(R0)
+	SUBSP #1
+	LOAD R0, R2
+	LOAD R2, R1
+	WINT
+	WSTR ")"
+	WNL
+end.Hero.action:
+	POP R3
+	POP R2
+	RTS
+; Code de la méthode heal
+code.Hero.heal:
+	TSTO #2	; TSTO: 2 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 0 (Params) + 2 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R2
+	CMP #null, R2
+	BEQ null_dereference
+	LOAD 3(R2), R2
+	ADD #10, R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ null_dereference
+	STORE R2, 3(R3)
+end.Hero.heal:
+	POP R3
+	POP R2
+	RTS
+; Initialisation des champs de Monster
+init.Monster:
+	TSTO #0	; TSTO: 0 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 0 (Params) + 0 (SavedRegs)
+	BOV stack_overflow
+	LOAD -2(LB), R1
+	PUSH R1
+	BSR init.Entity
+	SUBSP #1
+	RTS
+; Code de la méthode growl
+code.Monster.growl:
+	TSTO #0	; TSTO: 0 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 0 (Params) + 0 (SavedRegs)
+	BOV stack_overflow
+	WSTR "Grrr"
+	WNL
+end.Monster.growl:
+	RTS
+; Initialisation des champs de ComplexInit
+init.ComplexInit:
+	TSTO #7	; TSTO: 7 = 0 (VTables) + 0 (Vars) + 0 (Temp) + 4 (Params) + 3 (SavedRegs)
+	BOV stack_overflow
+	PUSH R2
+	PUSH R3
+	PUSH R4
+	LOAD -2(LB), R1
+	NEW #1, R2
+	BOV heap_overflow
+	LEA offset(VTABLE:MathUtils)(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.MathUtils
+	POP R2
+	STORE R2, 1(R1)
+	LOAD -2(LB), R1
+	ADDSP #2
+	LOAD -2(LB), R3
+	LOAD 1(R3), R3
+	STORE R3, 0(SP)
+	LOAD #10, R3
+	STORE R3, -1(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 2(R0)
+	SUBSP #2
+	LOAD R0, R2
+	LOAD #5, R3
+	MUL #4, R3
+	ADD R3, R2
+	LOAD #100, R3
+	QUO #2, R3
+	BOV division_by_zero
+	ADD R3, R2
+	ADDSP #2
+	LOAD -2(LB), R4
+	LOAD 1(R4), R4
+	STORE R4, 0(SP)
+	LOAD #400, R4
+	STORE R4, -1(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 2(R0)
+	SUBSP #2
+	LOAD R0, R3
+	ADD R3, R2
+	LOAD #1000, R3
+	SUB #5, R3
+	ADD #4, R3
+	ADD R3, R2
+	STORE R2, 2(R1)
+	POP R4
+	POP R3
+	POP R2
+	RTS
+
+.code_main
+	TSTO #15	; TSTO: 15 = 2 (VTables) + 9 (Vars) + 0 (Temp) + 4 (Params)
+	BOV stack_overflow
+	ADDSP #11
+; Début du code main
+	NEW #1, R2
+	BOV heap_overflow
+	LEA offset(VTABLE:MathUtils)(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.MathUtils
+	POP R2
+	STORE R2, offset(VAR:mu)(GB)
+	LOAD #10, R2
+	STORE R2, offset(VAR:a)(GB)
+	LOAD #20, R2
+	STORE R2, offset(VAR:b)(GB)
+	LOAD #30, R2
+	STORE R2, offset(VAR:c)(GB)
+	LOAD #40, R2
+	STORE R2, offset(VAR:d)(GB)
+	WSTR "--- Debut du Boss Final ---"
+	WNL
+	WSTR "1. Test ASM et Spilling Arithmétique :"
+	WNL
+	NEW #3, R2
+	BOV heap_overflow
+	LEA offset(VTABLE:ComplexInit)(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.ComplexInit
+	POP R2
+	STORE R2, offset(VAR:ci)(GB)
+	WSTR "Resultat complexe = "
+	LOAD offset(VAR:ci)(GB), R2
+	CMP #null, R2
+	BEQ null_dereference
+	LOAD 2(R2), R2
+	LOAD R2, R1
+	WINT
+	WNL
+	WSTR "2. Test Polymorphisme et Protected :"
+	WNL
+	NEW #4, R2
+	BOV heap_overflow
+	LEA offset(VTABLE:Hero)(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Hero
+	POP R2
+	STORE R2, offset(VAR:e1)(GB)
+	NEW #3, R2
+	BOV heap_overflow
+	LEA offset(VTABLE:Monster)(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Monster
+	POP R2
+	STORE R2, offset(VAR:e2)(GB)
+	ADDSP #1
+	LOAD offset(VAR:e1)(GB), R3
+	STORE R3, 0(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 4(R0)
+	SUBSP #1
+	LOAD R0, R2
+	WSTR "Monstre se deplace... "
+	WSTR "(Vitesse: "
+	ADDSP #1
+	LOAD offset(VAR:e2)(GB), R3
+	STORE R3, 0(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 3(R0)
+	SUBSP #1
+	LOAD R0, R2
+	LOAD R2, R1
+	WINT
+	WSTR ")"
+	WNL
+	WSTR "3. Test Recursion (Fibonacci) :"
+	WNL
+	WSTR "Fibo(10) = "
+	ADDSP #2
+	LOAD offset(VAR:mu)(GB), R3
+	STORE R3, 0(SP)
+	LOAD #10, R3
+	STORE R3, -1(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 3(R0)
+	SUBSP #2
+	LOAD R0, R2
+	LOAD R2, R1
+	WINT
+	WNL
+	WSTR "4. Test InstanceOf et Cast :"
+	WNL
+	LOAD offset(VAR:e1)(GB), R2
+	LOAD #0, R0
+	CMP #null, R2
+	BEQ instance_end.0
+	LEA offset(VTABLE:Hero)(GB), R1
+	LOAD 0(R2), R3
+vtable_search_loop.0:
+	CMP R1, R3
+	BEQ instance_ok.0
+	LOAD 0(R3), R3
+	CMP #null, R3
+	BNE vtable_search_loop.0
+	BRA instance_end.0
+instance_ok.0:
+	LOAD #1, R0
+instance_end.0:
+	LOAD R0, R2
+	LOAD R2, R0
+	CMP #1, R0
+	BNE else.1
+	ADDSP #1
+	LOAD offset(VAR:e1)(GB), R3
+	CMP #null, R3
+	BEQ cast_final_success.0
+	LEA offset(VTABLE:Hero)(GB), R0
+	LOAD 0(R3), R4
+vtable_search_loop.1:
+	CMP R0, R4
+	BEQ cast_internal_success.0
+	LOAD 0(R4), R4
+	CMP #null, R4
+	BNE vtable_search_loop.1
+	BRA cast_error
+cast_internal_success.0:
+cast_final_success.0:
+	STORE R3, 0(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 5(R0)
+	SUBSP #1
+	LOAD R0, R2
+	WSTR "C'est un Hero, soin effectue. PV = "
+	LOAD offset(VAR:e1)(GB), R2
+	CMP #null, R2
+	BEQ cast_final_success.1
+	LEA offset(VTABLE:Hero)(GB), R0
+	LOAD 0(R2), R3
+vtable_search_loop.2:
+	CMP R0, R3
+	BEQ cast_internal_success.1
+	LOAD 0(R3), R3
+	CMP #null, R3
+	BNE vtable_search_loop.2
+	BRA cast_error
+cast_internal_success.1:
+cast_final_success.1:
+	CMP #null, R2
+	BEQ null_dereference
+	LOAD 3(R2), R2
+	LOAD R2, R1
+	WINT
+	WNL
+	BRA end_if.1
+else.1:
+end_if.1:
+	LOAD offset(VAR:a)(GB), R2
+	LOAD #10, R3
+	CMP R3, R2
+	BNE else.2
+	LOAD offset(VAR:b)(GB), R2
+	LOAD #20, R3
+	CMP R3, R2
+	BNE else.2
+	LOAD offset(VAR:c)(GB), R2
+	LOAD #30, R3
+	CMP R3, R2
+	BNE else.2
+	LOAD offset(VAR:d)(GB), R2
+	LOAD #40, R3
+	CMP R3, R2
+	BNE else.2
+	ADDSP #2
+	LOAD offset(VAR:mu)(GB), R3
+	STORE R3, 0(SP)
+	LOAD #1, R3
+	STORE R3, -1(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ null_dereference
+	LOAD 0(R0), R0
+	BSR 2(R0)
+	SUBSP #2
+	LOAD R0, R2
+	LOAD #2, R3
+	CMP R3, R2
+	BNE else.2
+	WSTR "--- Victoire ---"
+	WNL
+	BRA end_if.2
+else.2:
+	WSTR "--- Defaite (Erreur Bool) ---"
+	WNL
+end_if.2:

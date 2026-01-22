@@ -1,0 +1,19 @@
+// Particle.deca
+class Particle {
+    float velocity = 0.0;
+    float position = 0.0;
+
+    void accelerate(float force) {
+        velocity = velocity + force;
+        position = position + velocity;
+    }
+
+    float getPos() {
+        return position;
+    }
+
+    // Dépendance cyclique vers World
+    void update(World w) {
+        w.applyForces(this);
+    }
+}

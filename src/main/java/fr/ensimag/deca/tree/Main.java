@@ -31,8 +31,12 @@ public class Main extends AbstractMain {
         this.insts = insts;
     }
 
+    public ListDeclVar getDeclVariables() {
+        return declVariables;
+    }
+
     @Override
-    protected void verifyMain(DecacCompiler compiler) throws ContextualError {
+    public void verifyMain(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify Main: start");
         //environnement des expressions de main
         EnvironmentExp env = new EnvironmentExp(null);
@@ -42,7 +46,7 @@ public class Main extends AbstractMain {
     }
 
     @Override
-    protected void codeGenMain(DecacCompiler compiler) {
+    public void codeGenMain(DecacCompiler compiler) {
         compiler.addComment("Début du code main");
         compiler.getRegM().reset();
 
@@ -51,12 +55,19 @@ public class Main extends AbstractMain {
 
         for (AbstractDeclVar decl : declVariables.getList()) {
             DeclVar var = (DeclVar) decl;
-            var.getVarName().getVariableDefinition().setOperand(new RegisterOffset(globalOffset, Register.GB));
+            if (var.getVarName().getVariableDefinition().getOperand() == null) {
+                var.getVarName().getVariableDefinition().setOperand(new RegisterOffset(globalOffset, Register.GB));
+            }
             globalOffset++;
         }
 
         declVariables.codeGenListDeclVar(compiler);
         insts.codeGenListInst(compiler);
+
+        if (compiler.getCompilerOptions().getCompileOnly()) {
+            return;
+        }
+
 
         int nbVars = declVariables.size();
         int maxTemp = compiler.getRegM().getMaxTempStackOffset();

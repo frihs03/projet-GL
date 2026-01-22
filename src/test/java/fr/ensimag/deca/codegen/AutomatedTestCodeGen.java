@@ -30,7 +30,6 @@ public class AutomatedTestCodeGen {
             } catch (Exception e) {
                 System.err.println("Erreur fatale : " + e.getMessage());
             } finally {
-                // 4. Nettoyage
                 Files.deleteIfExists(assPath);
             }
         });

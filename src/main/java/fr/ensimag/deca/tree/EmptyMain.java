@@ -17,11 +17,11 @@ import java.io.PrintStream;
  */
 public class EmptyMain extends AbstractMain {
     @Override
-    protected void verifyMain(DecacCompiler compiler) throws ContextualError {
+    public void verifyMain(DecacCompiler compiler) throws ContextualError {
     }
 
     @Override
-    protected void codeGenMain(DecacCompiler compiler) {
+    public void codeGenMain(DecacCompiler compiler) {
         compiler.addComment("Main vide");
         compiler.getRegM().reset();
         int vTableSize = compiler.getNextGlobalOffset() - 1;

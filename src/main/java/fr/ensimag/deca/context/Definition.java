@@ -22,6 +22,11 @@ public abstract class Definition {
         return res;
     }
 
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+
     public abstract String getNature();
 
     public Definition(Type type, Location location) {

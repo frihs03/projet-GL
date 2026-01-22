@@ -29,7 +29,7 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
     /**
      * Pass 1 of [SyntaxeContextuelle]
      */
-    void verifyListClass(DecacCompiler compiler) throws ContextualError {
+    public void verifyListClass(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify listClass: start");
         for (AbstractDeclClass declClass : getList()){
             declClass.verifyClass(compiler);

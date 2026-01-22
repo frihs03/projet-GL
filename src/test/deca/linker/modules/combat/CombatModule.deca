@@ -1,0 +1,14 @@
+// CombatModule.deca
+class Warrior extends AbstractEntity {
+    int strength = 50;
+
+    void identify() {
+        println("I am a Warrior (Strength: ", strength, ")");
+    }
+
+    // Dépendance cyclique : utilise la classe 'Game' définie dans le Main
+    void joinGame(Game g) {
+        println("Warrior joining game...");
+        g.registerWarrior(this);
+    }
+}

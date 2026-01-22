@@ -77,6 +77,10 @@ public class EnvironmentType {
         return envTypes.get(s);
     }
 
+    public Map<Symbol, TypeDefinition> getMap() {
+        return envTypes;
+    }
+
     public final VoidType    VOID;
     public final IntType     INT;
     public final FloatType   FLOAT;

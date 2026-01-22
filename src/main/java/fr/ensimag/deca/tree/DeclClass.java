@@ -95,57 +95,42 @@ public class DeclClass extends AbstractDeclClass {
     }
 
     @Override
-    protected void codeGenDeclClass(DecacCompiler compiler) {
+    public void codeGenDeclClass(DecacCompiler compiler) {
         String name = className.getName().getName();
         compiler.addComment("Construction de la table des methodes de " + name);
 
-        // 1. Récupération des définitions
         ClassDefinition classDef = this.className.getClassDefinition();
         ClassDefinition superDef = this.superClass.getClassDefinition();
 
-        // 2. Récupération des adresses (calculées par Program en Passe 1)
-        DAddr addressClass = classDef.getOperand();
-        DAddr addressSuper = superDef.getOperand();
+        RegisterOffset addressClass = (RegisterOffset) classDef.getOperand();
+        RegisterOffset addressSuper = (RegisterOffset) superDef.getOperand();
 
-        int offsetClass = getOffset(classDef);
-        int offsetSuper = getOffset(superDef);
-
-        // 3. Lien vers la super-classe (offset 0)
-        // LEA adresse_super, R0
         compiler.addInstruction(new LEA(addressSuper, Register.R0));
-        // STORE R0, adresse_classe
         compiler.addInstruction(new STORE(Register.R0, addressClass));
 
-        // 4. Copie des méthodes héritées
-        // On copie la table du père dans celle du fils (sauf le lien super déjà  fait)
         int nbSuperMethods = superDef.getNumberOfMethods();
         for (int i = 1; i <= nbSuperMethods; i++) {
-            // LOAD offset_super + i (GB), R0
-            compiler.addInstruction(new LOAD(new RegisterOffset(offsetSuper + i, Register.GB), Register.R0));
-            // STORE R0, offset_classe + i (GB)
-            compiler.addInstruction(new STORE(Register.R0, new RegisterOffset(offsetClass + i, Register.GB)));
+            RegisterOffset addrSuperMethod = addressSuper.plus(i);
+            RegisterOffset addrClassMethod = addressClass.plus(i);
+            compiler.addInstruction(new LOAD(addrSuperMethod, Register.R0));
+            compiler.addInstruction(new STORE(Register.R0, addrClassMethod));
         }
         methods.codeGenListDeclMethod(compiler, classDef);
     }
 
 
     @Override
-    protected void codeGenDeclClassBody(DecacCompiler compiler) {
+    public void codeGenDeclClassBody(DecacCompiler compiler) {
         String classNameStr = this.className.getName().getName();
         compiler.addComment("Initialisation des champs de " + classNameStr);
         Label initLabel = new Label("init." + classNameStr);
         compiler.addLabel(initLabel);
 
-        // Buffering
         IMAProgram bodyBuffer = new IMAProgram();
         IMAProgram mainFile = compiler.swapProgram(bodyBuffer);
 
         compiler.getRegM().reset();
 
-        // Sauvegarde registres si besoin (TSTO #0 pour l'instant)
-        // (En général init utilise R0 et R1 qui sont scratch, donc pas besoin de push sauf si expressions complexes)
-
-        // Appel de l'initialisation de la super-classe (sauf si c'est Object)
         if (!this.superClass.getName().getName().equals("Object")) {
             compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), Register.R1));
             compiler.addInstruction(new PUSH(Register.R1));

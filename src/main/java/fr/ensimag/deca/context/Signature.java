@@ -24,6 +24,10 @@ public class Signature {
         return args.size();
     }
 
+    public List<Type> getArgs() {
+        return args;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {

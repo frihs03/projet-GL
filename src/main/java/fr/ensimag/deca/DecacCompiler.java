@@ -3,15 +3,15 @@ package fr.ensimag.deca;
 import fr.ensimag.deca.codegen.CodeGenHelper;
 import fr.ensimag.deca.codegen.LabelGenerator;
 import fr.ensimag.deca.codegen.RegisterManager;
-import fr.ensimag.deca.context.EnvironmentType;
+import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
+import fr.ensimag.deca.tools.DecaObjectFile;
+import fr.ensimag.deca.tools.DecaObjectLoader;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
-import fr.ensimag.deca.tree.AbstractExpr;
-import fr.ensimag.deca.tree.AbstractProgram;
-import fr.ensimag.deca.tree.LocationException;
+import fr.ensimag.deca.tree.*;
 import fr.ensimag.ima.pseudocode.*;
 
 import java.io.File;
@@ -19,6 +19,9 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import fr.ensimag.ima.pseudocode.instructions.POP;
 import fr.ensimag.ima.pseudocode.instructions.PUSH;
@@ -53,6 +56,7 @@ public class DecacCompiler {
     private final LabelGenerator labelGenerator = new LabelGenerator();
     private Label currentReturnLabel;
     private final CodeGenHelper codeGenHelper = new CodeGenHelper(this);
+    public final EnvironmentType environmentType;
 
     // NOUVEAU : Pour gérer l'offset des variables globales après les VTables
     private int nextGlobalOffset = 1; // 1 par défaut (si pas d'objet, on commence à 1(GB))
@@ -77,17 +81,46 @@ public class DecacCompiler {
     }
 
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
+        this(compilerOptions, source, new SymbolTable());
+    }
+
+    public DecacCompiler(CompilerOptions compilerOptions, File source, SymbolTable symbolTable) {
         super();
         this.compilerOptions = compilerOptions;
         this.source = source;
+        this.symbolTable = symbolTable;
+        this.environmentType = new EnvironmentType(this);
     }
 
     public void setCurrentReturnLabel(Label label) {
         this.currentReturnLabel = label;
     }
 
+    /**
+     * Updates the compiler's environment with an existing one.
+     * This allows multiple compiler instances to share the same type definitions.
+     */
+    public void setEnvironmentType(EnvironmentType env) {
+        // Note: You might need to make envTypes field protected/accessible in EnvironmentType
+        this.environmentType.getMap().putAll(env.getMap());
+    }
+
     public Label getCurrentReturnLabel() {
         return this.currentReturnLabel;
+    }
+
+    /**
+     * Synchronizes this compiler's environment with another one.
+     * <p>
+     * This is essential for the two-pass mixed compilation mode, ensuring
+     * that all classes defined in other source files are visible during
+     * contextual verification.
+     * </p>
+     *
+     * @param env The environment to import definitions from.
+     */
+    public void importEnvironment(EnvironmentType env) {
+        this.environmentType.getMap().putAll(env.getMap());
     }
 
     /**
@@ -174,8 +207,7 @@ public class DecacCompiler {
  
 
     /** The global environment for types (and the symbolTable) */
-    public final SymbolTable symbolTable = new SymbolTable();
-    public final EnvironmentType environmentType = new EnvironmentType(this);
+    public SymbolTable symbolTable;
 
     public Symbol createSymbol(String name) {
         return symbolTable.create(name);
@@ -233,10 +265,11 @@ public class DecacCompiler {
         String sourceFile = source.getAbsolutePath();
         String destFile = null;
         int lastDot = sourceFile.lastIndexOf('.');
+        String extension = compilerOptions.getCompileOnly() ? ".decaobj" : ".ass";
         if (lastDot != -1) {
-            destFile = sourceFile.substring(0, lastDot) + ".ass";
+            destFile = sourceFile.substring(0, lastDot) + extension;
         } else {
-            destFile = sourceFile + ".ass";
+            destFile = sourceFile + extension;
         }
         PrintStream err = System.err;
         PrintStream out = System.out;
@@ -282,6 +315,7 @@ public class DecacCompiler {
             throws DecacFatalError, LocationException {
 
         this.regM.setMaxRegisters(compilerOptions.getRegisters());
+        loadDependencies();
         AbstractProgram prog = doLexingAndParsing(sourceName, err);
 
         if (prog == null) {
@@ -304,6 +338,11 @@ public class DecacCompiler {
             return false;
         }
 
+        if (compilerOptions.getCompileOnly()) {
+            DecaObjectFile obj = compileToObject(prog, destName);
+            return obj == null;
+        }
+
         prog.codeGenProgram(this);
         LOG.debug("Generated assembly code:" + nl + program.display());
         LOG.info("Output file assembly file is: " + destName);
@@ -321,6 +360,206 @@ public class DecacCompiler {
         LOG.info("Compilation of " + sourceName + " successful.");
         return false;
     }
+
+    /**
+     * Compiles the source into two separate segments: class methods and main block.
+     *
+     * @param prog The decorated AST.
+     * @param destName Output path.
+     * @return true on error.
+     */
+    public DecaObjectFile compileToObject(AbstractProgram prog, String destName) throws DecacFatalError {
+        this.program = new IMAProgram();
+        DecaObjectFile objectFile = new DecaObjectFile();
+        objectFile.setOriginFile(this.source);
+
+        Program p = (Program) prog;
+
+        this.prepareSymbolicLayout(p);
+
+        IMAProgram vTableBuffer = new IMAProgram();
+        IMAProgram original = this.swapProgram(vTableBuffer);
+
+        p.getClasses().codeGenListDeclClass(this);
+
+        objectFile.setVTableInstructions(vTableBuffer);
+        this.swapProgram(original);
+
+        IMAProgram methodsBuffer = new IMAProgram();
+        this.swapProgram(methodsBuffer);
+
+        p.getClasses().codeGenListDeclClassBody(this);
+
+        objectFile.setMethodInstructions(methodsBuffer);
+        this.swapProgram(original);
+
+        // 4. Generate Main Block (Section .code_main)
+        if (!(p.getMain() instanceof fr.ensimag.deca.tree.EmptyMain)) {
+            IMAProgram mainBuffer = new IMAProgram();
+            this.swapProgram(mainBuffer);
+
+            p.getMain().codeGenMain(this);
+
+            objectFile.setMainInstructions(mainBuffer);
+
+            this.swapProgram(original);
+        }
+
+        // 5. Export Class Metadata
+        for (AbstractDeclClass decl : p.getClasses().getList()) {
+            DeclClass c = (DeclClass) decl;
+            objectFile.addExportedClass(c.getClassName().getName().toString(),
+                    c.getClassName().getClassDefinition());
+        }
+
+        if (destName != null) {
+            try (FileOutputStream fstream = new FileOutputStream(destName)) {
+                objectFile.dump(new PrintStream(fstream));
+            } catch (IOException e) {
+                throw new DecacFatalError("Impossible d'écrire dans le fichier: " + e.getMessage());
+            }
+        }
+
+
+        return objectFile;
+    }
+
+    /**
+     * Prepares the symbolic layout for the linker.
+     * <p>
+     * Assigns a {@link SymbolicOffset} to every class (local or imported) and
+     * every global variable. This ensures {@code getOperand()} never returns null.
+     * </p>
+     *
+     * @param prog The program AST.
+     */
+    public void prepareSymbolicLayout(AbstractProgram prog) {
+        for (TypeDefinition def : this.environmentType.getMap().values()) {
+            if (def.isClass() && ((ClassDefinition) def).getOperand() == null) {
+                String name = def.getType().getName().getName();
+                ((ClassDefinition) def).setOperand(new RegisterOffset(new SymbolicOffset("VTABLE:" + name), Register.GB));
+            }
+        }
+
+        if (!(prog instanceof Program)) return;
+        Program p = (Program) prog;
+
+        int currentOffset = 1;
+        ClassDefinition objectDef = this.environmentType.OBJECT.getDefinition();
+        if (objectDef.getOperand() == null) {
+            objectDef.setOperand(new RegisterOffset(new SymbolicOffset("VTABLE:Object"), Register.GB));
+        }
+        currentOffset += 1 + objectDef.getNumberOfMethods();
+
+        for (AbstractDeclClass decl : p.getClasses().getList()) {
+            DeclClass c = (DeclClass) decl;
+            ClassDefinition def = c.getClassName().getClassDefinition();
+            String className = c.getClassName().getName().toString();
+            def.setOperand(new RegisterOffset(new SymbolicOffset("VTABLE:" + className), Register.GB));
+
+            ClassDefinition superDef = def.getSuperClass();
+            while (superDef != null) {
+                if (superDef.getOperand() == null) {
+                    String superName = superDef.getType().getName().toString();
+                    superDef.setOperand(new RegisterOffset(new SymbolicOffset("VTABLE:" + superName), Register.GB));
+                }
+                superDef = superDef.getSuperClass();
+            }
+        }
+        this.setNextGlobalOffset(currentOffset);
+        if (p.getMain() instanceof Main mainBlock) {
+            for (AbstractDeclVar decl : mainBlock.getDeclVariables().getList()) {
+                DeclVar var = (DeclVar) decl;
+                String varName = var.getVarName().getName().toString();
+
+                var.getVarName().getVariableDefinition().setOperand(
+                        new RegisterOffset(new SymbolicOffset("VAR:" + varName), Register.GB)
+                );
+            }
+        }
+    }
+
+    /**
+     * Loads object file dependencies into the current compiler environment.
+     * <p>
+     * This method resolves the inheritance hierarchy by mapping symbolic superclass names
+     * to actual ClassDefinitions found in the EnvironmentType.
+     * </p>
+     *
+     * @throws DecacFatalError If a dependency cannot be loaded or a parent class is missing.
+     */
+    public void loadDependencies() throws DecacFatalError {
+        List<DecaObjectFile> loadedObjects = new ArrayList<>();
+
+        for (File dep : compilerOptions.getDependencies()) {
+            try {
+                DecaObjectFile obj = DecaObjectLoader.load(dep, this.symbolTable);
+                loadedObjects.add(obj);
+
+                for (Map.Entry<String, ClassDefinition> entry : obj.getExportedClasses().entrySet()) {
+                    Symbol classSymbol = this.createSymbol(entry.getKey());
+                    ClassDefinition def = entry.getValue();
+
+                    if (def.getOperand() == null) {
+                        def.setOperand(new RegisterOffset(new SymbolicOffset("VTABLE:" + entry.getKey()), Register.GB));
+                    }
+
+                    if (this.environmentType.defOfType(classSymbol) == null) {
+                        this.environmentType.declareClass(classSymbol, entry.getValue());
+                    }
+                }
+            } catch (Exception e) {
+                throw new DecacFatalError("Failed to load " + dep.getName() + ": " + e.getMessage());
+            }
+        }
+
+        for (DecaObjectFile obj : loadedObjects) {
+            for (Map.Entry<String, String> link : obj.getParentLinks().entrySet()) {
+                ClassDefinition child = (ClassDefinition) this.environmentType.defOfType(createSymbol(link.getKey()));
+                ClassDefinition parent = (ClassDefinition) this.environmentType.defOfType(createSymbol(link.getValue()));
+                if (parent != null) {
+                    child.setSuperClass(parent);
+                    child.getMembers().setParentEnvironment(parent.getMembers());
+                }
+            }
+            for (ClassDefinition cd : obj.getExportedClasses().values()) {
+                resolveMethodTypes(cd);
+            }
+        }
+    }
+
+
+    /**
+     * Resolves all types (return and params) of methods loaded from a dependency.
+     * This is required for Pass 3 verification of the consuming file.
+     */
+    public void resolveMethodTypes(ClassDefinition classDef) {
+        for (ExpDefinition exp : classDef.getMembers().getMap().values()) {
+            if (exp.isMethod()) {
+                MethodDefinition mDef = (MethodDefinition) exp;
+
+                // 1. Resolve return type
+                Symbol retSym = mDef.getType().getName();
+                TypeDefinition retDef = this.environmentType.defOfType(retSym);
+                if (retDef == null) {
+                    throw new DecacInternalError("Linker Error: Unknown return type " + retSym + " in class " + classDef.getType().getName());
+                }
+                mDef.setType(retDef.getType());
+
+                // 2. Resolve parameters
+                List<Type> args = mDef.getSignature().getArgs();
+                for (int i = 0; i < args.size(); i++) {
+                    Symbol paramSym = args.get(i).getName();
+                    TypeDefinition paramDef = this.environmentType.defOfType(paramSym);
+                    if (paramDef == null) {
+                        throw new DecacInternalError("Linker Error: Unknown parameter type " + paramSym + " in method " + mDef.getLabel());
+                    }
+                    args.set(i, paramDef.getType());
+                }
+            }
+        }
+    }
+
 
     /**
      * Build and call the lexer and parser to build the primitive abstract

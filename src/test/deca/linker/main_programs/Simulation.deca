@@ -1,0 +1,16 @@
+// Simulation.deca
+{
+    World w = new World();
+    Particle p = new Particle();
+    int i = 0;
+
+    println("Start Simulation...");
+
+    // Boucle de calcul
+    while (i < 1000) {
+        p.update(w);
+        i = i + 1;
+    }
+
+    println("Final Position: ", p.getPos());
+}

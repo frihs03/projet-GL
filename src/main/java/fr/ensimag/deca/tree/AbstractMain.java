@@ -11,11 +11,11 @@ import fr.ensimag.deca.context.ContextualError;
  */
 public abstract class AbstractMain extends Tree {
 
-    protected abstract void codeGenMain(DecacCompiler compiler);
+    public abstract void codeGenMain(DecacCompiler compiler);
 
 
     /**
      * Implements non-terminal "main" of [SyntaxeContextuelle] in pass 3 
      */
-    protected abstract void verifyMain(DecacCompiler compiler) throws ContextualError;
+    public abstract void verifyMain(DecacCompiler compiler) throws ContextualError;
 }
