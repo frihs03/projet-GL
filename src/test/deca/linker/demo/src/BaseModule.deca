@@ -1,0 +1,13 @@
+// BaseModule.deca
+class AbstractEntity {
+    protected int id = 0;
+
+    void identify() {
+        println("I am a generic entity [ID:", id, "]");
+    }
+
+    // Cette méthode sera redéfinie très loin
+    void action() {
+        println("Doing nothing...");
+    }
+}

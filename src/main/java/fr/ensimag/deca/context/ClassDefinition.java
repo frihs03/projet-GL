@@ -23,6 +23,10 @@ public class ClassDefinition extends TypeDefinition {
         methodLabels.put(index, label);
     }
 
+    public void setSuperClass(ClassDefinition superClass) {
+        this.superClass = superClass;
+    }
+
     public Map<Integer, Label> getMethodLabels() {
         return methodLabels;
     }
@@ -83,7 +87,7 @@ public class ClassDefinition extends TypeDefinition {
     }
 
     private final EnvironmentExp members;
-    private final ClassDefinition superClass; 
+    private ClassDefinition superClass;
 
     public EnvironmentExp getMembers() {
         return members;

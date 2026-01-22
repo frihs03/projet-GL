@@ -15,3 +15,5 @@ global
 .vscode
 *.ass
 **/.ass
+*.decaobj
+**/.decaobj

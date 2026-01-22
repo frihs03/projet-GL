@@ -49,6 +49,14 @@ public class EnvironmentExp {
         return null;
     }
 
+    public Map<Symbol, ExpDefinition> getMap() {
+        return env;
+    }
+
+    public void setParentEnvironment(EnvironmentExp parent) {
+        this.parentEnvironment = parent;
+    }
+
     /**
      * Add the definition def associated to the symbol name in the environment.
      * 

@@ -140,9 +140,7 @@ public class DeclMethod extends AbstractDeclMethod {
         int methodIndex = methodDefinition.getIndex();
 
         RegisterOffset classAddr = (RegisterOffset) classDef.getOperand();
-        int classOffset = classAddr.getOffset();
-
-        RegisterOffset addrInTable = new RegisterOffset(classOffset + methodIndex, Register.GB);
+        RegisterOffset addrInTable = classAddr.plus(methodIndex);
 
         Label methodLabel = methodDefinition.getLabel();
 

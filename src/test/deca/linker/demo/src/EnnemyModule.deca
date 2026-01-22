@@ -1,0 +1,11 @@
+// EnemyModule.deca
+class Boss extends Warrior {
+    void identify() {
+        println("I am the BOSS (HP: 999)");
+    }
+
+    // Override de la méthode de base définie 2 fichiers plus haut
+    void action() {
+        println("BOSS ATTACK: METEOR STRIKE!");
+    }
+}

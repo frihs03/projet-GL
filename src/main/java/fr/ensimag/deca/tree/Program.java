@@ -55,7 +55,9 @@ public class Program extends AbstractProgram {
         MethodDefinition equalsDef = compiler.environmentType.EQUALS_DEF;
 
         Label objectEqualsLabel = equalsDef.getLabel();
-        objectDef.setOperand(new RegisterOffset(offset, Register.GB));
+        if (objectDef.getOperand() == null) {
+            objectDef.setOperand(new RegisterOffset(offset, Register.GB));
+        }
         DAddr vTableObjectAddr = objectDef.getOperand();
         offset += 1 + objectDef.getNumberOfMethods();
 
@@ -63,7 +65,9 @@ public class Program extends AbstractProgram {
             DeclClass declClass = (DeclClass) element;
             ClassDefinition classDef = declClass.getClassName().getClassDefinition();
 
-            classDef.setOperand(new RegisterOffset(offset, Register.GB));
+            if (classDef.getOperand() == null) {
+                classDef.setOperand(new RegisterOffset(offset, Register.GB));
+            }
             offset += 1 + classDef.getNumberOfMethods();
         }
         compiler.setNextGlobalOffset(offset);
@@ -79,7 +83,6 @@ public class Program extends AbstractProgram {
         classes.codeGenListDeclClass(compiler);
         main.codeGenMain(compiler);
         compiler.addFirst(new Line("Début du programme"));
-
         compiler.addInstruction(new HALT());
 
         addErrorLabels(compiler);

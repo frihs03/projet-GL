@@ -1,0 +1,14 @@
+// Test qui force le crash si LB n'est pas mis à jour
+class Crasher {
+    int recursive(int n) {
+        if (n <= 0) {
+            return 0;
+        }
+        return n + this.recursive(n - 1);
+    }
+}
+
+{
+    Crasher c = new Crasher();
+    println("Resultat (doit etre 500500) : ", c.recursive(1000));
+}

@@ -1,0 +1,17 @@
+// World.deca
+class World {
+    protected float gravity = 9.81;
+
+    // Méthode simple pour simuler un calcul lourd qui serait lent à recompiler
+    // si on utilisait des includes partout.
+    float getGravity() {
+        return gravity;
+    }
+
+    // Dépendance vers Particle (sera résolue au link)
+    // Note : On ne peut pas instancier Particle ici sans l'avoir défini,
+    // mais on peut utiliser le type si le header est chargé.
+    void applyForces(Particle p) {
+        p.accelerate(gravity);
+    }
+}

@@ -1,0 +1,26 @@
+// GameApp.deca
+class Game {
+    void registerWarrior(Warrior w) {
+        println("System: Warrior verified. Access granted.");
+    }
+}
+
+{
+    Game g = new Game();
+    Warrior w;
+    AbstractEntity hero = new Warrior();
+    AbstractEntity monster = new Boss();
+
+    // Test Polymorphisme distant
+    hero.identify();
+    monster.identify();
+
+    // Test Override traversant les fichiers
+    monster.action();
+
+    // Test Dépendance Cyclique (Warrior -> Game -> Warrior)
+    w = (Warrior)(hero);
+    w.joinGame(g);
+
+    //println("Fin du test");
+}
